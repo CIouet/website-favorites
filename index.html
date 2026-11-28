@@ -447,6 +447,12 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 .sw i{position:absolute;inset:0;border-radius:7px}
 
 /* 侧滑面板（同步/导入） */
+.bm-in{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--line-strong);
+  border-radius:12px;padding:12px 13px;margin:2px 0 12px;background:var(--surface-2)}
+.bm-in-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bm-in-t b{font-size:13px}
+.bm-in-t span{font-size:11.5px;color:var(--text-3);line-height:1.5}
+.bm-in .btn{flex:none}
 .drawer{
   position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:70;
   background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);
@@ -783,7 +789,11 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <p class="hint">每行一个网址，支持「标题 + 空格 + 网址」。会加到当前分类（未选分类则归入「未分类」）。</p>
+  <div class="bm-in">
+    <div class="bm-in-t"><b>从浏览器导入书签</b><span>Chrome / Edge / 火狐导出的 .html，文件夹会自动变成分类</span></div>
+    <button class="btn btn-main" id="bmPick">选书签文件</button>
+  </div>
+  <p class="hint">或者手动粘贴：每行一个网址，支持「标题 + 空格 + 网址」。没配分类的归到下面选的那个。</p>
   <div class="field">
     <textarea class="textarea" id="importText" style="min-height:220px" placeholder="豆包 https://www.doubao.com&#10;https://gitee.com&#10;…"></textarea>
   </div>
@@ -817,36 +827,41 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-4",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "前缀搜索删掉了", sub: "网址收藏夹 · 2026-11-29",
+  id: "n-2026-11-29-5",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "书签能整份导进来了", sub: "网址收藏夹 · 2026-11-29",
     items: [
-      "导航站的搜索框现在只用来筛列表：打名字、地址、分类，直接过滤下面的卡片。",
-      "按回车不会再跳去 Google、GitHub 那些站了，打 g 回车没反应是正常的。",
-      "顶部那段介绍里也不再提前缀。"
+      "导入面板多了「选书签文件」：Chrome、Edge、火狐导出的 .html 直接选，不用一条条粘。",
+      "书签里的文件夹会自动变成分类。「书签栏 / 其他书签」这类外层不算，直接挂在里面的进你选的那个分类。",
+      "顺手加了个「在线工具」页：JSON、时间戳、Base64、URL、命名、二维码，全在本地算。",
+      "导航站作品区多了那张卡，点进去就能用。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Prefix search removed", sub: "Bookmarks · 2026-11-29",
+  en: { tag: "UPDATE", title: "Import a whole bookmarks file", sub: "Bookmarks · 2026-11-29",
     items: [
-      "The search box now only filters the list by name, address or category.",
-      "Enter no longer jumps to Google, GitHub or anything else; pressing Enter on "g" doing nothing is expected.",
-      "The intro paragraph no longer mentions prefixes."
+      "The import panel now has a Pick bookmarks file button: choose the .html exported by Chrome, Edge or Firefox.",
+      "Folders inside the file become categories. Top-level wrappers like Bookmarks bar / Other bookmarks are skipped; links directly inside go to the category you pick.",
+      "Also new: a Tools page — JSON, timestamps, Base64, URL, naming, QR, all computed locally.",
+      "It has a card in the portal projects row."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "接頭辞検索を削除", sub: "ブックマーク · 2026-11-29",
+  ja: { tag: "お知らせ", title: "ブックマークを一括取り込み", sub: "ブックマーク · 2026-11-29",
     items: [
-      "検索框はリストの絞り込み専用に：名前・URL・分類で下のカードを絞ります。",
-      "Enter で Google や GitHub へ飛ぶ動作は削除。g で Enter しても何も起きないのが正常です。",
-      "上部の紹介から接頭辞の記述も外しました。"
+      "インポートに「ブックマークファイルを選ぶ」を追加。Chrome・Edge・Firefox の .html をそのまま選べます。",
+      "中のフォルダがカテゴリになります。「ブックマークバー / その他」などの外側は数えず、直下の項目は選択中のカテゴリへ。",
+      "あわせて「オンラインツール」ページを追加：JSON・時刻・Base64・URL・命名・QR、すべて端末内で計算。",
+      "ナビの作品欄にカードを追加しました。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "업데이트", title: "접두어 검색 삭제", sub: "북마크 · 2026-11-29",
+  ko: { tag: "업데이트", title: "북마크 파일 통째로 가져오기", sub: "북마크 · 2026-11-29",
     items: [
-      "검색창은 이제 목록 필터 전용입니다: 이름·주소·분류로 카드를 걸러냅니다.",
-      "Enter로 Google, GitHub로 이동하는 기능은 없앴습니다. g 입력 후 Enter 해도 반응 없는 게 정상입니다.",
-      "상단 소개에서도 접두어 언급을 뺐습니다."
+      "가져오기 패널에 「북마크 파일 선택」 추가: Chrome·Edge·Firefox에서 내보낸 .html을 그대로 고르면 됩니다.",
+      "파일 안의 폴더가 카테고리가 됩니다. 「북마크 바 / 기타 북마크」 같은 바깥 폴더는 제외하고, 바로 아래 항목은 선택한 카테고리로.",
+      "새 「온라인 도구」 페이지: JSON·시간·Base64·URL·이름 변환·QR, 모두 기기에서 계산.",
+      "내비 작품 칸에 카드를 추가했습니다."
     ], ok: "확인", tip: "같은 안내는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Поиск по префиксу удалён", sub: "Закладки · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Импорт файла закладок", sub: "Закладки · 2026-11-29",
     items: [
-      "Поле поиска теперь только фильтрует список по названию, адресу и категории.",
-      "Enter больше не открывает Google и GitHub; если на «g» ничего не происходит — так и должно быть.",
-      "Из вступительного абзаца упоминание префиксов тоже убрано."
+      "В панели импорта появилась кнопка выбора файла: .html из Chrome, Edge или Firefox.",
+      "Папки внутри файла становятся категориями. Внешние «Панель закладок / Другие закладки» пропускаются, ссылки прямо в них идут в выбранную категорию.",
+      "Плюс новая страница «Онлайн-инструменты»: JSON, время, Base64, URL, имена, QR — всё считается локально.",
+      "В блоке проектов навигатора появилась карточка."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
@@ -2212,15 +2227,60 @@ function importFile(file){
         toast("已导入 " + n + " 个网址");
       }catch(e){ toast("JSON 文件读不出来"); }
     }else{
-      var list = parseImportText(splitHTMLBookmarks(text));
-      var target = $("#importCat").value || "";
-      var n=0;
-      list.forEach(function(x){ addItem({url:x.url, title:x.title, categoryId:target}); n++; });
-      renderAll();
-      toast("已导入 " + n + " 个网址");
+      var parsed = parseFolderBookmarks(text);
+      if(parsed){
+        var target = $("#importCat").value || "";
+        var made = {}, colors = CAT_COLORS, n = 0, nc = 0;
+        parsed.forEach(function(x){
+          var p = parseUrl(x.url);
+          if(!p) return;
+          var cid = target;
+          if(x.folder){
+            if(!made[x.folder]){
+              var ex = liveCats().filter(function(c){ return c.name===x.folder; })[0];
+              if(ex){ made[x.folder] = ex.id; }
+              else{ made[x.folder] = addCat(x.folder, colors[nc % colors.length]).id; nc++; }
+            }
+            cid = made[x.folder];
+          }
+          addItem({url:p.href, title:x.title || prettyHost(p.host), categoryId:cid});
+          n++;
+        });
+        renderAll();
+        toast("已导入 " + n + " 个网址" + (nc ? "，新建 " + nc + " 个分类" : ""));
+      }else{
+        var list = parseImportText(splitHTMLBookmarks(text));
+        var target2 = $("#importCat").value || "";
+        var n2=0;
+        list.forEach(function(x){ addItem({url:x.url, title:x.title, categoryId:target2}); n2++; });
+        renderAll();
+        toast("已导入 " + n2 + " 个网址");
+      }
     }
   };
   fr.readAsText(file, "utf-8");
+}
+var BM_WRAP = ["书签栏","收藏夹栏","其他书签","移动设备书签","Bookmarks bar","Bookmarks Bar","Other bookmarks","Other Bookmarks","Bookmarks","Mobile bookmarks","Favorites Bar","收藏夹"];
+function stripTags(x){ return String(x||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").trim(); }
+function parseFolderBookmarks(text){
+  if(!/<A\s/i.test(text)) return null;
+  var re=/<DL[^>]*>|<\/DL>|<DT>\s*<H3[^>]*>([\s\S]*?)<\/H3>|<A\s[^>]*HREF="([^"]+)"[^>]*>([\s\S]*?)<\/A>/gi;
+  var stack=[], out=[], m;
+  while((m=re.exec(text))){
+    var tok=m[0];
+    if(/^<DL/i.test(tok)){ stack.push({name:""}); }
+    else if(/^<\/DL/i.test(tok)){ stack.pop(); }
+    else if(m[1]!=null){ if(stack.length) stack[stack.length-1].name=stripTags(m[1]); }
+    else if(m[2]){
+      var folder="";
+      for(var i=stack.length-1;i>=0;i--){
+        var nm=stack[i].name.trim();
+        if(nm && BM_WRAP.indexOf(nm)<0){ folder=nm; break; }
+      }
+      out.push({url:m[2], title:stripTags(m[3]), folder:folder});
+    }
+  }
+  return out;
 }
 function splitHTMLBookmarks(text){
   if(!/<A\s/i.test(text)) return text;
@@ -2400,6 +2460,7 @@ function bind(){
     $("#importText").value = "";
     toast("已导入 " + list.length + " 个网址");
   });
+  $("#bmPick").addEventListener("click", function(){ $("#fileInput").click(); });
   $("#fileInput").addEventListener("change", function(e){
     var f = e.target.files && e.target.files[0];
     if(f) importFile(f);
