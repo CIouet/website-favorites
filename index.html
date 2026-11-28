@@ -256,10 +256,10 @@ html[data-theme="light"] #btnTheme .ic-sun{display:none}
   display:grid;place-items:center;overflow:hidden;
   background:var(--surface-2);border:1px solid var(--line);
 }
-.fav img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;position:relative;z-index:1}
+.fav img{width:100%;height:100%;object-fit:contain;padding:4px;background:transparent;position:relative;z-index:1}
 html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 .fav-letter{
-  position:absolute;inset:0;display:none;place-items:center;z-index:0;
+  position:absolute;inset:0;display:grid;place-items:center;z-index:0;
   color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;
 }
 .card-main{flex:1;min-width:0}
@@ -283,12 +283,12 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 .chip{
   display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2);
   background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:3px 9px;
-  max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  max-width:100%;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
 }
 .chip i{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
-.time{font-size:11px;color:var(--text-3);white-space:nowrap}
+.time{font-size:11px;color:var(--text-3);white-space:nowrap;flex:0 0 auto}
 .card-menu{
-  position:absolute;right:8px;top:8px;display:flex;gap:2px;opacity:0;transform:translateY(-2px);transition:.16s;
+  position:absolute;right:40px;top:8px;display:flex;gap:2px;opacity:0;transform:translateY(-2px);transition:.16s;
 }
 .card:hover .card-menu{opacity:1;transform:none}
 .mini{
@@ -513,14 +513,14 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
   .scroll{padding:0 16px 120px;overflow:visible}
   .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
   .card{padding:12px;gap:8px;min-height:104px}
-  .card-menu{opacity:1;transform:none}
+  .card-menu{position:static;opacity:1;transform:none;order:5;justify-content:flex-end;margin-top:-2px}
   .card-menu .mini{width:24px;height:24px}
   .primary-btn span{display:none}
   .primary-btn{padding:0 12px}
   .drawer{width:100%}
 }
-@media (max-width:420px){
-  .grid{grid-template-columns:1fr 1fr}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -1395,7 +1395,7 @@ function cardHTML(it){
   '</div>';
 }
 
-/* 站点图标加载：逐个尝试常见路径，全部失败就留空白占位（不造字母） */
+/* 站点图标加载：逐个尝试常见路径，全部失败就用首字母色块占位 */
 window.bmFavFail = function(img){
   var i = parseInt(img.getAttribute("data-fav") || "0", 10);
   var srcs = [];
@@ -1411,6 +1411,7 @@ window.bmFavFail = function(img){
 };
 window.bmFavOk = function(img){
   img.style.display = "";
+  img.style.background = "#fff";
   var lt = img.parentNode && img.parentNode.querySelector(".fav-letter");
   if(lt) lt.style.display = "none";
 };
