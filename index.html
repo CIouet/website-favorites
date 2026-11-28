@@ -867,36 +867,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-11",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "MC 崩溃分析器能直接点名冲突模组了", sub: "站点更新 · 2026-11-29",
+  id: "n-2026-11-29-12",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "收藏夹公告只记收藏夹自己的更新", sub: "收藏夹 · 2026-11-29",
     items: [
-      "支持一次选多个文件：把 crash-report 和 latest.log 一起拖进去；定位“谁和谁抢注入点”的关键行在 latest.log 里。",
-      "新增 @Redirect conflict 识别，直接写出冲突的两个模组名，并告诉你先禁哪一个；证据保留原始日志行。",
-      "只扫崩溃段和关键冲突行，收紧显卡 / 缺类规则，减少系统 DLL 和无关警告的误报；只有 crash-report 时会提示补 latest.log。"
+      "之前把 portal 的工具更新写进了收藏夹公告，位置不对；现在 portal 已经有自己的站内公告了。",
+      "收藏夹这边以后只发收藏夹本身的改动；导航站、软件库、在线工具、GitHub 工具箱的更新，请到 portal 看。",
+      "收藏夹内容没有改动，你的收藏、分类和云同步都还在。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "MC crash analyzer now names the conflicting mods", sub: "Site update · 2026-11-29",
+  en: { tag: "UPDATE", title: "This notice board now covers the favorites site only", sub: "Favorites · 2026-11-29",
     items: [
-      "Multiple files are supported: drop crash-report and latest.log in together. The decisive @Redirect conflict line lives in latest.log.",
-      "The analyzer now parses @Redirect conflict, names both mods fighting for the same injection point, and says which one to disable first, with the original log line as evidence.",
-      "It scans the crash section plus key conflict lines only, and tightens GPU/class rules to cut false positives from system DLLs and unrelated warnings. A crash-report alone now tells you to add latest.log."
+      "Portal tool updates were previously posted here, which was the wrong place; Portal now has its own notice.",
+      "From now on this board only announces changes to the favorites site itself. For the portal, software library, online tools and GitHub Toolbox, check Portal.",
+      "Nothing in your favorites changed: links, categories and cloud sync are all intact."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "MC クラッシュ解析が競合する MOD を特定できるようになりました", sub: "サイト更新 · 2026-11-29",
+  ja: { tag: "お知らせ", title: "この掲示板はブックマーク専用になりました", sub: "ブックマーク · 2026-11-29",
     items: [
-      "複数ファイルに対応：crash-report と latest.log を一緒にドロップしてください。「どの MOD とどの MOD が注入点を奪い合うか」の決定的な行は latest.log にあります。",
-      "@Redirect conflict を解析し、競合する 2 つの MOD 名と、先に無効化すべき方を表示。根拠として元のログ行も残します。",
-      "クラッシュ部分と重要な競合行だけを走査し、GPU / クラス判定を厳しめて、システム DLL や無関係な警告の誤検出を減らしました。crash-report だけの場合は latest.log を追加するよう促します。"
+      "以前は portal のツール更新をここに出していましたが、場所が違いました。portal に専用のお知らせを用意しました。",
+      "これからこの掲示板はブックマーク自体の変更だけをお知らせします。portal、ソフトウェアライブラリ、オンラインツール、GitHub Toolbox の更新は portal でご覧ください。",
+      "ブックマークの中身は変わっていません。リンク、カテゴリ、クラウド同期はそのままです。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "공지", title: "MC 크래시 분석기가 충돌 모드를 직접 지목합니다", sub: "사이트 업데이트 · 2026-11-29",
+  ko: { tag: "공지", title: "이 공지판은 이제 북마크 사이트 전용입니다", sub: "북마크 · 2026-11-29",
     items: [
-      "여러 파일을 지원합니다. crash-report와 latest.log를 함께 넣으세요. 누가 같은 주입 지점을 차지했는지 알려주는 결정적 줄은 latest.log에 있습니다.",
-      "@Redirect conflict를 분석해 충돌하는 두 모드 이름과 먼저 비활성화할 쪽을 알려주고, 원본 로그 줄을 근거로 남깁니다.",
-      "크래시 구간과 핵심 충돌 줄만 검사하고 GPU/클래스 규칙을 좁혀 시스템 DLL과 무관한 경고의 오탐을 줄였습니다. crash-report만 있으면 latest.log를 추가하라고 안내합니다."
+      "이전에는 portal 도구 업데이트를 여기에 올렸는데, 위치가 잘못되었습니다. 이제 portal에 자체 공지가 있습니다.",
+      "앞으로 이 공지판은 북마크 사이트 자체의 변경만 알립니다. portal, 소프트웨어 라이브러리, 온라인 도구, GitHub Toolbox 업데이트는 portal에서 확인하세요.",
+      "북마크 내용은 바뀌지 않았습니다. 링크, 카테고리, 클라우드 동기화가 그대로 있습니다."
     ], ok: "확인", tip: "같은 공지는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Анализ крашей MC теперь называет конфликтующие моды", sub: "Обновление сайта · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Эта доска теперь только для сайта закладок", sub: "Закладки · 2026-11-29",
     items: [
-      "Поддерживается несколько файлов: перетащите crash-report и latest.log вместе. Решающая строка @Redirect conflict находится именно в latest.log.",
-      "Анализатор разбирает @Redirect conflict, называет оба мода, борющихся за одну точку внедрения, и говорит, какой отключить первым; исходная строка лога сохраняется как доказательство.",
-      "Проверяются только секция краша и ключевые строки конфликтов; правила GPU/классов ужесточены, чтобы меньше ложных срабатываний на системные DLL и посторонние предупреждения. Если дан только crash-report, появится подсказка добавить latest.log."
+      "Раньше обновления инструментов portal публиковались здесь — это было не то место. Теперь у portal есть собственное объявление.",
+      "С этой доски будут анонсироваться только изменения самого сайта закладок. Обновления portal, библиотеки софта, онлайн-инструментов и GitHub Toolbox смотрите на portal.",
+      "С закладками ничего не изменилось: ссылки, категории и облачная синхронизация на месте."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
