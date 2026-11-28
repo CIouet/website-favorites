@@ -817,36 +817,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-28-6",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "把话说短了点", sub: "网址收藏夹 · 2026-11-28",
+  id: "n-2026-11-29-1",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "前缀直达修好了", sub: "网址收藏夹 · 2026-11-29",
     items: [
-      "游戏资源页那段「怎么加东西」删了，需要加的时候直接跟我说就行。",
-      "导航站、软件库、游戏资源、更新记录、关于，这五页的说明都重写了一遍：句子更短，少绕弯。",
-      "只动文字，功能一个没改。"
+      "之前只打 g 回车没反应，非得打成「g 关键词」才会跳。现在只打前缀也跳：g 开 Google，gh 开 GitHub。",
+      "后面跟关键词就是站内搜，比如 gh 曲奇 直接去 GitHub 搜；中文输入法按回车确认的那一下不会再被误当成跳转。",
+      "搜索框下面会多一行小字，告诉你这一下回车会去哪。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Shorter copy, same features", sub: "Bookmarks · 2026-11-28",
+  en: { tag: "UPDATE", title: "Prefix jump fixed", sub: "Bookmarks · 2026-11-29",
     items: [
-      "The how-to-add box on Game resources is gone; just tell me what to add.",
-      "Copy on portal, app library, game resources, changelog and about was rewritten: shorter sentences, less circling.",
-      "Text only, nothing functional changed."
+      "Typing just g and pressing Enter did nothing unless a keyword followed. Now a bare prefix opens the home page: g for Google, gh for GitHub.",
+      "With a keyword it searches that site, e.g. gh quqi; confirming an IME composition with Enter no longer triggers a jump.",
+      "A small line under the box now tells you where Enter will take you."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "説明文を短くしました", sub: "ブックマーク · 2026-11-28",
+  ja: { tag: "お知らせ", title: "接頭辞ジャンプを修正", sub: "ブックマーク · 2026-11-29",
     items: [
-      "ゲーム資源の「ここに追加するには」は削除。追加したいものは直接言ってください。",
-      "ナビ・ソフト置き場・ゲーム資源・更新記録・概要の5ページを書き直し、文を短くしました。",
-      "文章だけの変更で、機能は変えていません。"
+      "g だけ打って Enter しても反応せず、「g キーワード」の形でないと飛びませんでした。今は接頭辞だけでホームを開きます。",
+      "キーワードを続けると site 内検索（例 gh quqi）。IME の確定 Enter は誤発動しません。",
+      "検索框の下に、Enter でどこへ行くかを小さく表示します。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "업데이트", title: "설명 문장을 짧게", sub: "북마크 · 2026-11-28",
+  ko: { tag: "업데이트", title: "접두어 이동 수정", sub: "북마크 · 2026-11-29",
     items: [
-      "게임 리소스의 「여기에 추가하는 법」 안내를 삭제했습니다. 추가할 것은 바로 말해 주세요.",
-      "내비·소프트웨어실·게임 리소스·업데이트 기록·소개의 다섯 페이지 문장을 다시 썼습니다.",
-      "글만 바꿨고 기능은 그대로입니다."
+      "g만 치고 Enter 하면 반응이 없고 「g 키워드」라야 이동했습니다. 이제 접두어만으로 홈이 열립니다.",
+      "키워드를 붙이면 사이트 내 검색(예: gh quqi). 한글 IME 확정 Enter는 더 이상 오작동하지 않습니다.",
+      "검색창 아래에 Enter가 어디로 가는지 작게 표시합니다."
     ], ok: "확인", tip: "같은 안내는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Тексты короче", sub: "Закладки · 2026-11-28",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Переход по префиксу исправлен", sub: "Закладки · 2026-11-29",
     items: [
-      "Блок «как добавить» на странице игр убран — просто скажите, что добавить.",
-      "Тексты на пяти страницах переписаны: короче, без лишних кругов.",
-      "Менялись только слова, функции те же."
+      "Раньше «g» + Enter ничего не делал, нужен был вид «g слово». Теперь голый префикс открывает главную: g — Google, gh — GitHub.",
+      "Со словом идёт поиск по сайту, например gh quqi; Enter при подтверждении IME больше не срабатывает.",
+      "Под полем теперь подсказка, куда приведёт Enter."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
