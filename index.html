@@ -530,6 +530,46 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 @media (max-width:560px){
   .grid{grid-template-columns:1fr}
 }
+/* ------- 动效（2026-11-29 加）------- */
+.card:nth-child(1){--i:0}
+.card:nth-child(2){--i:1}
+.card:nth-child(3){--i:2}
+.card:nth-child(4){--i:3}
+.card:nth-child(5){--i:4}
+.card:nth-child(6){--i:5}
+.card:nth-child(7){--i:6}
+.card:nth-child(8){--i:7}
+.card:nth-child(9){--i:8}
+.card:nth-child(10){--i:9}
+.card:nth-child(11){--i:10}
+.card:nth-child(12){--i:11}
+.card:nth-child(13){--i:12}
+.card:nth-child(14){--i:13}
+.card:nth-child(15){--i:14}
+.card:nth-child(16){--i:15}
+
+@keyframes fmRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes fmDrop{from{opacity:0;transform:translate3d(0,-9px,0)}to{opacity:1;transform:none}}
+@keyframes fmPop{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+@keyframes fmFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: no-preference){
+  .head{animation:fmDrop .45s cubic-bezier(.2,.8,.3,1) backwards}
+  .brand{animation:fmFade .5s ease backwards}
+  .head-right{animation:fmFade .5s .08s ease backwards}
+  .cat{animation:fmRise .34s cubic-bezier(.2,.8,.3,1) backwards}
+  .card{animation:fmRise .38s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0) * 34ms)}
+  .card:hover .fav{transform:scale(1.08) rotate(-3deg)}
+  .fav{transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+  .mask{animation:fmFade .18s ease backwards}
+  .modal{animation:fmPop .3s cubic-bezier(.2,.8,.3,1) backwards}
+  .drawer{animation:fmFade .22s ease backwards}
+  .btn,.ghost-btn,.chip,.cat{transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover,.ghost-btn:hover{transform:translateY(-1px)}
+  .btn:active,.ghost-btn:active{transform:scale(.985)}
+  .toolbar{animation:fmFade .45s .05s ease backwards}
+  .foot,.hintbar{animation:fmFade .5s .12s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -827,46 +867,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-5",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "书签能整份导进来了", sub: "网址收藏夹 · 2026-11-29",
+  id: "n-2026-11-29-6",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "整站都动起来了", sub: "导航站 / 收藏夹 · 2026-11-29",
     items: [
-      "导入面板多了「选书签文件」：Chrome、Edge、火狐导出的 .html 直接选，不用一条条粘。",
-      "书签里的文件夹会自动变成分类。「书签栏 / 其他书签」这类外层不算，直接挂在里面的进你选的那个分类。",
-      "顺手加了个「在线工具」页：JSON、时间戳、Base64、URL、命名、二维码，全在本地算。",
-      "导航站作品区多了那张卡，点进去就能用。",
-      "顺带：GitHub 工具箱更到 v9，日志旁多了「定时自检」，每 60 分钟自己换最快的 IP。"
+      "导航站、软件库、游戏资源、更新记录、关于、在线工具，加上这个收藏夹，都补了进场动画：卡片错开浮起，标题和说明跟着淡入。",
+      "按钮悬停会轻轻抬一下，按下去有回弹；图标在卡片上会微微放大，弹窗和抽屉改成淡入弹出，不再硬切。",
+      "系统里开了「减少动态效果」的话，这些动画会自动全关，晃眼就按系统设置来。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Import a whole bookmarks file", sub: "Bookmarks · 2026-11-29",
+  en: { tag: "UPDATE", title: "The whole site moves now", sub: "Portal / Bookmarks · 2026-11-29",
     items: [
-      "The import panel now has a Pick bookmarks file button: choose the .html exported by Chrome, Edge or Firefox.",
-      "Folders inside the file become categories. Top-level wrappers like Bookmarks bar / Other bookmarks are skipped; links directly inside go to the category you pick.",
-      "Also new: a Tools page — JSON, timestamps, Base64, URL, naming, QR, all computed locally.",
-      "It has a card in the portal projects row.",
-      "Also GitHub Toolbox v9: a self-check switch re-tests and swaps the fastest IP every 60 minutes."
+      "Portal, software, games, changelog, about, tools and this bookmarks page all got entrance motion: cards rise in staggered order, titles and intros fade in.",
+      "Buttons lift slightly on hover and spring back when pressed; icons zoom a little on cards; dialogs and the drawer now fade and pop instead of cutting in.",
+      "If your system has Reduce Motion enabled, every animation switches off automatically."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "ブックマークを一括取り込み", sub: "ブックマーク · 2026-11-29",
+  ja: { tag: "お知らせ", title: "サイト全体に動きを追加", sub: "ナビ / ブックマーク · 2026-11-29",
     items: [
-      "インポートに「ブックマークファイルを選ぶ」を追加。Chrome・Edge・Firefox の .html をそのまま選べます。",
-      "中のフォルダがカテゴリになります。「ブックマークバー / その他」などの外側は数えず、直下の項目は選択中のカテゴリへ。",
-      "あわせて「オンラインツール」ページを追加：JSON・時刻・Base64・URL・命名・QR、すべて端末内で計算。",
-      "ナビの作品欄にカードを追加しました。",
-      "あわせて GitHub ツールボックス v9：60 分ごとに再測速して最速 IP に切り替える自検スイッチ。"
+      "ナビ、ソフト、ゲーム、更新履歴、概要、ツール、このブックマークに登場アニメを追加。カードが順に浮かび、見出しと説明がフェードインします。",
+      "ボタンはホバーで少し浮き、押すと戻ります。カードのアイコンは少し拡大し、ダイアログとドロワーはフェードで出ます。",
+      "OS の「視差効果を減らす」が有効なら、すべてのアニメは自動でオフになります。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "업데이트", title: "북마크 파일 통째로 가져오기", sub: "북마크 · 2026-11-29",
+  ko: { tag: "업데이트", title: "사이트 전체에 움직임을", sub: "내비 / 북마크 · 2026-11-29",
     items: [
-      "가져오기 패널에 「북마크 파일 선택」 추가: Chrome·Edge·Firefox에서 내보낸 .html을 그대로 고르면 됩니다.",
-      "파일 안의 폴더가 카테고리가 됩니다. 「북마크 바 / 기타 북마크」 같은 바깥 폴더는 제외하고, 바로 아래 항목은 선택한 카테고리로.",
-      "새 「온라인 도구」 페이지: JSON·시간·Base64·URL·이름 변환·QR, 모두 기기에서 계산.",
-      "내비 작품 칸에 카드를 추가했습니다.",
-      "함께 GitHub 툴박스 v9: 60분마다 다시 측정해 가장 빠른 IP로 바꾸는 자동 점검 스위치."
+      "내비, 소프트웨어, 게임, 업데이트 기록, 소개, 도구, 이 북마크 페이지에 등장 애니메이션을 넣었습니다. 카드가 차례로 떠오르고 제목과 설명이 페이드인됩니다.",
+      "버튼은 마우스를 올리면 살짝 떠오르고 누르면 되돌아갑니다. 카드 아이콘은 살짝 확대되고, 대화상자와 드로어는 페이드로 나타납니다.",
+      "OS에서 '동작 줄이기'를 켜 두면 모든 애니메이션이 자동으로 꺼집니다."
     ], ok: "확인", tip: "같은 안내는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Импорт файла закладок", sub: "Закладки · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Весь сайт ожил", sub: "Навигатор / Закладки · 2026-11-29",
     items: [
-      "В панели импорта появилась кнопка выбора файла: .html из Chrome, Edge или Firefox.",
-      "Папки внутри файла становятся категориями. Внешние «Панель закладок / Другие закладки» пропускаются, ссылки прямо в них идут в выбранную категорию.",
-      "Плюс новая страница «Онлайн-инструменты»: JSON, время, Base64, URL, имена, QR — всё считается локально.",
-      "В блоке проектов навигатора появилась карточка.",
-      "Заодно GitHub Toolbox v9: переключатель самопроверки меняет самый быстрый IP каждые 60 минут."
+      "Навигатор, софт, игры, история обновлений, «О сайте», инструменты и эта страница закладок получили анимацию появления: карточки всплывают по очереди, заголовки и описания проявляются.",
+      "Кнопки чуть приподнимаются при наведении и пружинят при нажатии, иконки на карточках слегка увеличиваются, окна и панель теперь появляются плавно.",
+      "Если в системе включено «Уменьшение движения», вся анимация отключается автоматически."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
