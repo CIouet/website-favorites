@@ -867,36 +867,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-10",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "在线工具拆成一个个独立页了", sub: "站点更新 · 2026-11-29",
+  id: "n-2026-11-29-11",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "MC 崩溃分析器能直接点名冲突模组了", sub: "站点更新 · 2026-11-29",
     items: [
-      "原来七个工具挤在一条标签栏里，现在拆开：JSON、时间戳、Base64、URL、命名、二维码、MC 崩溃，各占一页。",
-      "从「在线工具」首页点卡片进去；进去后就是这一页自己的内容，不跳别的工具，也没有回入口的链接。",
-      "功能没变，依然全程本地算：不联网、不上传、不留记录。"
+      "支持一次选多个文件：把 crash-report 和 latest.log 一起拖进去；定位“谁和谁抢注入点”的关键行在 latest.log 里。",
+      "新增 @Redirect conflict 识别，直接写出冲突的两个模组名，并告诉你先禁哪一个；证据保留原始日志行。",
+      "只扫崩溃段和关键冲突行，收紧显卡 / 缺类规则，减少系统 DLL 和无关警告的误报；只有 crash-report 时会提示补 latest.log。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Online tools split into separate pages", sub: "Site update · 2026-11-29",
+  en: { tag: "UPDATE", title: "MC crash analyzer now names the conflicting mods", sub: "Site update · 2026-11-29",
     items: [
-      "The seven tools no longer share one tab bar: JSON, Timestamp, Base64, URL, Naming, QR code and MC Crash each get their own page.",
-      "Open the Online Tools home page and pick a card. Once inside, the page only contains that tool: no links to other tools and no link back to the index.",
-      "Nothing changed under the hood: everything still runs locally, with no network requests, uploads or history."
+      "Multiple files are supported: drop crash-report and latest.log in together. The decisive @Redirect conflict line lives in latest.log.",
+      "The analyzer now parses @Redirect conflict, names both mods fighting for the same injection point, and says which one to disable first, with the original log line as evidence.",
+      "It scans the crash section plus key conflict lines only, and tightens GPU/class rules to cut false positives from system DLLs and unrelated warnings. A crash-report alone now tells you to add latest.log."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "オンラインツールを個別ページに分けました", sub: "サイト更新 · 2026-11-29",
+  ja: { tag: "お知らせ", title: "MC クラッシュ解析が競合する MOD を特定できるようになりました", sub: "サイト更新 · 2026-11-29",
     items: [
-      "7つのツールを1本のタブバーから分離：JSON、タイムスタンプ、Base64、URL、命名、QRコード、MCクラッシュがそれぞれ独立したページになりました。",
-      "「オンラインツール」のトップでカードを選んで開きます。中に入るとそのツールだけのページで、他のツールへのリンクもトップへ戻るリンクもありません。",
-      "機能は変わりません。すべてブラウザ内で処理し、通信・アップロード・履歴保存はありません。"
+      "複数ファイルに対応：crash-report と latest.log を一緒にドロップしてください。「どの MOD とどの MOD が注入点を奪い合うか」の決定的な行は latest.log にあります。",
+      "@Redirect conflict を解析し、競合する 2 つの MOD 名と、先に無効化すべき方を表示。根拠として元のログ行も残します。",
+      "クラッシュ部分と重要な競合行だけを走査し、GPU / クラス判定を厳しめて、システム DLL や無関係な警告の誤検出を減らしました。crash-report だけの場合は latest.log を追加するよう促します。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "공지", title: "온라인 도구를 개별 페이지로 나눴습니다", sub: "사이트 업데이트 · 2026-11-29",
+  ko: { tag: "공지", title: "MC 크래시 분석기가 충돌 모드를 직접 지목합니다", sub: "사이트 업데이트 · 2026-11-29",
     items: [
-      "일곱 개 도구가 하나의 탭 바에 몰려 있던 것을 나눴습니다. JSON, 타임스탬프, Base64, URL, 이름 변환, QR 코드, MC 크래시가 각각 한 페이지입니다.",
-      "온라인 도구 홈에서 카드를 눌러 들어갑니다. 들어가면 그 도구만 있는 페이지로, 다른 도구나 홈으로 가는 링크가 없습니다.",
-      "기능은 그대로입니다. 전부 브라우저에서 계산하며, 네트워크 전송·업로드·기록 저장이 없습니다."
+      "여러 파일을 지원합니다. crash-report와 latest.log를 함께 넣으세요. 누가 같은 주입 지점을 차지했는지 알려주는 결정적 줄은 latest.log에 있습니다.",
+      "@Redirect conflict를 분석해 충돌하는 두 모드 이름과 먼저 비활성화할 쪽을 알려주고, 원본 로그 줄을 근거로 남깁니다.",
+      "크래시 구간과 핵심 충돌 줄만 검사하고 GPU/클래스 규칙을 좁혀 시스템 DLL과 무관한 경고의 오탐을 줄였습니다. crash-report만 있으면 latest.log를 추가하라고 안내합니다."
     ], ok: "확인", tip: "같은 공지는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Инструменты разделены на отдельные страницы", sub: "Обновление сайта · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Анализ крашей MC теперь называет конфликтующие моды", sub: "Обновление сайта · 2026-11-29",
     items: [
-      "Семь инструментов больше не делят одну панель вкладок: JSON, время, Base64, URL, имена, QR-код и анализ крашей MC теперь на своих страницах.",
-      "На главной странице инструментов выберите карточку. Внутри страница содержит только этот инструмент: без ссылок на другие и без возврата к списку.",
-      "Функции не изменились: всё считается локально, без сети, загрузок и истории."
+      "Поддерживается несколько файлов: перетащите crash-report и latest.log вместе. Решающая строка @Redirect conflict находится именно в latest.log.",
+      "Анализатор разбирает @Redirect conflict, называет оба мода, борющихся за одну точку внедрения, и говорит, какой отключить первым; исходная строка лога сохраняется как доказательство.",
+      "Проверяются только секция краша и ключевые строки конфликтов; правила GPU/классов ужесточены, чтобы меньше ложных срабатываний на системные DLL и посторонние предупреждения. Если дан только crash-report, появится подсказка добавить latest.log."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
