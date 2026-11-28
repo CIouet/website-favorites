@@ -867,36 +867,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-7",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "GitHub 工具箱 v10：多了个网络选路", sub: "软件更新 · 2026-11-29",
+  id: "n-2026-11-29-8",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "GitHub 工具箱 v10.1：修好了，界面也换了", sub: "软件更新 · 2026-11-29",
     items: [
-      "主界面加速卡片多一个「网络选路」按钮：阿里、腾讯、114、百度四个公共 DNS 逐个解析同一域名，按毫秒挑最快的，换到系统网卡上。",
-      "再把解析出的 IP 逐个连 443 测速，最快的那条写进 hosts 的「# route-accel」标记段，不碰你手写的其他行。",
-      "「还原」一次把 DNS 和 hosts 都恢复；只对能正常打开的站点有效，不走代理、不绕网络。"
+      "先修报错：Windows 上点「开始选路」四个 DNS 全报 String.Split 找不到方法，已改成旧系统也认的写法。",
+      "主界面重做：开窗淡入，加速卡片和运行记录错开上浮，按钮悬停轻抬、按下回弹，启用加速后状态点会呼吸。",
+      "运行记录独立成一张卡片，标题、定时自检、刷新状态都收进去；顶部渐变缓慢流动，动画都很轻，不挡点击。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "GitHub Toolbox v10 adds route picking", sub: "Software update · 2026-11-29",
+  en: { tag: "UPDATE", title: "GitHub Toolbox v10.1: fixed and refreshed", sub: "Software update · 2026-11-29",
     items: [
-      "The accelerator card now has a Route Picking panel: four public DNS servers resolve the same domain, and the fastest reply is set on your network adapter.",
-      "Resolved IPs are then tested on port 443, and the fastest one is written into the hosts block marked # route-accel, leaving your own lines alone.",
-      "Restore puts both DNS and hosts back in one click. It only helps sites that already open normally; no proxy, no tunneling."
+      "First the bug: on Windows every DNS in Route Picking failed with a String.Split method-not-found error; it now uses the char[] overload that old .NET also has.",
+      "The main window is redone: it fades in, the accelerator card and log card rise one after another, buttons lift on hover and spring back, and the status dot breathes while acceleration is on.",
+      "The run log is its own card now, with the title, auto-check toggle and refresh button inside; the header gradient drifts slowly, and all motion is light and never blocks clicks."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "GitHub ツールボックス v10：経路選定を追加", sub: "ソフト更新 · 2026-11-29",
+  ja: { tag: "お知らせ", title: "GitHub ツールボックス v10.1：修正と刷新", sub: "ソフト更新 · 2026-11-29",
     items: [
-      "加速カードに「経路選定」ボタンを追加。4 つの公共 DNS が同じドメインを引いて、最も速い応答をネットワークアダプタに設定します。",
-      "次に解決した IP の 443 番へ順に接続して測り、最速の 1 本を hosts の「# route-accel」区間へ書き込みます。自分で書いた行は触りません。",
-      "「復元」で DNS と hosts をまとめて元に戻せます。普通に開けるサイト向けで、プロキシや迂回は使いません。"
+      "まず不具合修正：Windows で「経路選定」を押すと 4 つの DNS がすべて String.Split のメソッド未検出で失敗していました。古い .NET でも使える char[] 版に変更しました。",
+      "メイン画面を刷新：ウィンドウがフェードインし、加速カードとログカードが順に浮かび上がり、ボタンはホバーで浮いて押すと戻り、加速中は状態ドットが呼吸します。",
+      "実行ログは独立したカードになり、見出し・定期チェック・更新ボタンを中にまとめました。上部のグラデーションはゆっくり流れ、動きは軽くてクリックも妨げません。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "업데이트", title: "GitHub 도구상자 v10: 경로 선택 추가", sub: "소프트웨어 업데이트 · 2026-11-29",
+  ko: { tag: "업데이트", title: "GitHub 도구상자 v10.1: 수정과 새 화면", sub: "소프트웨어 업데이트 · 2026-11-29",
     items: [
-      "가속 카드에 '경로 선택' 버튼이 생겼습니다. 공용 DNS 4개가 같은 도메인을 조회하고, 가장 빠른 응답을 네트워크 어댑터에 설정합니다.",
-      "이어서 확인된 IP의 443 포트를 차례로 측정해 가장 빠른 한 줄을 hosts의 '# route-accel' 구간에 기록합니다. 직접 적은 줄은 건드리지 않습니다.",
-      "'복원' 한 번으로 DNS와 hosts를 함께 되돌립니다. 정상적으로 열리는 사이트에만 쓰이며 프록시나 우회는 사용하지 않습니다."
+      "먼저 버그 수정: Windows에서 '경로 선택'을 누르면 DNS 4개가 모두 String.Split 메서드 없음으로 실패했습니다. 예전 .NET에서도 되는 char[] 방식으로 바꿨습니다.",
+      "메인 화면을 새로 만들었습니다. 창이 페이드인되고 가속 카드와 로그 카드가 차례로 떠오르며, 버튼은 호버 시 살짝 들고 누르면 되돌아오고, 가속 중에는 상태 점이 숨을 쉽니다.",
+      "실행 로그가 별도 카드가 되었고 제목, 정기 점검, 새로고침 버튼을 안에 넣었습니다. 상단 그라데이션은 천천히 흐르며 움직임은 가볍고 클릭을 막지 않습니다."
     ], ok: "확인", tip: "같은 안내는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "GitHub Toolbox v10: выбор маршрута", sub: "Обновление софта · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "GitHub Toolbox v10.1: исправлено и обновлено", sub: "Обновление софта · 2026-11-29",
     items: [
-      "На карточке ускорения появилась кнопка «Выбор маршрута»: четыре публичных DNS по очереди разрешают домен, самый быстрый ответ ставится в сетевой адаптер.",
-      "Затем найденные IP проверяются по порту 443, и самый быстрый записывается в блок hosts с меткой # route-accel; ваши строки не трогаются.",
-      "«Восстановить» возвращает и DNS, и hosts за один раз. Помогает только сайтам, которые и так открываются; без прокси и обхода."
+      "Сначала ошибка: в Windows при нажатии «Выбор маршрута» все четыре DNS падали с ошибкой «метод String.Split не найден». Теперь используется перегрузка char[], которая есть и в старом .NET.",
+      "Главное окно переделано: оно плавно появляется, карточки ускорения и журнала всплывают по очереди, кнопки приподнимаются при наведении и пружинят при нажатии, а точка состояния «дышит», пока ускорение включено.",
+      "Журнал стал отдельной карточкой, внутри заголовок, переключатель авто-проверки и кнопка обновления. Градиент шапки медленно переливается, анимация лёгкая и не мешает кликам."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
