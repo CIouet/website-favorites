@@ -136,10 +136,40 @@ html[data-theme="dark"] body::before{
 .ghost-btn{
   flex:1;border:1px solid var(--line);background:var(--surface);color:var(--text-2);
   border-radius:11px;padding:8px 6px;font-size:12px;cursor:pointer;transition:.16s;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;white-space:nowrap;
 }
 .ghost-btn:hover{border-color:color-mix(in srgb,var(--primary) 34%,var(--line));color:var(--primary)}
 .ghost-btn svg{width:13px;height:13px}
+
+/* ============ 隐私空间 ============ */
+html[data-vault="1"] body::before{
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(229,72,77,.15), transparent 60%),
+    radial-gradient(760px 460px at 96% 4%, rgba(124,92,245,.13), transparent 62%),
+    radial-gradient(680px 420px at 70% 110%, rgba(16,24,40,.05), transparent 60%);
+}
+html[data-vault="1"] .logo{background:linear-gradient(135deg,#e5484d,#7c5cf5);box-shadow:0 6px 16px rgba(229,72,77,.30)}
+html[data-vault="1"] .sync-card{display:none}
+html[data-vault="1"] .brand p{color:var(--danger)}
+.ghost-btn.vault-btn.on{border-color:color-mix(in srgb,var(--danger) 42%,var(--line));color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--surface))}
+.vault-chip{
+  display:none;align-items:center;gap:5px;font-size:11px;color:var(--danger);font-weight:600;
+  background:color-mix(in srgb,var(--danger) 10%, transparent);
+  border:1px solid color-mix(in srgb,var(--danger) 26%, transparent);
+  border-radius:99px;padding:2px 9px;white-space:nowrap;
+}
+.vault-chip svg{width:11px;height:11px}
+.pin-lock{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin:0 auto 12px;
+  background:linear-gradient(135deg,#e5484d,#7c5cf5);color:#fff;
+  box-shadow:0 10px 24px rgba(229,72,77,.28);
+}
+.pin-lock svg{width:20px;height:20px}
+.pin-head{text-align:center;margin-bottom:16px}
+.pin-head h3{font-size:18px;margin:0 0 4px}
+.pin-head .sub{margin:0}
+  .pin-input{letter-spacing:3px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
 
 /* ============ 主区 ============ */
 .main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
@@ -165,6 +195,21 @@ html[data-theme="dark"] body::before{
 }
 .pill-btn:hover{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 34%,var(--line))}
 .pill-btn svg{width:15px;height:15px}
+.lang-wrap{position:relative}
+.lang-menu{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:154px;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow-lg);padding:6px;display:none;flex-direction:column;gap:2px;
+}
+.lang-menu.show{display:flex}
+.lang-menu button{
+  border:0;background:transparent;color:var(--text);font-family:inherit;font-size:12.5px;
+  padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.lang-menu button:hover{background:var(--primary-soft);color:var(--primary)}
+.lang-menu button.on{color:var(--primary);font-weight:600}
+.lang-menu button small{color:var(--text-3);font-size:11px}
 .primary-btn{
   height:38px;border-radius:12px;border:0;cursor:pointer;padding:0 15px;font-family:inherit;
   color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
@@ -204,13 +249,15 @@ html[data-theme="dark"] body::before{
 .card-top{display:flex;align-items:flex-start;gap:11px}
 .fav{
   width:38px;height:38px;flex:0 0 38px;border-radius:11px;position:relative;
-  display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:700;font-size:15px;
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  box-shadow:0 4px 12px rgba(16,24,40,.14);
+  display:grid;place-items:center;overflow:hidden;
+  background:var(--surface-2);border:1px solid var(--line);
 }
-.fav img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
+.fav img{width:100%;height:100%;object-fit:contain;padding:4px;background:#fff;position:relative;z-index:1}
 html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
-.fav span{position:absolute;inset:0;display:grid;place-items:center}
+.fav-letter{
+  position:absolute;inset:0;display:none;place-items:center;z-index:0;
+  color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;
+}
 .card-main{flex:1;min-width:0}
 .card-title{
   font-size:14.5px;font-weight:650;line-height:1.35;margin:1px 0 3px;
@@ -374,6 +421,8 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
   .sync-card{flex:1;padding:8px 10px}
   .side-actions{flex:0 0 auto}
   .ghost-btn{flex:0 0 auto;padding:8px 10px}
+  .ghost-btn span{display:none}
+  .vault-btn{padding:8px 9px}
   .main{overflow:visible}
   .topbar{padding:14px 16px 6px;flex-wrap:wrap}
   .search{order:2;width:100%;flex:1 0 100%}
@@ -437,6 +486,10 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0l-4 4m4-4l4 4M4 21h16"/></svg>
           导出
         </button>
+        <button class="ghost-btn vault-btn" id="btnVault" title="隐私空间（本机专属，不上云）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+          <span>隐私空间</span>
+        </button>
       </div>
     </div>
   </aside>
@@ -450,6 +503,13 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
         <span class="kbd">/</span>
       </div>
       <div class="top-actions">
+        <div class="lang-wrap">
+          <button class="pill-btn" id="btnLang" title="切换语言">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span>中</span>
+          </button>
+          <div class="lang-menu" id="langMenu"></div>
+        </div>
         <button class="pill-btn" id="btnTheme" title="切换深浅色">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <span>主题</span>
@@ -465,6 +525,10 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
       <div class="head-left">
         <h2><i id="headDot"></i><span id="headTitle">全部收藏</span></h2>
         <div class="count" id="headCount"></div>
+        <span class="vault-chip" id="vaultChip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          加密上云 · 仅你可见
+        </span>
       </div>
       <div class="head-right">
         <div class="seg" id="sortSeg">
@@ -543,6 +607,32 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
   </div>
 </div>
 
+<!-- ===== 隐私空间密码弹窗 ===== -->
+<div class="mask" id="pinMask">
+  <div class="modal" style="width:min(380px,100%)" role="dialog" aria-modal="true">
+    <div class="pin-head">
+      <div class="pin-lock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+      </div>
+      <h3 id="pinTitle">进入隐私空间</h3>
+      <p class="sub" id="pinSub">输入密码后查看，退出即自动上锁</p>
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input class="input pin-input" id="pinInput" type="password" inputmode="numeric" placeholder="至少 4 位" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field" id="pinField2" style="display:none">
+      <label>再输一次确认</label>
+      <input class="input pin-input" id="pinInput2" type="password" inputmode="numeric" placeholder="再输一遍" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="hint" id="pinHint" style="margin:0"></p>
+    <div class="modal-foot">
+      <button class="btn" id="pinCancel">取消</button>
+      <button class="btn btn-main" id="pinGo">进入</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== 云同步抽屉 ===== -->
 <div class="drawer" id="drawer">
   <div class="drawer-head">
@@ -568,7 +658,7 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
   </div>
 
   <p class="hint">
-    数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。
+    数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。隐私空间里的内容会单独加密后再放进去，只有知道密码的设备能解开。
   </p>
 
   <div class="divider">数据</div>
@@ -610,10 +700,110 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 
 /* ============ 常量与工具 ============ */
 var LS_DATA = "bm.v1.data";
+var LS_VAULT = "bm.v3.vault";
 var LS_THEME = "bm.v1.theme";
 var LS_UI = "bm.v1.ui";
 var CAT_COLORS = ["#4f63e8","#7c5cf5","#0ea5e9","#10b981","#f59e0b","#ef4444","#ec4899","#14b8a6","#8b5cf6","#64748b"];
 var UNCAT_ID = "__uncat";
+
+var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能看":"Cloud sync · any device","隐私空间 · 仅存本机":"Private · this device","分类":"Categories","新建分类":"New category","编辑分类":"Edit category","全部收藏":"All","未分类":"Uncategorized","导入":"Import","导出":"Export","隐私空间":"Private","上锁":"Lock","搜索标题、网址、备注…":"Search title, URL, note…","主题":"Theme","添加网址":"Add","最近":"Recent","名称":"Name","收藏":"Starred","这里还空着":"Nothing here yet","把常逛的网站收进来，加上分类，换设备也能随时找得到。":"Save the sites you visit often, sort them into categories, and reach them from any device.","隐私空间还是空的":"Your private space is empty","这里的收藏会加密后同步到云端，其他设备要输同一个密码才能看到；退出后自动隐藏。":"Items here are encrypted before syncing to the cloud; other devices need the same password, and they hide once you lock.","没有匹配的网址":"No matches","换个关键词试试，或者清空搜索。":"Try another keyword, or clear the search.","清空搜索":"Clear search","分类帮你把网址分组，侧栏可切换":"Categories group your links; switch them from the sidebar","分类名称":"Category name","例如：工作 / 学习 / 工具":"e.g. Work / Study / Tools","颜色":"Color","删除分类":"Delete category","取消":"Cancel","保存":"Save","删除":"Delete","网址":"URL","标题":"Title","给这个网址起个名字":"Name this site","备注（可选）":"Note (optional)","为什么收藏它？":"Why did you save it?","＋ 新分类":"+ New category","编辑网址":"Edit link","改完保存，约 1 秒后同步到云端":"Saving pushes the change to the cloud in about a second","粘贴链接，标题留空会自动用域名":"Paste a link; an empty title falls back to the domain","云同步":"Cloud sync","未开启云同步":"Cloud sync off","点击设置":"Tap to set up","云同步已开启":"Cloud sync on","正在同步…":"Syncing…","稍等":"Hold on…","令牌无效":"Invalid token","请更换 Gitee 令牌":"Replace the Gitee token","云端没连上":"Cloud unreachable","已存本机，稍后自动重试":"Saved locally, will retry","等待首次同步":"Waiting for first sync","已同步 · {t}":"Synced · {t}","已有同步码？（也可整串「码#令牌」粘贴）":"Have a sync code? (you can paste \"code#token\")","粘贴同步码，或「码#令牌」整串":"Paste the code, or the whole \"code#token\"","连接":"Connect","断开":"Disconnect","数据":"Data","复制全部数据（JSON）":"Copy all data (JSON)","批量导入":"Bulk import","每行一个网址，支持「标题 + 空格 + 网址」。会加到当前分类（未选分类则归入「未分类」）。":"One URL per line; \"title + space + URL\" works too. Added to the current category (Uncategorized if none).","导入到分类":"Import into","开始导入":"Start import","Gitee 私人令牌":"Gitee private token","粘贴令牌，只保存在这台设备":"Paste the token; it stays on this device","保存并创建云端收藏":"Save and create cloud storage","令牌已保存，还没有云端空间":"Token saved, no cloud storage yet","创建云端空间":"Create cloud storage","更换令牌":"Change token","令牌已保存，云端空间已就绪":"Token saved, cloud storage ready","同步码（换设备时和令牌一起粘贴）":"Sync code (paste it with the token on a new device)","立即同步":"Sync now","复制同步码":"Copy code","复制「码+令牌」":"Copy \"code+token\"","密码":"Password","至少 4 位":"At least 4 characters","再输一次确认":"Confirm password","再输一遍":"Type it again","进入隐私空间":"Enter private space","设置隐私空间密码":"Set a password for the private space","输入密码后查看，退出即自动上锁":"Enter the password to view; it locks when you leave","第一次使用，先给它设个密码":"First time here — set a password","解锁进入":"Unlock","创建并进入":"Create and enter","加密上云 · 仅你可见":"Encrypted · only you","密码不会上传；云端只存加密后的密文，换设备输同一个密码即可恢复。":"The password is never uploaded; only ciphertext is stored, and the same password restores it elsewhere.","云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，只勾选 gists，复制令牌粘贴到下面。":"Cloud sync stores data in a Gitee gist. Go to gitee.com → Settings → Private tokens → New, tick only gists, then paste the token below.","换设备时最省事：复制上面「码+令牌」整串，到新设备「云同步」面板整串粘贴即可。":"Easiest on a new device: copy \"code+token\" above and paste it whole into the cloud sync panel.","数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。隐私空间里的内容会单独加密后再放进去，只有知道密码的设备能解开。":"Data lives in your own Gitee gist; this device only caches it. On another device, open the same page and paste the token and code to pull everything back. Edits upload about a second later. Private items are encrypted before they are stored, so only a device with the password can read them.","尚未开启，用 Gitee 令牌创建一个云端收藏":"Not set up yet — create cloud storage with a Gitee token","已添加":"Added","已保存":"Saved","已恢复":"Restored","撤销":"Undo","链接已复制":"Link copied","同步码已复制":"Code copied","分类已创建":"Category created","分类已更新":"Category updated","分类已删除":"Category deleted","已进入隐私空间，退出后自动上锁":"Private space opened; it locks when you leave","已上锁，隐私内容已隐藏":"Locked; private items hidden","密码至少 4 位":"Use at least 4 characters","两次输入不一致":"Passwords don't match","密码不对":"Wrong password","隐私空间已建好，连上云同步后会加密上传":"Private space ready; it will sync encrypted once cloud sync is on","已用这个密码解开云端的隐私数据":"Unlocked the cloud copy with this password","云端已有隐私数据，但这个密码对不上，本次不会覆盖云端":"Cloud already has private data and this password doesn't match; nothing was overwritten","已和云端的隐私数据合并":"Merged with the cloud copy","云端隐私数据的密码对不上，本次只显示本机内容":"Password doesn't match the cloud copy; showing local items only","已连接，收藏已同步":"Connected and synced","没连上，检查同步码或网络":"Couldn't connect; check the code or your network","这个同步码没有数据":"That code has no data","先粘贴同步码":"Paste the code first","同步码格式不对":"Invalid code format","先在上方保存 Gitee 令牌":"Save the Gitee token above first","云端收藏已创建，同步码记得记下来":"Cloud storage created — save the code","创建失败，检查令牌权限或网络":"Creation failed; check token scope or network","连不上 Gitee，检查网络":"Can't reach Gitee; check your network","令牌无效，或创建时没勾 gists 权限":"Invalid token, or gists scope wasn't ticked","已和云端同步":"Synced with the cloud","还没开启云同步":"Cloud sync isn't set up yet","令牌失效，请更换":"Token expired; replace it","云端暂时连不上，稍后自动重试":"Cloud unreachable; retrying later","云端暂时连不上，数据已存本机":"Cloud unreachable; saved locally","云端暂时连不上，隐私数据只存本机":"Cloud unreachable; private data stays local","断开后这台设备不再上传，云端已存的数据不会被删除。":"After disconnecting, this device stops uploading; existing cloud data is kept.","已断开云同步":"Cloud sync disconnected","已复制「码+令牌」，新设备整串粘贴即可":"Copied \"code+token\"; paste it whole on the new device","数据已复制，可粘贴备份":"Data copied; paste it to back up","已导出 JSON 备份":"JSON backup exported","已导出为浏览器书签文件":"Exported as a bookmarks file","没识别出网址，检查一下格式":"No URLs found; check the format","网址格式不对，检查一下":"That URL looks wrong","给分类起个名字":"Give the category a name","JSON 文件读不出来":"Can't read this JSON file","新分类名称":"New category name","正在上传…":"Uploading…","正在创建云端收藏…":"Creating cloud storage…","正在和云端核对…":"Checking with the cloud…","正在拉取云端数据…":"Pulling cloud data…","正在校验令牌…":"Checking the token…","创建失败，稍后重试":"Creation failed; will retry","创建失败：令牌权限不足":"Creation failed: token lacks scope","令牌失效或权限不足":"Token invalid or lacks scope","令牌无效或没有勾选 gists 权限":"Invalid token, or gists scope not granted","刚刚":"just now","{n} 分钟前":"{n} min ago","{n} 小时前":"{n} h ago","{n} 天前":"{n} d ago","{n} 个网址":"{n} links","· 搜索「{q}」":"· search \"{q}\"","· 共 {n}":"· {n} total","已导入 {n} 个网址":"Imported {n} links","已删除「{x}」":"Deleted \"{x}\"","分类「{x}」已创建":"Category \"{x}\" created","删除分类「{x}」？里面的网址会移到未分类。":"Delete category \"{x}\"? Its links move to Uncategorized.","{m}月{d}日":"{m}/{d}","{m}/{d}":"{m}/{d}","或":"or","进入":"Enter","复制链接":"Copy link","编辑":"Edit","切换深浅色":"Toggle theme","导出备份":"Export backup"},"ja":{"网址收藏夹":"ブックマーク","云端同步 · 换设备也能看":"クラウド同期 · どの端末でも","隐私空间 · 仅存本机":"プライベート · この端末のみ","分类":"カテゴリ","新建分类":"カテゴリ作成","编辑分类":"カテゴリ編集","全部收藏":"すべて","未分类":"未分類","导入":"インポート","导出":"エクスポート","隐私空间":"プライベート","上锁":"ロック","搜索标题、网址、备注…":"タイトル・URL・メモを検索…","主题":"テーマ","添加网址":"追加","最近":"新しい順","名称":"名前順","收藏":"お気に入り","这里还空着":"まだ何もありません","把常逛的网站收进来，加上分类，换设备也能随时找得到。":"よく見るサイトを保存してカテゴリ分けしておけば、どの端末からでも見つかります。","隐私空间还是空的":"プライベートはまだ空です","这里的收藏会加密后同步到云端，其他设备要输同一个密码才能看到；退出后自动隐藏。":"ここのサイトは暗号化してクラウドに同期され、同じパスワードを入れた端末だけが見られます。ロックすると隠れます。","没有匹配的网址":"一致するサイトがありません","换个关键词试试，或者清空搜索。":"別のキーワードを試すか、検索をクリアしてください。","清空搜索":"検索をクリア","分类帮你把网址分组，侧栏可切换":"カテゴリでサイトを分類できます。サイドバーで切り替え","分类名称":"カテゴリ名","例如：工作 / 学习 / 工具":"例：仕事 / 学習 / ツール","颜色":"色","删除分类":"カテゴリ削除","取消":"キャンセル","保存":"保存","删除":"削除","网址":"URL","标题":"タイトル","给这个网址起个名字":"このサイトの名前","备注（可选）":"メモ（任意）","为什么收藏它？":"保存した理由","＋ 新分类":"＋ 新規カテゴリ","编辑网址":"リンクを編集","改完保存，约 1 秒后同步到云端":"保存すると約1秒でクラウドに同期されます","粘贴链接，标题留空会自动用域名":"リンクを貼り付け。タイトルが空ならドメインを使います","云同步":"クラウド同期","未开启云同步":"クラウド同期オフ","点击设置":"クリックで設定","云同步已开启":"クラウド同期オン","正在同步…":"同期中…","稍等":"少々お待ちください","令牌无效":"トークンが無効","请更换 Gitee 令牌":"Gitee トークンを変更してください","云端没连上":"クラウドに接続できません","已存本机，稍后自动重试":"端末に保存済み。後で自動再試行","等待首次同步":"初回同期を待機中","已同步 · {t}":"同期済み · {t}","已有同步码？（也可整串「码#令牌」粘贴）":"同期コードをお持ちですか？（「コード#トークン」をまとめて貼り付け可）","粘贴同步码，或「码#令牌」整串":"同期コード、または「コード#トークン」を貼り付け","连接":"接続","断开":"切断","数据":"データ","复制全部数据（JSON）":"全データをコピー（JSON）","批量导入":"一括インポート","每行一个网址，支持「标题 + 空格 + 网址」。会加到当前分类（未选分类则归入「未分类」）。":"1行に1つのURL。「タイトル + スペース + URL」も可。現在のカテゴリに追加されます（未選択なら未分類）。","导入到分类":"インポート先","开始导入":"インポート開始","Gitee 私人令牌":"Gitee 個人トークン","粘贴令牌，只保存在这台设备":"トークンを貼り付け（この端末のみ保存）","保存并创建云端收藏":"保存してクラウド領域を作成","令牌已保存，还没有云端空间":"トークン保存済み・クラウド領域なし","创建云端空间":"クラウド領域を作成","更换令牌":"トークン変更","令牌已保存，云端空间已就绪":"トークン保存済み・クラウド領域準備完了","同步码（换设备时和令牌一起粘贴）":"同期コード（新しい端末ではトークンと一緒に貼り付け）","立即同步":"今すぐ同期","复制同步码":"コードをコピー","复制「码+令牌」":"「コード+トークン」をコピー","密码":"パスワード","至少 4 位":"4文字以上","再输一次确认":"確認のためもう一度","再输一遍":"もう一度入力","进入隐私空间":"プライベートに入る","设置隐私空间密码":"プライベートのパスワードを設定","输入密码后查看，退出即自动上锁":"パスワードを入力すると表示、閉じると自動ロック","第一次使用，先给它设个密码":"初回はパスワードを設定してください","解锁进入":"ロック解除","创建并进入":"作成して入る","加密上云 · 仅你可见":"暗号化して同期 · あなただけ","密码不会上传；云端只存加密后的密文，换设备输同一个密码即可恢复。":"パスワードはアップロードされません。クラウドには暗号文のみ保存され、同じパスワードで別の端末から復元できます。","云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，只勾选 gists，复制令牌粘贴到下面。":"クラウド同期は Gitee の「コードスニペット」にデータを保存します。gitee.com → 設定 → 個人トークン → 新規作成で gists だけを選び、トークンを下に貼り付けてください。","换设备时最省事：复制上面「码+令牌」整串，到新设备「云同步」面板整串粘贴即可。":"新しい端末では上の「コード+トークン」をまとめてコピーし、クラウド同期パネルにそのまま貼り付けるのが簡単です。","数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。隐私空间里的内容会单独加密后再放进去，只有知道密码的设备能解开。":"データはご自身の Gitee「コードスニペット」にあり、この端末はキャッシュのみです。別の端末で同じページを開き、トークンとコードを貼れば復元されます。変更は約1秒後にアップロードされます。プライベートの内容は暗号化してから保存され、パスワードを知る端末だけが復号できます。","尚未开启，用 Gitee 令牌创建一个云端收藏":"未設定です。Gitee トークンでクラウド領域を作成してください","已添加":"追加しました","已保存":"保存しました","已恢复":"復元しました","撤销":"元に戻す","链接已复制":"リンクをコピーしました","同步码已复制":"コードをコピーしました","分类已创建":"カテゴリを作成しました","分类已更新":"カテゴリを更新しました","分类已删除":"カテゴリを削除しました","已进入隐私空间，退出后自动上锁":"プライベートに入りました。終了時に自動ロック","已上锁，隐私内容已隐藏":"ロックしました。プライベートは非表示です","密码至少 4 位":"4文字以上にしてください","两次输入不一致":"パスワードが一致しません","密码不对":"パスワードが違います","隐私空间已建好，连上云同步后会加密上传":"作成しました。クラウド同期を有効にすると暗号化して保存されます","已用这个密码解开云端的隐私数据":"このパスワードでクラウドのデータを復号しました","云端已有隐私数据，但这个密码对不上，本次不会覆盖云端":"クラウドにデータがありますが、パスワードが一致しないため上書きしません","已和云端的隐私数据合并":"クラウドのデータと統合しました","云端隐私数据的密码对不上，本次只显示本机内容":"クラウドのパスワードが一致しないため、この端末の内容のみ表示します","已连接，收藏已同步":"接続して同期しました","没连上，检查同步码或网络":"接続できません。コードかネットワークを確認してください","这个同步码没有数据":"このコードにはデータがありません","先粘贴同步码":"先にコードを貼り付けてください","同步码格式不对":"コードの形式が正しくありません","先在上方保存 Gitee 令牌":"上で Gitee トークンを保存してください","云端收藏已创建，同步码记得记下来":"クラウド領域を作成しました。コードを控えてください","创建失败，检查令牌权限或网络":"作成に失敗しました。権限かネットワークを確認してください","连不上 Gitee，检查网络":"Gitee に接続できません。ネットワークを確認してください","令牌无效，或创建时没勾 gists 权限":"トークンが無効、または gists 権限がありません","已和云端同步":"クラウドと同期しました","还没开启云同步":"クラウド同期が未設定です","令牌失效，请更换":"トークンが無効です。変更してください","云端暂时连不上，稍后自动重试":"クラウドに接続できません。後で再試行します","云端暂时连不上，数据已存本机":"クラウドに接続できません。端末に保存しました","云端暂时连不上，隐私数据只存本机":"クラウドに接続できません。プライベートは端末のみ","断开后这台设备不再上传，云端已存的数据不会被删除。":"切断後この端末はアップロードしません。クラウドのデータは残ります。","已断开云同步":"クラウド同期を切断しました","已复制「码+令牌」，新设备整串粘贴即可":"「コード+トークン」をコピーしました。新しい端末でまとめて貼り付け","数据已复制，可粘贴备份":"データをコピーしました。貼り付けてバックアップできます","已导出 JSON 备份":"JSON バックアップを書き出しました","已导出为浏览器书签文件":"ブックマークファイルを書き出しました","没识别出网址，检查一下格式":"URL を認識できません。形式を確認してください","网址格式不对，检查一下":"URL の形式が正しくありません","给分类起个名字":"カテゴリ名を入力してください","JSON 文件读不出来":"JSON を読み込めません","新分类名称":"新しいカテゴリ名","正在上传…":"アップロード中…","正在创建云端收藏…":"クラウド領域を作成中…","正在和云端核对…":"クラウドと照合中…","正在拉取云端数据…":"クラウドから取得中…","正在校验令牌…":"トークンを確認中…","创建失败，稍后重试":"作成に失敗しました。後で再試行します","创建失败：令牌权限不足":"作成失敗：権限不足","令牌失效或权限不足":"トークンが無効か権限不足","令牌无效或没有勾选 gists 权限":"トークンが無効、または gists 権限なし","刚刚":"たった今","{n} 分钟前":"{n}分前","{n} 小时前":"{n}時間前","{n} 天前":"{n}日前","{n} 个网址":"{n} 件","· 搜索「{q}」":"· 「{q}」を検索","· 共 {n}":"· 全 {n} 件","已导入 {n} 个网址":"{n} 件インポートしました","已删除「{x}」":"「{x}」を削除しました","分类「{x}」已创建":"カテゴリ「{x}」を作成しました","删除分类「{x}」？里面的网址会移到未分类。":"カテゴリ「{x}」を削除しますか？中のサイトは未分類に移動します。","{m}月{d}日":"{m}/{d}","{m}/{d}":"{m}/{d}","或":"または","进入":"入る","复制链接":"リンクをコピー","编辑":"編集","切换深浅色":"テーマ切替","导出备份":"バックアップ書き出し"},"ko":{"网址收藏夹":"북마크","云端同步 · 换设备也能看":"클라우드 동기화 · 어느 기기에서나","隐私空间 · 仅存本机":"비공개 · 이 기기만","分类":"카테고리","新建分类":"카테고리 만들기","编辑分类":"카테고리 편집","全部收藏":"전체","未分类":"미분류","导入":"가져오기","导出":"내보내기","隐私空间":"비공개 공간","上锁":"잠금","搜索标题、网址、备注…":"제목·주소·메모 검색…","主题":"테마","添加网址":"추가","最近":"최신순","名称":"이름순","收藏":"즐겨찾기","这里还空着":"아직 비어 있어요","把常逛的网站收进来，加上分类，换设备也能随时找得到。":"자주 보는 사이트를 저장하고 카테고리로 나누면 다른 기기에서도 찾을 수 있어요.","隐私空间还是空的":"비공개 공간이 비어 있어요","这里的收藏会加密后同步到云端，其他设备要输同一个密码才能看到；退出后自动隐藏。":"여기 항목은 암호화되어 클라우드로 동기화되며, 같은 비밀번호를 입력한 기기만 볼 수 있어요. 잠그면 숨겨집니다.","没有匹配的网址":"일치하는 사이트가 없어요","换个关键词试试，或者清空搜索。":"다른 검색어를 입력하거나 검색을 지워 보세요.","清空搜索":"검색 지우기","分类帮你把网址分组，侧栏可切换":"카테고리로 사이트를 묶습니다. 사이드바에서 전환","分类名称":"카테고리 이름","例如：工作 / 学习 / 工具":"예: 업무 / 학습 / 도구","颜色":"색상","删除分类":"카테고리 삭제","取消":"취소","保存":"저장","删除":"삭제","网址":"URL","标题":"제목","给这个网址起个名字":"이 사이트의 이름","备注（可选）":"메모(선택)","为什么收藏它？":"저장한 이유","＋ 新分类":"＋ 새 카테고리","编辑网址":"링크 편집","改完保存，约 1 秒后同步到云端":"저장하면 약 1초 뒤 클라우드에 동기화됩니다","粘贴链接，标题留空会自动用域名":"링크를 붙여넣으세요. 제목이 비어 있으면 도메인을 사용합니다","云同步":"클라우드 동기화","未开启云同步":"동기화 꺼짐","点击设置":"눌러서 설정","云同步已开启":"동기화 켜짐","正在同步…":"동기화 중…","稍等":"잠시만요","令牌无效":"토큰이 유효하지 않음","请更换 Gitee 令牌":"Gitee 토큰을 교체하세요","云端没连上":"클라우드에 연결되지 않음","已存本机，稍后自动重试":"기기에 저장됨, 잠시 후 재시도","等待首次同步":"첫 동기화 대기 중","已同步 · {t}":"동기화됨 · {t}","已有同步码？（也可整串「码#令牌」粘贴）":"동기화 코드가 있나요? (\"코드#토큰\" 통째로 붙여넣기 가능)","粘贴同步码，或「码#令牌」整串":"동기화 코드 또는 \"코드#토큰\" 붙여넣기","连接":"연결","断开":"연결 해제","数据":"데이터","复制全部数据（JSON）":"전체 데이터 복사(JSON)","批量导入":"일괄 가져오기","每行一个网址，支持「标题 + 空格 + 网址」。会加到当前分类（未选分类则归入「未分类」）。":"한 줄에 URL 하나. \"제목 + 공백 + URL\"도 가능. 현재 카테고리에 추가됩니다(미선택 시 미분류).","导入到分类":"가져올 카테고리","开始导入":"가져오기 시작","Gitee 私人令牌":"Gitee 개인 토큰","粘贴令牌，只保存在这台设备":"토큰 붙여넣기(이 기기에만 저장)","保存并创建云端收藏":"저장하고 클라우드 공간 만들기","令牌已保存，还没有云端空间":"토큰 저장됨, 클라우드 공간 없음","创建云端空间":"클라우드 공간 만들기","更换令牌":"토큰 변경","令牌已保存，云端空间已就绪":"토큰 저장됨, 클라우드 공간 준비됨","同步码（换设备时和令牌一起粘贴）":"동기화 코드(새 기기에서 토큰과 함께 붙여넣기)","立即同步":"지금 동기화","复制同步码":"코드 복사","复制「码+令牌」":"\"코드+토큰\" 복사","密码":"비밀번호","至少 4 位":"4자 이상","再输一次确认":"확인을 위해 한 번 더","再输一遍":"다시 입력","进入隐私空间":"비공개 공간 들어가기","设置隐私空间密码":"비공개 공간 비밀번호 설정","输入密码后查看，退出即自动上锁":"비밀번호를 입력하면 표시되고, 나가면 자동 잠금","第一次使用，先给它设个密码":"처음 사용이니 비밀번호를 설정하세요","解锁进入":"잠금 해제","创建并进入":"만들고 들어가기","加密上云 · 仅你可见":"암호화 후 동기화 · 나만 보기","密码不会上传；云端只存加密后的密文，换设备输同一个密码即可恢复。":"비밀번호는 업로드되지 않습니다. 클라우드에는 암호문만 저장되며, 같은 비밀번호로 다른 기기에서 복원할 수 있습니다.","云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，只勾选 gists，复制令牌粘贴到下面。":"클라우드 동기화는 Gitee의 코드 조각에 데이터를 저장합니다. gitee.com → 설정 → 개인 토큰 → 새로 만들기에서 gists만 선택하고 토큰을 아래에 붙여넣으세요.","换设备时最省事：复制上面「码+令牌」整串，到新设备「云同步」面板整串粘贴即可。":"새 기기에서는 위의 \"코드+토큰\"을 통째로 복사해 클라우드 동기화 패널에 붙여넣는 것이 가장 간단합니다.","数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。隐私空间里的内容会单独加密后再放进去，只有知道密码的设备能解开。":"데이터는 직접 소유한 Gitee 코드 조각에 있고, 이 기기는 캐시만 합니다. 다른 기기에서 같은 페이지를 열고 토큰과 코드를 붙여넣으면 복원됩니다. 변경은 약 1초 뒤 업로드됩니다. 비공개 항목은 암호화 후 저장되어 비밀번호를 아는 기기만 열 수 있습니다.","尚未开启，用 Gitee 令牌创建一个云端收藏":"아직 설정되지 않음 — Gitee 토큰으로 클라우드 공간 만들기","已添加":"추가했습니다","已保存":"저장했습니다","已恢复":"복원했습니다","撤销":"실행 취소","链接已复制":"링크를 복사했습니다","同步码已复制":"코드를 복사했습니다","分类已创建":"카테고리를 만들었습니다","分类已更新":"카테고리를 업데이트했습니다","分类已删除":"카테고리를 삭제했습니다","已进入隐私空间，退出后自动上锁":"비공개 공간에 들어왔습니다. 나가면 자동 잠금","已上锁，隐私内容已隐藏":"잠겼습니다. 비공개 항목은 숨겨졌습니다","密码至少 4 位":"4자 이상이어야 합니다","两次输入不一致":"비밀번호가 일치하지 않습니다","密码不对":"비밀번호가 올바르지 않습니다","隐私空间已建好，连上云同步后会加密上传":"만들어졌습니다. 클라우드 동기화를 켜면 암호화되어 업로드됩니다","已用这个密码解开云端的隐私数据":"이 비밀번호로 클라우드 데이터를 열었습니다","云端已有隐私数据，但这个密码对不上，本次不会覆盖云端":"클라우드에 데이터가 있지만 비밀번호가 맞지 않아 덮어쓰지 않았습니다","已和云端的隐私数据合并":"클라우드 데이터와 병합했습니다","云端隐私数据的密码对不上，本次只显示本机内容":"비밀번호가 맞지 않아 이 기기의 내용만 표시합니다","已连接，收藏已同步":"연결되어 동기화되었습니다","没连上，检查同步码或网络":"연결하지 못했습니다. 코드나 네트워크를 확인하세요","这个同步码没有数据":"이 코드에는 데이터가 없습니다","先粘贴同步码":"먼저 코드를 붙여넣으세요","同步码格式不对":"코드 형식이 올바르지 않습니다","先在上方保存 Gitee 令牌":"위에서 Gitee 토큰을 먼저 저장하세요","云端收藏已创建，同步码记得记下来":"클라우드 공간을 만들었습니다. 코드를 기록해 두세요","创建失败，检查令牌权限或网络":"생성 실패. 권한이나 네트워크를 확인하세요","连不上 Gitee，检查网络":"Gitee에 연결할 수 없습니다. 네트워크를 확인하세요","令牌无效，或创建时没勾 gists 权限":"토큰이 유효하지 않거나 gists 권한이 없습니다","已和云端同步":"클라우드와 동기화했습니다","还没开启云同步":"클라우드 동기화가 아직 꺼져 있습니다","令牌失效，请更换":"토큰이 만료되었습니다. 교체하세요","云端暂时连不上，稍后自动重试":"클라우드에 연결할 수 없습니다. 잠시 후 재시도","云端暂时连不上，数据已存本机":"클라우드에 연결할 수 없습니다. 기기에 저장했습니다","云端暂时连不上，隐私数据只存本机":"클라우드에 연결할 수 없습니다. 비공개 데이터는 기기에만","断开后这台设备不再上传，云端已存的数据不会被删除。":"연결을 해제하면 이 기기는 업로드하지 않습니다. 클라우드 데이터는 유지됩니다.","已断开云同步":"클라우드 동기화 연결을 해제했습니다","已复制「码+令牌」，新设备整串粘贴即可":"\"코드+토큰\"을 복사했습니다. 새 기기에서 통째로 붙여넣으세요","数据已复制，可粘贴备份":"데이터를 복사했습니다. 붙여넣어 백업하세요","已导出 JSON 备份":"JSON 백업을 내보냈습니다","已导出为浏览器书签文件":"북마크 파일로 내보냈습니다","没识别出网址，检查一下格式":"URL을 찾지 못했습니다. 형식을 확인하세요","网址格式不对，检查一下":"URL 형식이 올바르지 않습니다","给分类起个名字":"카테고리 이름을 입력하세요","JSON 文件读不出来":"JSON 파일을 읽을 수 없습니다","新分类名称":"새 카테고리 이름","正在上传…":"업로드 중…","正在创建云端收藏…":"클라우드 공간 생성 중…","正在和云端核对…":"클라우드와 확인 중…","正在拉取云端数据…":"클라우드 데이터 가져오는 중…","正在校验令牌…":"토큰 확인 중…","创建失败，稍后重试":"생성 실패. 잠시 후 재시도","创建失败：令牌权限不足":"생성 실패: 권한 부족","令牌失效或权限不足":"토큰이 유효하지 않거나 권한 부족","令牌无效或没有勾选 gists 权限":"토큰이 유효하지 않거나 gists 권한이 없습니다","刚刚":"방금","{n} 分钟前":"{n}분 전","{n} 小时前":"{n}시간 전","{n} 天前":"{n}일 전","{n} 个网址":"{n}개","· 搜索「{q}」":"· \"{q}\" 검색","· 共 {n}":"· 총 {n}개","已导入 {n} 个网址":"{n}개를 가져왔습니다","已删除「{x}」":"\"{x}\"을(를) 삭제했습니다","分类「{x}」已创建":"카테고리 \"{x}\"을(를) 만들었습니다","删除分类「{x}」？里面的网址会移到未分类。":"카테고리 \"{x}\"을(를) 삭제할까요? 안의 사이트는 미분류로 이동합니다.","{m}月{d}日":"{m}/{d}","{m}/{d}":"{m}/{d}","或":"또는","进入":"들어가기","复制链接":"링크 복사","编辑":"편집","切换深浅色":"테마 전환","导出备份":"백업 내보내기"},"ru":{"网址收藏夹":"Закладки","云端同步 · 换设备也能看":"Облако · на любом устройстве","隐私空间 · 仅存本机":"Приватное · только здесь","分类":"Категории","新建分类":"Новая категория","编辑分类":"Изменить категорию","全部收藏":"Все","未分类":"Без категории","导入":"Импорт","导出":"Экспорт","隐私空间":"Приватное","上锁":"Заблокировать","搜索标题、网址、备注…":"Поиск по названию, ссылке, заметке…","主题":"Тема","添加网址":"Добавить","最近":"Сначала новые","名称":"По имени","收藏":"Избранное","这里还空着":"Здесь пока пусто","把常逛的网站收进来，加上分类，换设备也能随时找得到。":"Сохраняйте часто посещаемые сайты, группируйте по категориям — они будут доступны на любом устройстве.","隐私空间还是空的":"Приватное пространство пусто","这里的收藏会加密后同步到云端，其他设备要输同一个密码才能看到；退出后自动隐藏。":"Элементы здесь шифруются перед отправкой в облако; другие устройства видят их только с тем же паролем, а при блокировке они скрываются.","没有匹配的网址":"Ничего не найдено","换个关键词试试，或者清空搜索。":"Попробуйте другой запрос или очистите поиск.","清空搜索":"Очистить поиск","分类帮你把网址分组，侧栏可切换":"Категории группируют ссылки; переключайте в боковой панели","分类名称":"Название категории","例如：工作 / 学习 / 工具":"например: Работа / Учёба / Инструменты","颜色":"Цвет","删除分类":"Удалить категорию","取消":"Отмена","保存":"Сохранить","删除":"Удалить","网址":"Ссылка","标题":"Название","给这个网址起个名字":"Название этого сайта","备注（可选）":"Заметка (необязательно)","为什么收藏它？":"Зачем сохранили?","＋ 新分类":"+ Новая категория","编辑网址":"Изменить ссылку","改完保存，约 1 秒后同步到云端":"После сохранения изменения уйдут в облако примерно через секунду","粘贴链接，标题留空会自动用域名":"Вставьте ссылку; пустое название заменится доменом","云同步":"Облачная синхронизация","未开启云同步":"Синхронизация выключена","点击设置":"Нажмите, чтобы настроить","云同步已开启":"Синхронизация включена","正在同步…":"Синхронизация…","稍等":"Секунду","令牌无效":"Неверный токен","请更换 Gitee 令牌":"Замените токен Gitee","云端没连上":"Облако недоступно","已存本机，稍后自动重试":"Сохранено локально, повтор позже","等待首次同步":"Ожидание первой синхронизации","已同步 · {t}":"Синхронизировано · {t}","已有同步码？（也可整串「码#令牌」粘贴）":"Есть код синхронизации? (можно вставить «код#токен»)","粘贴同步码，或「码#令牌」整串":"Вставьте код или «код#токен»","连接":"Подключить","断开":"Отключить","数据":"Данные","复制全部数据（JSON）":"Копировать все данные (JSON)","批量导入":"Массовый импорт","每行一个网址，支持「标题 + 空格 + 网址」。会加到当前分类（未选分类则归入「未分类」）。":"По одной ссылке в строке; «название + пробел + ссылка» тоже подходит. Добавится в текущую категорию (иначе «Без категории»).","导入到分类":"Импортировать в","开始导入":"Начать импорт","Gitee 私人令牌":"Личный токен Gitee","粘贴令牌，只保存在这台设备":"Вставьте токен; он хранится только на этом устройстве","保存并创建云端收藏":"Сохранить и создать облачное хранилище","令牌已保存，还没有云端空间":"Токен сохранён, хранилища ещё нет","创建云端空间":"Создать облачное хранилище","更换令牌":"Сменить токен","令牌已保存，云端空间已就绪":"Токен сохранён, хранилище готово","同步码（换设备时和令牌一起粘贴）":"Код синхронизации (на новом устройстве вставьте вместе с токеном)","立即同步":"Синхронизировать сейчас","复制同步码":"Копировать код","复制「码+令牌」":"Копировать «код+токен»","密码":"Пароль","至少 4 位":"Не менее 4 символов","再输一次确认":"Подтвердите пароль","再输一遍":"Введите ещё раз","进入隐私空间":"Войти в приватное пространство","设置隐私空间密码":"Задайте пароль","输入密码后查看，退出即自动上锁":"Введите пароль, чтобы увидеть; при выходе блокируется","第一次使用，先给它设个密码":"Первый запуск — задайте пароль","解锁进入":"Разблокировать","创建并进入":"Создать и войти","加密上云 · 仅你可见":"Зашифровано · только вы","密码不会上传；云端只存加密后的密文，换设备输同一个密码即可恢复。":"Пароль не загружается; в облаке только шифротекст, тот же пароль восстановит данные на другом устройстве.","云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，只勾选 gists，复制令牌粘贴到下面。":"Синхронизация хранит данные в Gitee-гисте. Откройте gitee.com → Настройки → Личные токены → Создать, отметьте только gists и вставьте токен ниже.","换设备时最省事：复制上面「码+令牌」整串，到新设备「云同步」面板整串粘贴即可。":"На новом устройстве проще всего: скопируйте «код+токен» выше и вставьте целиком в панель синхронизации.","数据存在你自己的 Gitee「代码片段」里，本机只做缓存。换设备时打开同一个网页，粘贴令牌和同步码，收藏就会拉过来；每次改动约 1 秒后自动上传。隐私空间里的内容会单独加密后再放进去，只有知道密码的设备能解开。":"Данные хранятся в вашем собственном Gitee-гисте, устройство лишь кэширует их. На другом устройстве откройте эту же страницу и вставьте токен и код — всё подтянется. Изменения уходят в облако примерно через секунду. Приватные элементы шифруются перед сохранением, расшифровать их может только устройство со паролем.","尚未开启，用 Gitee 令牌创建一个云端收藏":"Ещё не настроено — создайте хранилище с токеном Gitee","已添加":"Добавлено","已保存":"Сохранено","已恢复":"Восстановлено","撤销":"Отменить","链接已复制":"Ссылка скопирована","同步码已复制":"Код скопирован","分类已创建":"Категория создана","分类已更新":"Категория обновлена","分类已删除":"Категория удалена","已进入隐私空间，退出后自动上锁":"Вход выполнен; при выходе блокируется","已上锁，隐私内容已隐藏":"Заблокировано; приватные элементы скрыты","密码至少 4 位":"Не менее 4 символов","两次输入不一致":"Пароли не совпадают","密码不对":"Неверный пароль","隐私空间已建好，连上云同步后会加密上传":"Создано; при включённой синхронизации зашифруется и загрузится","已用这个密码解开云端的隐私数据":"Данные в облаке расшифрованы этим паролем","云端已有隐私数据，但这个密码对不上，本次不会覆盖云端":"В облаке есть данные, но пароль не совпал — ничего не перезаписано","已和云端的隐私数据合并":"Данные объединены с облаком","云端隐私数据的密码对不上，本次只显示本机内容":"Пароль не совпал — показаны только локальные данные","已连接，收藏已同步":"Подключено и синхронизировано","没连上，检查同步码或网络":"Не удалось подключиться: проверьте код или сеть","这个同步码没有数据":"В этом коде нет данных","先粘贴同步码":"Сначала вставьте код","同步码格式不对":"Неверный формат кода","先在上方保存 Gitee 令牌":"Сначала сохраните токен Gitee выше","云端收藏已创建，同步码记得记下来":"Хранилище создано — сохраните код","创建失败，检查令牌权限或网络":"Не удалось создать: проверьте права токена или сеть","连不上 Gitee，检查网络":"Gitee недоступен; проверьте сеть","令牌无效，或创建时没勾 gists 权限":"Неверный токен или не отмечен доступ gists","已和云端同步":"Синхронизировано с облаком","还没开启云同步":"Синхронизация ещё не включена","令牌失效，请更换":"Токен недействителен, замените его","云端暂时连不上，稍后自动重试":"Облако недоступно; повтор позже","云端暂时连不上，数据已存本机":"Облако недоступно; сохранено локально","云端暂时连不上，隐私数据只存本机":"Облако недоступно; приватные данные только локально","断开后这台设备不再上传，云端已存的数据不会被删除。":"После отключения устройство не загружает данные; данные в облаке сохранятся.","已断开云同步":"Синхронизация отключена","已复制「码+令牌」，新设备整串粘贴即可":"Скопировано «код+токен»; вставьте целиком на новом устройстве","数据已复制，可粘贴备份":"Данные скопированы; вставьте, чтобы сделать резервную копию","已导出 JSON 备份":"Резервная копия JSON сохранена","已导出为浏览器书签文件":"Экспортировано в файл закладок","没识别出网址，检查一下格式":"Ссылки не найдены, проверьте формат","网址格式不对，检查一下":"Неверный формат ссылки","给分类起个名字":"Введите название категории","JSON 文件读不出来":"Не удалось прочитать JSON","新分类名称":"Название новой категории","正在上传…":"Загрузка…","正在创建云端收藏…":"Создание хранилища…","正在和云端核对…":"Сверка с облаком…","正在拉取云端数据…":"Получение данных…","正在校验令牌…":"Проверка токена…","创建失败，稍后重试":"Не удалось создать, повтор позже","创建失败：令牌权限不足":"Не удалось: недостаточно прав","令牌失效或权限不足":"Токен недействителен или нет прав","令牌无效或没有勾选 gists 权限":"Токен неверен или нет прав gists","刚刚":"только что","{n} 分钟前":"{n} мин назад","{n} 小时前":"{n} ч назад","{n} 天前":"{n} дн. назад","{n} 个网址":"{n} ссылок","· 搜索「{q}」":"· поиск «{q}»","· 共 {n}":"· всего {n}","已导入 {n} 个网址":"Импортировано {n} ссылок","已删除「{x}」":"Удалено «{x}»","分类「{x}」已创建":"Категория «{x}» создана","删除分类「{x}」？里面的网址会移到未分类。":"Удалить категорию «{x}»? Ссылки перейдут в «Без категории».","{m}月{d}日":"{m}/{d}","{m}/{d}":"{m}/{d}","或":"или","进入":"Войти","复制链接":"Копировать ссылку","编辑":"Изменить","切换深浅色":"Переключить тему","导出备份":"Экспорт копии"}};
+
+
+/* ============ 多语言 ============ */
+var LANGS = [["zh","简体中文","中"],["en","English","EN"],["ja","日本語","日"],["ko","한국어","한"],["ru","Русский","RU"]];
+var LS_LANG = "bm.v1.lang";
+var lang = "zh";
+var SKIP_SEL = ".card-title,.card-note,.card-host,#codeText,.json-code,.cat:not([data-cat=\"all\"]):not([data-cat=\"__uncat\"]) .cat-name";
+
+function T(key, vars){
+  if(lang === "zh") return key;
+  var d = I18N[lang] || {};
+  var tpl = d[key] !== undefined ? d[key] : key;
+  if(vars) Object.keys(vars).forEach(function(k){ tpl = tpl.split("{" + k + "}").join(String(vars[k])); });
+  return tpl;
+}
+function trText(s){
+  if(lang === "zh" || !s) return s;
+  var d = I18N[lang] || {}, tpl, m;
+  function put(key, a, b){
+    tpl = d[key]; if(tpl === undefined) return null;
+    return tpl.split("{n}").join(a||"").split("{q}").join(a||"").split("{x}").join(a||"").split("{t}").join(a||"").split("{m}").join(a||"").split("{d}").join(b||"");
+  }
+  if(d[s] !== undefined) return d[s];
+  if((m = s.match(/^(\d+) 个网址$/))){ tpl = put("{n} 个网址", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^(\d+) 个网址 · 搜索「(.+)」$/))){ tpl = put("{n} 个网址", m[1]); if(tpl) return tpl + " " + put("· 搜索「{q}」", m[2]); }
+  if((m = s.match(/^(\d+) 个网址 · 共 (\d+)$/))){ tpl = put("{n} 个网址", m[1]); if(tpl) return tpl + " " + put("· 共 {n}", m[2]); }
+  if((m = s.match(/^(\d+) 分钟前$/))){ tpl = put("{n} 分钟前", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^(\d+) 小时前$/))){ tpl = put("{n} 小时前", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^(\d+) 天前$/))){ tpl = put("{n} 天前", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^已同步 · (.+)$/))){ tpl = put("已同步 · {t}", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^已导入 (\d+) 个网址$/))){ tpl = put("已导入 {n} 个网址", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^已删除「(.+)」$/))){ tpl = put("已删除「{x}」", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^分类「(.+)」已创建$/))){ tpl = put("分类「{x}」已创建", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^删除分类「(.+)」？里面的网址会移到未分类。$/))){ tpl = put("删除分类「{x}」？里面的网址会移到未分类。", m[1]); if(tpl) return tpl; }
+  if((m = s.match(/^(\d+)月(\d+)日$/))){ tpl = put("{m}月{d}日", m[1], m[2]); if(tpl) return tpl; }
+  return s;
+}
+var i18nSeen = [];
+function i18nNode(t){
+  var n = t.nodeValue;
+  if(!n || !n.trim()) return;
+  var p = t.parentElement;
+  if(p && p.closest && p.closest(SKIP_SEL)) return;
+  if(p && /^(SCRIPT|STYLE|CODE|TEXTAREA|INPUT|SELECT)$/.test(p.tagName)) return;
+  var rec = t.__zh;
+  if(rec === undefined){
+    rec = t.__zh = n;
+    i18nSeen.push(t);
+  }
+  if(lang === "zh"){ if(t.nodeValue !== rec) t.nodeValue = rec; return; }
+  var lead = rec.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  var mid = lead ? lead[2] : rec;
+  var out = (lead ? lead[1] : "") + trText(mid) + (lead ? lead[3] : "");
+  if(t.nodeValue !== out) t.nodeValue = out;
+}
+function applyI18n(root){
+  root = root || document.body;
+  if(document.__zhTitle === undefined) document.__zhTitle = document.title;
+  document.title = lang === "zh" ? document.__zhTitle : trText(document.__zhTitle);
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var n, list = [];
+  while((n = walker.nextNode())) list.push(n);
+  list.forEach(i18nNode);
+  var els = root.querySelectorAll("[placeholder],[title]");
+  Array.prototype.forEach.call(els, function(el){
+    ["placeholder","title"].forEach(function(attr){
+      var v = el.getAttribute(attr);
+      if(!v) return;
+      var key = "__zh_" + attr;
+      if(el[key] === undefined) el[key] = v;
+      var zh = el[key];
+      var out = lang === "zh" ? zh : trText(zh);
+      if(el.getAttribute(attr) !== out) el.setAttribute(attr, out);
+    });
+  });
+}
+function closeLangMenu(){
+  var m = $("#langMenu");
+  if(m) m.classList.remove("show");
+}
+function setLang(next){
+  lang = next;
+  try{ localStorage.setItem(LS_LANG, next); }catch(e){}
+  document.documentElement.setAttribute("lang", next === "zh" ? "zh-CN" : next);
+  var menu = $("#langMenu");
+  if(menu){
+    menu.innerHTML = LANGS.map(function(x){
+      return '<button' + (x[0] === next ? ' class="on"' : '') + ' data-lang="' + x[0] + '">' + x[1] + '<small>' + x[2] + '</small></button>';
+    }).join("");
+  }
+  var btn = $("#btnLang");
+  if(btn){ var lab = btn.querySelector("span"); if(lab) lab.textContent = (LANGS.filter(function(x){return x[0]===next;})[0]||["zh","","中"])[2]; }
+  renderCats(); renderHead(); renderList();
+  renderSyncBody();
+  applyI18n();
+  closeLangMenu();
+}
 
 function uid(p){ return (p||"id") + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function now(){ return Date.now(); }
@@ -676,6 +866,7 @@ var ui = {
   view: "grid"
 };
 var cloud = { token: "", code: "", status: "off", msg: "", lastAt: 0 };
+var V = { on:false, pinHash:"", pass:"", categories:[], items:[], updatedAt:0 };
 var modalMode = "add";     // add | edit
 var editingId = null;
 var catModalMode = "new";  // new | edit
@@ -716,6 +907,7 @@ function loadLocal(){
     }
   }catch(e){ state = seed(); }
   loadCred();
+  loadVault();
   try{
     var t = localStorage.getItem(LS_THEME);
     if(t) document.documentElement.setAttribute("data-theme", t);
@@ -729,18 +921,38 @@ function loadLocal(){
   }catch(e){}
 }
 function saveLocal(){
-  try{ localStorage.setItem(LS_DATA, JSON.stringify(state)); }catch(e){}
+  try{
+    localStorage.setItem(LS_DATA, JSON.stringify(state));
+    if(V.pinHash){
+      localStorage.setItem(LS_VAULT, JSON.stringify({pinHash:V.pinHash, categories:V.categories, items:V.items, updatedAt:V.updatedAt}));
+    }
+  }catch(e){}
 }
+function loadVault(){
+  try{
+    var raw = localStorage.getItem(LS_VAULT);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(!d) return;
+    V.pinHash = d.pinHash || "";
+    V.categories = Array.isArray(d.categories) ? d.categories : [];
+    V.items = Array.isArray(d.items) ? d.items : [];
+    V.updatedAt = d.updatedAt || 0;
+  }catch(e){}
+}
+/* 当前数据源：隐私空间开启时读 V，否则读 state */
+function ds(){ return V.on ? V : state; }
+function inVault(){ return V.on; }
 function saveUI(){
   try{ localStorage.setItem(LS_UI, JSON.stringify({catId:ui.catId, view:ui.view, sort:ui.sort})); }catch(e){}
 }
 
 /* ============ 分类/条目操作 ============ */
 function liveItems(){
-  return state.items.filter(function(x){ return !x.deleted; });
+  return ds().items.filter(function(x){ return !x.deleted; });
 }
 function liveCats(){
-  return state.categories.filter(function(x){ return !x.deleted; });
+  return ds().categories.filter(function(x){ return !x.deleted; });
 }
 function getCat(id){
   return liveCats().filter(function(c){ return c.id===id; })[0] || null;
@@ -762,9 +974,10 @@ function countByCat(id){
   return list.filter(function(x){ return x.categoryId === id; }).length;
 }
 function touch(){
-  state.updatedAt = now();
+  var d = ds();
+  d.updatedAt = now();
   saveLocal();
-  schedulePush();
+  if(V.on){ scheduleVaultPush(); } else { schedulePush(); }
 }
 
 function addItem(data){
@@ -779,19 +992,19 @@ function addItem(data){
     createdAt: t,
     updatedAt: t
   };
-  state.items.unshift(it);
+  ds().items.unshift(it);
   touch();
   return it;
 }
 function updateItem(id, patch){
-  var it = state.items.filter(function(x){ return x.id===id; })[0];
+  var it = ds().items.filter(function(x){ return x.id===id; })[0];
   if(!it) return;
   Object.keys(patch).forEach(function(k){ it[k]=patch[k]; });
   it.updatedAt = now();
   touch();
 }
 function removeItem(id){
-  var it = state.items.filter(function(x){ return x.id===id; })[0];
+  var it = ds().items.filter(function(x){ return x.id===id; })[0];
   if(!it) return null;
   it.deleted = true;
   it.updatedAt = now();
@@ -799,7 +1012,7 @@ function removeItem(id){
   return it;
 }
 function restoreItem(id){
-  var it = state.items.filter(function(x){ return x.id===id; })[0];
+  var it = ds().items.filter(function(x){ return x.id===id; })[0];
   if(!it) return;
   it.deleted = false;
   it.updatedAt = now();
@@ -808,23 +1021,24 @@ function restoreItem(id){
 function addCat(name, color){
   var t = now();
   var c = {id: uid("c"), name: name, color: color, updatedAt: t, createdAt: t};
-  state.categories.push(c);
+  ds().categories.push(c);
   touch();
   return c;
 }
 function updateCat(id, patch){
-  var c = state.categories.filter(function(x){ return x.id===id; })[0];
+  var c = ds().categories.filter(function(x){ return x.id===id; })[0];
   if(!c) return;
   Object.keys(patch).forEach(function(k){ c[k]=patch[k]; });
   c.updatedAt = now();
   touch();
 }
 function removeCat(id){
-  var c = state.categories.filter(function(x){ return x.id===id; })[0];
+  var d = ds();
+  var c = d.categories.filter(function(x){ return x.id===id; })[0];
   if(!c) return;
   c.deleted = true;
   c.updatedAt = now();
-  state.items.forEach(function(it){
+  d.items.forEach(function(it){
     if(it.categoryId === id && !it.deleted){ it.categoryId = ""; it.updatedAt = now(); }
   });
   if(ui.catId === id) ui.catId = "all";
@@ -896,7 +1110,7 @@ function currentList(){
 
 function renderHead(){
   var title, color;
-  if(ui.catId === "all"){ title="全部收藏"; color="#4f63e8"; }
+  if(ui.catId === "all"){ title = V.on ? "隐私空间" : "全部收藏"; color = V.on ? "#e5484d" : "#4f63e8"; }
   else if(ui.catId === UNCAT_ID){ title="未分类"; color="#94a3b8"; }
   else { var c=getCat(ui.catId); title = c?c.name:"全部收藏"; color = c?c.color:"#4f63e8"; }
   $("#headTitle").textContent = title;
@@ -956,10 +1170,11 @@ function renderList(){
 }
 function emptyHTML(){
   var hasQ = !!ui.q;
+  var vault = V.on && !hasQ;
   return '<div class="empty">' +
     '<div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>' +
-    '<h3>' + (hasQ ? "没有匹配的网址" : "这里还空着") + '</h3>' +
-    '<p>' + (hasQ ? "换个关键词试试，或者清空搜索。" : "把常逛的网站收进来，加上分类，换设备也能随时找得到。") + '</p>' +
+    '<h3>' + (hasQ ? "没有匹配的网址" : (vault ? "隐私空间还是空的" : "这里还空着")) + '</h3>' +
+    '<p>' + (hasQ ? "换个关键词试试，或者清空搜索。" : (vault ? "这里的收藏会加密后同步到云端，其他设备要输同一个密码才能看到；退出后自动隐藏。" : "把常逛的网站收进来，加上分类，换设备也能随时找得到。")) + '</p>' +
     '<div style="display:flex;gap:8px;margin-top:4px">' +
       (hasQ ? '<button class="btn" id="emptyClear">清空搜索</button>' : '') +
       '<button class="btn btn-main" id="emptyAdd">添加网址</button>' +
@@ -969,11 +1184,11 @@ function emptyHTML(){
 function cardHTML(it){
   var host = "";
   try{ host = new URL(it.url).hostname.replace(/^www\./,""); }catch(e){ host = it.url; }
-  var letter = (it.title||host||"?").trim().charAt(0).toUpperCase();
-  var color = hostColor(host || it.url);
   var catName = catNameOf(it.categoryId);
   var catColor = catColorOf(it.categoryId);
-  var favIcon = "https://" + host + "/favicon.ico";
+  var srcs = ["https://" + host + "/favicon.ico", "https://" + host + "/favicon.png", "https://" + host + "/favicon.svg", "https://" + host + "/apple-touch-icon.png"];
+  var letter = (it.title || host || "?").trim().charAt(0).toUpperCase();
+  var color = hostColor(host || it.url);
   return '<div class="card" data-id="'+it.id+'">' +
     '<div class="card-menu">' +
       '<button class="mini" data-act="copy" data-id="'+it.id+'" title="复制链接"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>' +
@@ -981,9 +1196,9 @@ function cardHTML(it){
       '<button class="mini del" data-act="del" data-id="'+it.id+'" title="删除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>' +
     '</div>' +
     '<div class="card-top">' +
-      '<div class="fav" style="background:'+color+'">' +
-        '<img src="'+esc(favIcon)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'" onload="this.nextElementSibling.style.display=\'none\'">' +
-        '<span>'+esc(letter)+'</span>' +
+      '<div class="fav">' +
+        '<img data-fav="0" data-srcs="'+esc(JSON.stringify(srcs))+'" src="'+esc(srcs[0])+'" loading="lazy" referrerpolicy="no-referrer" onerror="bmFavFail(this)" onload="bmFavOk(this)">' +
+        '<span class="fav-letter" style="background:'+color+'">'+esc(letter)+'</span>' +
       '</div>' +
       '<div class="card-main">' +
         '<div class="card-title">'+esc(it.title || host)+'</div>' +
@@ -1000,6 +1215,26 @@ function cardHTML(it){
     '</div>' +
   '</div>';
 }
+
+/* 站点图标加载：逐个尝试常见路径，全部失败就留空白占位（不造字母） */
+window.bmFavFail = function(img){
+  var i = parseInt(img.getAttribute("data-fav") || "0", 10);
+  var srcs = [];
+  try{ srcs = JSON.parse(img.getAttribute("data-srcs") || "[]"); }catch(e){ srcs = []; }
+  if(i + 1 < srcs.length){
+    img.setAttribute("data-fav", String(i + 1));
+    img.src = srcs[i + 1];
+    return;
+  }
+  img.style.display = "none";
+  var lt = img.parentNode && img.parentNode.querySelector(".fav-letter");
+  if(lt) lt.style.display = "grid";
+};
+window.bmFavOk = function(img){
+  img.style.display = "";
+  var lt = img.parentNode && img.parentNode.querySelector(".fav-letter");
+  if(lt) lt.style.display = "none";
+};
 
 function renderAll(){ renderCats(); renderHead(); renderList(); }
 
@@ -1107,6 +1342,7 @@ function toast(msg, actionLabel, actionFn){
     el.appendChild(b);
   }
   wrap.appendChild(el);
+  applyI18n(wrap);
   setTimeout(function(){
     el.style.transition = "opacity .2s, transform .2s";
     el.style.opacity = "0"; el.style.transform = "translateY(6px)";
@@ -1127,6 +1363,211 @@ function fallbackCopy(text){
   document.body.appendChild(ta); ta.select();
   try{ document.execCommand("copy"); }catch(e){}
   ta.remove();
+}
+
+/* ============ 隐私空间 ============ */
+var pinMode = ""; // setup | unlock
+
+function hashPin(pin){
+  var h1 = 0x811c9dc5, h2 = 0x9e3779b9, i, ch;
+  for(i=0;i<pin.length;i++){
+    ch = pin.charCodeAt(i) + i;
+    h1 = ((h1 ^ ch) * 16777619) >>> 0;
+    h2 = ((h2 + ch * (i+1)) * 2654435761) >>> 0;
+  }
+  return (h1>>>0).toString(36) + ":" + (h2>>>0).toString(36);
+}
+function setVaultBtn(on){
+  var b = $("#btnVault");
+  if(!b) return;
+  b.classList.toggle("on", !!on);
+  var label = b.querySelector("span");
+  if(label) label.textContent = on ? "上锁" : "隐私空间";
+}
+function openVaultPin(){
+  if(V.on){ lockVault(); return; }
+  pinMode = V.pinHash ? "unlock" : "setup";
+  $("#pinTitle").textContent = pinMode === "unlock" ? "进入隐私空间" : "设置隐私空间密码";
+  $("#pinSub").textContent = pinMode === "unlock" ? "输入密码后查看，退出即自动上锁" : "第一次使用，先给它设个密码";
+  $("#pinGo").textContent = pinMode === "unlock" ? "解锁进入" : "创建并进入";
+  $("#pinField2").style.display = pinMode === "setup" ? "" : "none";
+  $("#pinHint").textContent = pinMode === "unlock" ? "" : "密码不会上传；云端只存加密后的密文，换设备输同一个密码即可恢复。";
+  $("#pinInput").value = "";
+  $("#pinInput2").value = "";
+  $("#pinMask").classList.add("show");
+  setTimeout(function(){ $("#pinInput").focus(); }, 120);
+}
+function closePin(){ $("#pinMask").classList.remove("show"); }
+function shakePin(){
+  var m = $("#pinMask").querySelector(".modal");
+  m.style.animation = "none";
+  void m.offsetWidth;
+  m.style.animation = "shake .34s";
+}
+async function submitPin(){
+  var v1 = ($("#pinInput").value || "").trim();
+  if(pinMode === "setup"){
+    var v2 = ($("#pinInput2").value || "").trim();
+    if(v1.length < 4){ toast("密码至少 4 位"); shakePin(); return; }
+    if(v1 !== v2){ toast("两次输入不一致"); shakePin(); return; }
+    V.pinHash = hashPin(v1);
+    V.pass = v1;
+    saveLocal();
+    closePin();
+    enterVault();
+    var st = await vaultCloudSync(v1);
+    if(st === "ok"){
+      renderAll();
+      toast("已用这个密码解开云端的隐私数据");
+      await tryPushVault();
+    }else if(st === "none"){
+      await tryPushVault();
+    }else if(st === "fail"){
+      V.pass = "";
+      toast("云端已有隐私数据，但这个密码对不上，本次不会覆盖云端");
+    }else{
+      toast("隐私空间已建好，连上云同步后会加密上传");
+    }
+    return;
+  }
+  if(!v1){ shakePin(); return; }
+  if(hashPin(v1) !== V.pinHash){
+    toast("密码不对");
+    shakePin();
+    $("#pinInput").value = "";
+    $("#pinInput").focus();
+    return;
+  }
+  V.pass = v1;
+  closePin();
+  enterVault();
+  var st2 = await vaultCloudSync(v1);
+  if(st2 === "ok"){ renderAll(); toast("已和云端的隐私数据合并"); }
+  else if(st2 === "fail"){ V.pass = ""; toast("云端隐私数据的密码对不上，本次只显示本机内容"); }
+  else if(st2 === "none"){ await tryPushVault(); }
+}
+function enterVault(){
+  V.on = true;
+  document.documentElement.setAttribute("data-vault", "1");
+  setVaultBtn(true);
+  var bp = document.querySelector(".brand p");
+  if(bp) bp.textContent = "隐私空间 · 仅存本机";
+  $("#vaultChip").style.display = "inline-flex";
+  ui.catId = "all"; ui.q = "";
+  $("#searchInput").value = "";
+  renderAll();
+  toast("已进入隐私空间，退出后自动上锁");
+}
+function lockVault(){
+  V.on = false;
+  document.documentElement.removeAttribute("data-vault");
+  setVaultBtn(false);
+  var bp = document.querySelector(".brand p");
+  if(bp) bp.textContent = "云端同步 · 换设备也能看";
+  $("#vaultChip").style.display = "none";
+  ui.catId = "all"; ui.q = "";
+  $("#searchInput").value = "";
+  saveUI();
+  renderAll();
+  if(V.pass){ pushVault().catch(function(){}); }
+  V.pass = "";
+  toast("已上锁，隐私内容已隐藏");
+}
+
+/* --- 隐私空间的加密同步（云端只存密文） --- */
+function b64(bytes){
+  var s = "", i;
+  for(i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function unb64(str){
+  var s = atob(str), out = new Uint8Array(s.length), i;
+  for(i=0;i<s.length;i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
+async function deriveKey(pass, salt){
+  var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), {name:"PBKDF2"}, false, ["deriveKey"]);
+  return await crypto.subtle.deriveKey({name:"PBKDF2", salt: salt, iterations: 12000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function sealVault(pass){
+  var data = {categories:V.categories, items:V.items, updatedAt:V.updatedAt};
+  if(!hasCrypto()) return {v:0, plain:data};
+  var salt = crypto.getRandomValues(new Uint8Array(16));
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var key = await deriveKey(pass, salt);
+  var buf = await crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, key, new TextEncoder().encode(JSON.stringify(data)));
+  return {v:1, salt:b64(salt), iv:b64(iv), ct:b64(new Uint8Array(buf))};
+}
+async function openVaultEnv(pass, env){
+  if(!env) return null;
+  if(env.v === 0) return env.plain || null;
+  if(!hasCrypto()) return null;
+  try{
+    var key = await deriveKey(pass, unb64(env.salt));
+    var plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(env.iv)}, key, unb64(env.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }catch(e){ return null; }
+}
+function mergeIntoDoc(target, data){
+  var n = 0;
+  function m(local, remote){
+    if(!Array.isArray(remote)) return;
+    var map = {};
+    local.forEach(function(x){ map[x.id] = x; });
+    remote.forEach(function(r){
+      var l = map[r.id];
+      if(!l){ local.push(r); n++; }
+      else if((r.updatedAt||0) > (l.updatedAt||0)){
+        Object.keys(r).forEach(function(k){ l[k] = r[k]; });
+        n++;
+      }
+    });
+  }
+  m(target.categories, data.categories);
+  m(target.items, data.items);
+  return n;
+}
+async function pushVault(){
+  if(!cloud.token || !cloud.code || !V.pass) return false;
+  cloud.vaultEnv = await sealVault(V.pass);
+  await pushGist();
+  return true;
+}
+async function tryPushVault(){
+  if(!cloud.token || !cloud.code || !V.pass) return false;
+  try{ await pushVault(); cloud.lastAt = now(); return true; }
+  catch(e){ return false; }
+}
+/* 拉云端密文并用 pass 解开：ok | none | fail | offline */
+async function vaultCloudSync(pass){
+  if(!cloud.token || !cloud.code || !pass) return "offline";
+  var doc = null;
+  try{ doc = await pullGist(); }catch(e){ return "offline"; }
+  if(doc && doc.vault) cloud.vaultEnv = doc.vault;
+  if(!cloud.vaultEnv) return "none";
+  var data = await openVaultEnv(pass, cloud.vaultEnv);
+  if(!data) return "fail";
+  var n = mergeIntoDoc(V, data);
+  if(n){ saveLocal(); }
+  return "ok";
+}
+var vaultPushTimer = null;
+function scheduleVaultPush(){
+  if(!cloud.token || !cloud.code || !V.on || !V.pass) return;
+  if(vaultPushTimer) clearTimeout(vaultPushTimer);
+  vaultPushTimer = setTimeout(async function(){
+    vaultPushTimer = null;
+    if(pushing || syncing){ scheduleVaultPush(); return; }
+    pushing = true;
+    try{
+      await pushVault();
+      cloud.lastAt = now();
+    }catch(e){
+      if(e.message === "AUTH") setSyncStatus("auth", "令牌失效或权限不足");
+      else setSyncStatus("off", "云端暂时连不上，隐私数据只存本机");
+    }finally{ pushing = false; }
+  }, 1200);
 }
 
 /* ============ 云同步 ============ */
@@ -1164,7 +1605,7 @@ function renderSyncBody(){
   var html = "";
 
   if(!cloud.token){
-    html += '<p class="hint">云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，<b>只勾选 gists</b>（不要勾 projects），复制令牌粘贴到下面。</p>' +
+    html += '<p class="hint">云同步借助 Gitee 的「代码片段」存放数据。去 gitee.com → 设置 → 私人令牌 → 新建，只勾选 gists，复制令牌粘贴到下面。</p>' +
       '<div class="field" style="margin:10px 0 0"><label>Gitee 私人令牌</label>' +
       '<input class="input" id="tokenInput" type="password" placeholder="粘贴令牌，只保存在这台设备" autocomplete="off" spellcheck="false"></div>' +
       '<div class="modal-foot" style="justify-content:flex-start;margin-top:10px">' +
@@ -1238,7 +1679,7 @@ async function gitee(method, path, body){
   return await res.json();
 }
 function docPayload(){
-  return { v:1, updatedAt: now(), categories: state.categories, items: state.items };
+  return { v:1, updatedAt: now(), categories: state.categories, items: state.items, vault: cloud.vaultEnv || null };
 }
 async function giteeCheck(){
   var list = await gitee("GET", "/gists?page=1&per_page=1");
@@ -1333,6 +1774,7 @@ async function syncNow(manual){
   setSyncStatus("busy", "正在和云端核对…");
   try{
     var remote = await pullGist();
+    if(remote && remote.vault) cloud.vaultEnv = remote.vault;
     if(remote){
       var changed = mergeDocs(remote);
       if(changed){ saveLocal(); renderAll(); }
@@ -1526,6 +1968,34 @@ function bind(){
     toast("分类已删除");
   });
 
+  // 语言切换
+  $("#btnLang").addEventListener("click", function(e){
+    e.stopPropagation();
+    $("#langMenu").classList.toggle("show");
+  });
+  document.addEventListener("click", function(e){
+    if(!e.target.closest(".lang-wrap")) $("#langMenu").classList.remove("show");
+  });
+  $("#langMenu").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-lang]");
+    if(!b) return;
+    setLang(b.getAttribute("data-lang"));
+  });
+
+  // 隐私空间
+  $("#btnVault").addEventListener("click", openVaultPin);
+  $("#pinCancel").addEventListener("click", closePin);
+  $("#pinGo").addEventListener("click", submitPin);
+  $("#pinMask").addEventListener("click", function(e){ if(e.target === this) closePin(); });
+  $("#pinInput").addEventListener("keydown", function(e){
+    if(e.key !== "Enter") return;
+    e.preventDefault();
+    if(pinMode === "setup") $("#pinInput2").focus(); else submitPin();
+  });
+  $("#pinInput2").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); submitPin(); }
+  });
+
   // 同步抽屉
   $("#syncCard").addEventListener("click", function(){
     $("#drawer").classList.add("show");
@@ -1603,7 +2073,7 @@ function bind(){
   document.addEventListener("keydown", function(e){
     var tag = (e.target.tagName||"").toLowerCase();
     var typing = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
-    if(e.key === "Escape"){ closeModal(); closeCatModal(); closeDrawer(); return; }
+    if(e.key === "Escape"){ closeModal(); closeCatModal(); closePin(); closeDrawer(); return; }
     if(typing) return;
     if(e.key === "/"){ e.preventDefault(); $("#searchInput").focus(); }
     if(e.key === "n" || e.key === "N"){ e.preventDefault(); openModal("add"); }
@@ -1626,12 +2096,39 @@ function closeDrawer(){
   $("#drawerMask").classList.remove("show");
 }
 
+/* 渲染后自动套用当前语言 */
+var _renderCats = renderCats, _renderHead = renderHead, _renderList = renderList, _renderSyncBody = renderSyncBody;
+var _openModal = openModal, _openCatModal = openCatModal, _openVaultPin = openVaultPin;
+openModal = function(){ _openModal.apply(null, arguments); applyI18n(); };
+openCatModal = function(){ _openCatModal.apply(null, arguments); applyI18n(); };
+openVaultPin = function(){ _openVaultPin.apply(null, arguments); applyI18n(); };
+renderCats = function(){ _renderCats.apply(null, arguments); applyI18n(); };
+renderHead = function(){ _renderHead.apply(null, arguments); applyI18n(); };
+renderList = function(){ _renderList.apply(null, arguments); applyI18n(); };
+renderSyncBody = function(){ _renderSyncBody.apply(null, arguments); applyI18n(); };
+
 /* ============ 启动 ============ */
 loadLocal();
+(function(){
+  var saved = "";
+  try{ saved = localStorage.getItem(LS_LANG) || ""; }catch(e){}
+  lang = saved || "zh";
+})();
+$("#langMenu").innerHTML = LANGS.map(function(x){
+  var on = x[0] === lang ? " on" : "";
+  return '<button class="' + on.trim() + '" data-lang="' + x[0] + '">' + x[1] + '<small>' + x[2] + '</small></button>';
+}).join("");
+(function(){
+  var btn = $("#btnLang"), lab = btn && btn.querySelector("span");
+  var cur = LANGS.filter(function(x){ return x[0] === lang; })[0];
+  if(lab && cur) lab.textContent = cur[2];
+  document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : lang);
+})();
 bind();
 $$("#sortSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-sort")===ui.sort); });
 $$("#viewSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-view")===ui.view); });
 renderAll();
+applyI18n();
 
 if(cloud.token && cloud.code){
   setSyncStatus("idle", "");
