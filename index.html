@@ -817,36 +817,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","云端同步 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-11-29-3",           // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "顶部换成了一段介绍", sub: "网址收藏夹 · 2026-11-29",
+  id: "n-2026-11-29-4",           // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "前缀搜索删掉了", sub: "网址收藏夹 · 2026-11-29",
     items: [
-      "导航站顶部那五个按钮撤了，换成一段话：这站收着我做过的网站，作品、账号、本站三组，点卡片直达。",
-      "下面两句写了绿灯是 GitHub 通不通、搜索框打 g / gh 前缀还能用。",
-      "别的地方没动。"
+      "导航站的搜索框现在只用来筛列表：打名字、地址、分类，直接过滤下面的卡片。",
+      "按回车不会再跳去 Google、GitHub 那些站了，打 g 回车没反应是正常的。",
+      "顶部那段介绍里也不再提前缀。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "The top row is now an intro", sub: "Bookmarks · 2026-11-29",
+  en: { tag: "UPDATE", title: "Prefix search removed", sub: "Bookmarks · 2026-11-29",
     items: [
-      "The five buttons are gone, replaced by a short intro: the sites I built, grouped into projects, accounts and this site.",
-      "It also says the green dot is GitHub reachability and g / gh prefixes still work in the search box.",
-      "Nothing else changed."
+      "The search box now only filters the list by name, address or category.",
+      "Enter no longer jumps to Google, GitHub or anything else; pressing Enter on "g" doing nothing is expected.",
+      "The intro paragraph no longer mentions prefixes."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "上部を紹介文に", sub: "ブックマーク · 2026-11-29",
+  ja: { tag: "お知らせ", title: "接頭辞検索を削除", sub: "ブックマーク · 2026-11-29",
     items: [
-      "5つのボタンをやめ、短い紹介文にしました：作品・アカウント・当サイトの3組、カードをクリックで直行。",
-      "緑の点は GitHub の疎通、検索框の g / gh 接頭辞も使えると書いてあります。",
-      "他は変更なし。"
+      "検索框はリストの絞り込み専用に：名前・URL・分類で下のカードを絞ります。",
+      "Enter で Google や GitHub へ飛ぶ動作は削除。g で Enter しても何も起きないのが正常です。",
+      "上部の紹介から接頭辞の記述も外しました。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "업데이트", title: "상단을 소개 문구로", sub: "북마크 · 2026-11-29",
+  ko: { tag: "업데이트", title: "접두어 검색 삭제", sub: "북마크 · 2026-11-29",
     items: [
-      "다섯 버튼을 없애고 짧은 소개로 바꿨습니다: 작품·계정·이 사이트 세 묶음, 카드를 누르면 바로 이동.",
-      "초록 점은 GitHub 연결 여부, 검색창의 g / gh 접두어도 그대로 된다고 적었습니다.",
-      "다른 곳은 그대로입니다."
+      "검색창은 이제 목록 필터 전용입니다: 이름·주소·분류로 카드를 걸러냅니다.",
+      "Enter로 Google, GitHub로 이동하는 기능은 없앴습니다. g 입력 후 Enter 해도 반응 없는 게 정상입니다.",
+      "상단 소개에서도 접두어 언급을 뺐습니다."
     ], ok: "확인", tip: "같은 안내는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Вместо кнопок — абзац о сайте", sub: "Закладки · 2026-11-29",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Поиск по префиксу удалён", sub: "Закладки · 2026-11-29",
     items: [
-      "Пять кнопок убраны, вместо них короткое описание: мои сайты, три группы — работы, аккаунты, этот сайт.",
-      "Там же сказано, что зелёная точка — доступность GitHub, а префиксы g / gh в поиске работают.",
-      "Больше ничего не менял."
+      "Поле поиска теперь только фильтрует список по названию, адресу и категории.",
+      "Enter больше не открывает Google и GitHub; если на «g» ничего не происходит — так и должно быть.",
+      "Из вступительного абзаца упоминание префиксов тоже убрано."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
