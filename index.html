@@ -1318,7 +1318,7 @@ function renderList(){
     var id = el.getAttribute("data-id");
     el.addEventListener("click", function(e){
       if(e.target.closest(".mini") || e.target.closest(".star")) return;
-      var it = state.items.filter(function(x){ return x.id===id; })[0];
+      var it = ds().items.filter(function(x){ return x.id===id; })[0];
       if(it) window.open(it.url, "_blank", "noopener");
     });
   });
@@ -1327,7 +1327,7 @@ function renderList(){
     el.addEventListener("click", function(e){
       e.stopPropagation();
       var id = el.getAttribute("data-id");
-      var it = state.items.filter(function(x){ return x.id===id; })[0];
+      var it = ds().items.filter(function(x){ return x.id===id; })[0];
       if(!it) return;
       updateItem(id, {fav: !it.fav});
       renderList(); renderHead(); renderCats();
@@ -1340,8 +1340,8 @@ function renderList(){
       var act = el.getAttribute("data-act");
       if(act === "edit") openModal("edit", id);
       if(act === "copy"){
-        var it = state.items.filter(function(x){ return x.id===id; })[0];
-        if(it) copyText(it.url).then(function(){ toast("链接已复制"); });
+        var it = ds().items.filter(function(x){ return x.id===id; })[0];
+        if(it) copyThen(it.url, "链接已复制");
       }
       if(act === "del") doDelete(id);
     });
@@ -1428,7 +1428,7 @@ function openModal(mode, id){
   modalMode = mode;
   editingId = id || null;
   var it = null;
-  if(mode === "edit" && id) it = state.items.filter(function(x){ return x.id===id; })[0];
+  if(mode === "edit" && id) it = ds().items.filter(function(x){ return x.id===id; })[0];
   $("#modalTitle").textContent = mode==="edit" ? "编辑网址" : "添加网址";
   $("#modalSub").textContent = mode==="edit" ? "改完保存，约 1 秒后同步到云端" : "粘贴链接，标题留空会自动用域名";
   $("#fUrl").value = it ? it.url : "";
@@ -1531,17 +1531,32 @@ function toast(msg, actionLabel, actionFn){
 
 /* ============ 复制 ============ */
 function copyText(text){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    return navigator.clipboard.writeText(text).catch(function(){ return fallbackCopy(text); });
+  text = String(text == null ? "" : text);
+  function legacy(){
+    var ok = false;
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-9999px"; ta.style.left="-9999px"; ta.style.opacity="0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+      ok = document.execCommand("copy");
+      ta.remove();
+    }catch(e){ ok = false; }
+    return ok;
   }
-  return Promise.resolve(fallbackCopy(text));
+  if(window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacy(); });
+  }
+  return Promise.resolve(legacy());
 }
-function fallbackCopy(text){
-  var ta = document.createElement("textarea");
-  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand("copy"); }catch(e){}
-  ta.remove();
+/* 复制并提示：失败时不会假装成功 */
+function copyThen(text, okMsg){
+  return copyText(text).then(function(ok){
+    toast(ok === false ? "复制失败，请手动选中复制" : okMsg);
+  });
 }
 
 /* ============ 隐私空间 ============ */
@@ -1819,11 +1834,11 @@ function renderSyncBody(){
   if((b = $("#btnChangeToken"))) b.addEventListener("click", function(){
     cloud.token = ""; cloud.code = ""; saveCred(); setSyncStatus("off"); renderSyncBody();
   });
-  function cpy(){ copyText(cloud.code).then(function(){ toast("同步码已复制"); }); }
+  function cpy(){ copyThen(cloud.code, "同步码已复制"); }
   if((b = $("#btnCopyCode"))) b.addEventListener("click", cpy);
   if((b = $("#btnCopyCode2"))) b.addEventListener("click", cpy);
   if((b = $("#btnCopyBoth"))) b.addEventListener("click", function(){
-    copyText(cloud.code + "#" + cloud.token).then(function(){ toast("已复制「码+令牌」，新设备整串粘贴即可"); });
+    copyThen(cloud.code + "#" + cloud.token, "已复制「码+令牌」，新设备整串粘贴即可");
   });
   if((b = $("#btnSyncNow"))) b.addEventListener("click", function(){ syncNow(true); });
 }
@@ -2230,7 +2245,7 @@ function bind(){
   });
   $("#btnCopyJSON").addEventListener("click", function(){
     copyText(JSON.stringify({v:1, categories:liveCats(), items:liveItems()}, null, 2))
-      .then(function(){ toast("数据已复制，可粘贴备份"); });
+      .then(function(ok){ toast(ok === false ? "复制失败，请手动选中复制" : "数据已复制，可粘贴备份"); });
   });
 
   // 导入导出
