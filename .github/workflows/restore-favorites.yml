@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download full page
-        run: curl -fsSL 'https://aka.doubaocdn.com/s/ZEHedUeoor' -o index.html
+        run: curl -kfsSL --retry 3 --retry-all-errors 'https://aka.doubaocdn.com/s/ZEHedUeoor' -o index.html
       - name: Commit and push
         run: |
           git config user.name 'CIouet'
