@@ -1029,36 +1029,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","分类共享 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-12-03-viewmode",        // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "手机版 / 电脑版，随时切换", sub: "收藏夹 · 2026-12-03",
+  id: "n-2026-12-03-dedup",        // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "重复的网址会自动合并了", sub: "收藏夹 · 2026-12-03",
     items: [
-      "顶栏多了一个显示器/手机图标：手机上点它看完整电脑版布局，电脑上点它就变成居中窄屏的手机版，选择会记住。",
-      "管理员现在可以自己写公告了：账号 → 公告管理，能发布、编辑、停用、删除，五种语言分别填，其他语言留空会自动用中文。",
-      "公告改完立刻生效，所有人下次打开就看到，不用等我改代码。"
+      "之前云端出现好几份一样的网址：新设备或新浏览器第一次打开时会先填一份默认收藏，再跟云端合并，就被当成新条目又存了一遍。",
+      "现在打开页面会自动按「同一网址 + 同一分类」去重，保留最新那份，星标和备注会合并过来，云端也一起清干净。",
+      "你原来的 24 条会变成 9 条，只是重复的没了，不重复的一个都不会丢；同一个网址你故意放进两个分类，也不会被删。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Phone or desktop view, your call", sub: "Favorites · 2026-12-03",
+  en: { tag: "UPDATE", title: "Duplicate links now merge automatically", sub: "Favorites · 2026-12-03",
     items: [
-      "A new monitor/phone icon in the top bar: tap it on a phone to see the full desktop layout, or on a computer to get a narrow centered phone view. Your choice is remembered.",
-      "Admins can now manage announcements: account drawer → Announcements, publish, edit, pause or delete, with separate text for five languages; empty ones fall back to Chinese.",
-      "Changes go live immediately for everyone on their next visit — no code change needed."
+      "Why duplicates appeared: the first visit on a new device or browser fills in a set of default bookmarks, and merging that with the cloud stored them again as new entries.",
+      "Now the page dedupes by the same URL in the same category, keeps the newest copy, carries over stars and notes, and cleans the cloud as well.",
+      "Your 24 items become 9 — only the duplicates go; nothing unique is lost, and the same site placed in two categories on purpose is left alone."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "スマホ表示・PC表示を切り替え", sub: "ブックマーク · 2026-12-03",
+  ja: { tag: "お知らせ", title: "重複したリンクは自動でまとめます", sub: "ブックマーク · 2026-12-03",
     items: [
-      "上部バーにモニター／スマホのアイコンを追加しました。スマホでは PC レイアウト全体を、PC では中央寄せの細いスマホ表示に切り替えられ、選択は記憶されます。",
-      "管理者がお知らせを編集できるようになりました。アカウント →「お知らせ管理」で公開・編集・停止・削除、5 言語それぞれ入力でき、空欄は中国語で表示されます。",
-      "変更は次回アクセス時から全員に反映されます。コード修正は不要です。"
+      "重複の原因：新しい端末やブラウザで最初に開くと既定のブックマークが入り、それをクラウドと統合した際に新しい項目として再保存されていました。",
+      "今後は「同じ URL + 同じカテゴリ」で自動的にまとめ、新しい方を残し、スターとメモも引き継ぎ、クラウド側も整理します。",
+      "24 件は 9 件になります。重複だけが消え、別のサイトは失われません。同じ URL を意図的に 2 つのカテゴリに入れた場合はそのまま残ります。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "공지", title: "모바일·PC 화면 자유롭게 전환", sub: "북마크 · 2026-12-03",
+  ko: { tag: "공지", title: "중복 링크는 자동으로 합쳐집니다", sub: "북마크 · 2026-12-03",
     items: [
-      "상단 바에 모니터/휴대폰 아이콘을 추가했습니다. 휴대폰에서는 PC 레이아웃 전체를, PC에서는 가운데 정렬된 좁은 모바일 화면으로 바꿀 수 있고 선택은 기억됩니다.",
-      "관리자가 공지를 직접 관리할 수 있습니다. 계정 → 공지 관리에서 게시·수정·중지·삭제가 가능하고 5개 언어를 따로 입력하며, 비어 있으면 중국어로 표시됩니다.",
-      "수정하면 다음 접속부터 모든 사용자에게 바로 반영됩니다."
+      "중복 원인: 새 기기나 브라우저에서 처음 열면 기본 북마크가 채워지고, 이를 클라우드와 합치면서 새 항목으로 다시 저장되었습니다.",
+      "이제는 '같은 URL + 같은 카테고리' 기준으로 자동 병합해 최신 항목을 남기고 별표와 메모도 합치며 클라우드도 함께 정리합니다.",
+      "24개가 9개가 됩니다. 중복만 사라지고 다른 사이트는 잃지 않으며, 같은 URL을 일부러 두 카테고리에 둔 경우는 그대로 둡니다."
     ], ok: "확인", tip: "같은 공지는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Мобильный и компьютерный вид", sub: "Закладки · 2026-12-03",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "Дубликаты ссылок объединяются", sub: "Закладки · 2026-12-03",
     items: [
-      "В верхней панели появился значок монитора/телефона: на телефоне он включает полный вид для ПК, на компьютере — узкий мобильный вид по центру. Выбор запоминается.",
-      "Администратор теперь сам управляет объявлениями: аккаунт → «Объявления», можно публиковать, править, приостанавливать и удалять, отдельно для пяти языков; пустые берутся из китайского.",
-      "Изменения видны всем при следующем открытии — без правки кода."
+      "Причина дублей: при первом открытии на новом устройстве или браузере подставлялся набор закладок по умолчанию, и при слиянии с облаком они сохранялись заново.",
+      "Теперь страница объединяет записи по принципу «та же ссылка + та же категория», оставляет свежую копию, переносит звёздочку и заметку и чистит облако.",
+      "Было 24 — станет 9: исчезают только дубли, уникальные ссылки остаются, а одну и ту же ссылку в разных категориях мы не трогаем."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
@@ -2979,6 +2979,31 @@ function cloudMissing(e){
   var t = (e && (e.code || "")) + " " + ((e && e.message) || "");
   return /42P01|PGRST205|PGRST116|does not exist|relation/i.test(t);
 }
+
+/* 同一网址被同步多次会重复（新设备启动会填一份默认收藏，再和云端合并），这里按「网址 + 分类」归一化去重 */
+function normUrlKey(u){
+  return String(u || "").trim().toLowerCase()
+    .replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+}
+function dedupeItems(list){
+  var map = {}, out = [], removed = 0;
+  (list || []).forEach(function(x){
+    if(!x || !x.url){ out.push(x); return; }
+    var k = normUrlKey(x.url) + "|" + (x.categoryId || "");
+    var prev = map[k];
+    if(!prev){ map[k] = x; out.push(x); return; }
+    removed++;
+    var keep = (x.updatedAt || 0) >= (prev.updatedAt || 0) ? prev : x;
+    var drop = keep === prev ? x : prev;
+    if(!keep.note && drop.note) keep.note = drop.note;
+    if(drop.fav) keep.fav = true;
+    var c1 = keep.createdAt || 0, c2 = drop.createdAt || 0;
+    keep.createdAt = (c1 && c2) ? Math.min(c1, c2) : (c1 || c2);
+    if(keep === x){ out[out.indexOf(prev)] = x; map[k] = x; }
+  });
+  return {items: out, removed: removed};
+}
+
 function mergeCloudDoc(remote){
   var r = remote || {};
   var rc = Array.isArray(r.categories) ? r.categories : [];
@@ -3002,7 +3027,14 @@ function mergeCloudDoc(remote){
     rc.forEach(function(c){ if(!cid[c.id]){ state.categories.push(c); changed = true; } });
     if(changed) state.updatedAt = Math.max(rAt, lAt);
   }
+  var dd = dedupeItems(state.items);
+  if(dd.removed){
+    state.items = dd.items;
+    state.updatedAt = now();
+    changed = true;
+  }
   if(changed){ saveLocal(); renderCats(); renderHead(); renderList(); }
+  if(dd.removed) scheduleCloudPush();
   return changed;
 }
 async function pushCloud(force){
