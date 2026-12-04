@@ -2667,9 +2667,15 @@ function closeChat(){
 async function loadThread(scroll){
   if(!chatState.withId) return;
   var r = await getSb().rpc("chat_thread", { p_friend: chatState.withId });
-  if(r.error || !r.data) return;
   var box = $("#chatList");
   if(!box) return;
+  if(r.error){
+    if(!box.querySelector(".chat-line")){
+      box.innerHTML = '<p class="hint">' + esc(T("好友列表读取失败")) + '</p>';
+    }
+    return;
+  }
+  if(!r.data) return;
   var rows = r.data.slice().reverse();
   if(!rows.length){
     box.innerHTML = '<p class="hint">' + esc(T("还没有消息，说点什么吧")) + '</p>';
