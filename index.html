@@ -73,7 +73,6 @@ html[data-theme="dark"] body::before{
 
 /* ============ 布局 ============ */
 .shell{position:relative;z-index:1;display:flex;height:100vh;height:100dvh}
-body{container-type:inline-size;container-name:app}
 .sidebar{
   width:264px;flex:0 0 264px;display:flex;flex-direction:column;
   padding:22px 16px 16px;gap:14px;
@@ -594,7 +593,7 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 .toast button{border:0;background:transparent;color:var(--primary);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
 
 /* 响应式 */
-@container app (max-width:900px){
+@media (max-width:900px){
   .shell{display:block;height:auto;min-height:100dvh}
   .sidebar{
     width:100%;flex:none;position:sticky;top:0;z-index:20;
@@ -634,8 +633,51 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
   .primary-btn{padding:0 12px}
   .drawer{width:100%}
 }
-@container app (max-width:560px){
+@media (min-width:901px){
+html[data-view="mobile"] .shell{display:block;height:auto;min-height:100dvh}
+html[data-view="mobile"] .sidebar{
+    width:100%;flex:none;position:sticky;top:0;z-index:20;
+    padding:14px 14px 10px;border-right:0;border-bottom:1px solid var(--line);
+  }
+html[data-view="mobile"] .brand{padding-bottom:2px}
+html[data-view="mobile"] .brand p{display:none}
+html[data-view="mobile"] .side-scroll{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;margin:0;padding:6px 0;scrollbar-width:none}
+html[data-view="mobile"] .side-scroll::-webkit-scrollbar{display:none}
+html[data-view="mobile"] .side-title{display:none}
+html[data-view="mobile"] .cat{width:auto;flex:0 0 auto;margin:0;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);gap:7px}
+html[data-view="mobile"] .cat.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent}
+html[data-view="mobile"] .cat.active .cat-count{color:rgba(255,255,255,.8)}
+html[data-view="mobile"] .cat.active .cat-dot{box-shadow:none}
+html[data-view="mobile"] .cat-more{display:none}
+html[data-view="mobile"] .side-foot{flex-direction:row;align-items:center;padding-top:10px;border-top:1px solid var(--line);gap:8px}
+html[data-view="mobile"] .sync-card{flex:1;padding:8px 10px}
+html[data-view="mobile"] .side-actions{flex:0 0 auto}
+html[data-view="mobile"] .ghost-btn{flex:0 0 auto;padding:8px 10px}
+html[data-view="mobile"] .ghost-btn span{display:none}
+html[data-view="mobile"] .vault-btn{padding:8px 9px}
+html[data-view="mobile"] .main{overflow:visible}
+html[data-view="mobile"] .topbar{padding:14px 16px 6px;flex-wrap:wrap}
+html[data-view="mobile"] .search{order:2;width:100%;flex:1 0 100%}
+html[data-view="mobile"] .kbd{display:none}
+html[data-view="mobile"] .top-actions{order:1;margin-left:auto}
+html[data-view="mobile"] .pill-btn{padding:0 10px}
+html[data-view="mobile"] .pill-btn span{display:none}
+html[data-view="mobile"] .head{padding:10px 16px 12px}
+html[data-view="mobile"] .head h2{font-size:18px}
+html[data-view="mobile"] .scroll{padding:0 16px 120px;overflow:visible}
+html[data-view="mobile"] .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+html[data-view="mobile"] .card{padding:12px;gap:8px;min-height:104px}
+html[data-view="mobile"] .card-menu{position:static;opacity:1;transform:none;order:5;justify-content:flex-end;margin-top:-2px}
+html[data-view="mobile"] .card-menu .mini{width:24px;height:24px}
+html[data-view="mobile"] .primary-btn span{display:none}
+html[data-view="mobile"] .primary-btn{padding:0 12px}
+html[data-view="mobile"] .drawer{width:100%}
+}
+@media (max-width:560px){
   .grid{grid-template-columns:1fr}
+}
+@media (min-width:561px){
+html[data-view="mobile"] .grid{grid-template-columns:1fr}
 }
 
 /* ------- 显示模式：手机版 / 电脑版（2026-12-03 加）------- */
@@ -1042,36 +1084,36 @@ var I18N = {"en":{"网址收藏夹":"Bookmarks","分类共享 · 换设备也能
 
 /* ============ 开屏公告（改这里就能换内容） ============ */
 var NOTICE = {
-  id: "n-2026-12-04-offline-sdk",        // 换一条公告就改这个 id，用户会再看到一次
-  zh: { tag: "更新公告", title: "登录不再挑网络了", sub: "收藏夹 · 2026-12-04",
+  id: "n-2026-12-04-admin-list",        // 换一条公告就改这个 id，用户会再看到一次
+  zh: { tag: "更新公告", title: "管理面板能看到注册用户了", sub: "收藏夹 · 2026-12-04",
     items: [
-      "之前账号抽屉提示「Supabase 组件没加载」，是因为那个登录组件要从国外 CDN 下载，国内网络经常被拦或超时。",
-      "现在整个组件已经放进网页文件里，打开不再向任何 CDN 请求，断网切换、公司网络、手机流量都能正常登录和同步。",
-      "如果你之前看到过那条提示，刷新一次就好；数据一直在云上，不会因为这个提示丢。"
+      "之前「注册用户」那块一直显示空的，不是你账号的问题：后台函数把邮箱字段的类型写成了 text，数据库里其实是 varchar，接口直接报错，页面就把报错当成了没人。",
+      "现在会列出所有注册账号的完整邮箱、收藏条数、分类数和上次登录时间，只有管理员能看到。",
+      "同一个毛病还让「好友列表读取失败」，一起修好了，好友列表和聊天现在能正常读。"
     ], ok: "知道了", tip: "同一条公告只弹一次" },
-  en: { tag: "UPDATE", title: "Sign-in no longer depends on a CDN", sub: "Favorites · 2026-12-04",
+  en: { tag: "UPDATE", title: "The admin panel now lists accounts", sub: "Favorites · 2026-12-04",
     items: [
-      "The “Supabase component didn't load” message appeared because the sign-in library was fetched from an overseas CDN, which is often blocked or slow inside China.",
-      "The library now ships inside the page itself — no CDN request at all, so sign-in and sync work on office networks, mobile data or a flaky connection.",
-      "If you saw that message before, refresh once. Your data stayed in the cloud the whole time."
+      "The “Accounts” block was empty because the database function declared the email column as text while the table stores varchar, so the call errored and the page treated the error as “no accounts”.",
+      "It now lists every account with its full email, bookmark count, category count and last sign-in — visible to admins only.",
+      "The same mismatch also broke “Couldn't load friends”; that is fixed too, and the friend list and chat read normally now."
     ], ok: "Got it", tip: "Shown once per announcement" },
-  ja: { tag: "お知らせ", title: "ログインは CDN に依存しません", sub: "ブックマーク · 2026-12-04",
+  ja: { tag: "お知らせ", title: "管理画面で登録ユーザーが見えます", sub: "ブックマーク · 2026-12-04",
     items: [
-      "「Supabase コンポーネントが読み込めません」は、ログイン用ライブラリを海外 CDN から取得していたため、中国国内で遮断・遅延しやすいのが原因でした。",
-      "ライブラリをページ内に内蔵したので CDN への通信はゼロ。社内ネットワークやモバイル回線でもログインと同期が使えます。",
-      "以前この表示が出た場合は一度再読み込みを。データはクラウドに残っています。"
+      "「登録ユーザー」が空だったのは、関数がメール列を text と宣言していたのに、実際は varchar だったため呼び出しがエラーになり、画面が「誰もいない」と解釈していたからです。",
+      "現在は全アカウントの完全なメール、ブックマーク数、カテゴリ数、最終ログインが表示されます（管理者のみ）。",
+      "同じ原因で「友だちを読み込めません」も出ていたので併せて修正し、友だち一覧とチャットも正常に読めます。"
     ], ok: "閉じる", tip: "同じお知らせは一度だけ表示" },
-  ko: { tag: "공지", title: "로그인이 CDN에 의존하지 않습니다", sub: "북마크 · 2026-12-04",
+  ko: { tag: "공지", title: "관리 패널에서 가입자를 볼 수 있습니다", sub: "북마크 · 2026-12-04",
     items: [
-      "'Supabase 구성 요소를 불러오지 못했습니다'는 로그인 라이브러리를 해외 CDN에서 받아 왔기 때문이며, 중국 네트워크에서 차단·지연되기 쉽습니다.",
-      "이제 라이브러리를 페이지 안에 포함해 CDN 요청이 없습니다. 회사 네트워크나 모바일 데이터에서도 로그인과 동기화가 됩니다.",
-      "이전에 그 문구를 봤다면 새로고침 한 번이면 됩니다. 데이터는 계속 클라우드에 있었습니다."
+      "'가입자'가 비어 있던 이유는 함수가 이메일 열을 text로 선언했지만 실제로는 varchar여서 호출이 오류가 났고, 화면이 그 오류를 '아무도 없음'으로 처리했기 때문입니다.",
+      "이제 모든 계정의 전체 이메일, 북마크 수, 카테고리 수, 마지막 로그인을 표시합니다(관리자만).",
+      "같은 원인으로 '친구 목록을 불러오지 못했습니다'도 발생해 함께 수정했고, 친구 목록과 채팅도 정상 동작합니다."
     ], ok: "확인", tip: "같은 공지는 한 번만 표시" },
-  ru: { tag: "ОБНОВЛЕНИЕ", title: "Вход больше не зависит от CDN", sub: "Закладки · 2026-12-04",
+  ru: { tag: "ОБНОВЛЕНИЕ", title: "В админ-панели видно аккаунты", sub: "Закладки · 2026-12-04",
     items: [
-      "Сообщение «компонент Supabase не загрузился» появлялось потому, что библиотека входа скачивалась с зарубежного CDN — в Китае его часто блокируют.",
-      "Теперь библиотека встроена в саму страницу, запросов к CDN нет: вход и синхронизация работают в офисной сети и на мобильном интернете.",
-      "Если вы видели это сообщение раньше — обновите страницу один раз. Данные всё время были в облаке."
+      "Блок «Аккаунты» был пуст: функция объявляла поле почты как text, а в таблице это varchar, вызов падал, и страница принимала ошибку за «никого нет».",
+      "Теперь видны все аккаунты с полной почтой, числом закладок и категорий и временем последнего входа (только для администратора).",
+      "Та же причина ломала «Не удалось загрузить друзей» — исправлено, список друзей и чат снова читаются."
     ], ok: "Понятно", tip: "Показывается один раз" }
 };
 var LS_NOTICE = "bm.v1.notice";
@@ -2769,16 +2811,16 @@ function adminUsersHTML(rows){
   var others = rows.filter(function(u){ return !authUser || u.user_id !== authUser.id; });
   if(!others.length) return '<p class="hint">' + esc(T("还没有别的注册用户。")) + '</p>';
   return others.map(function(u){
-    return '<div class="admin-row"><div class="grow"><b>' + esc(maskEmailHard(u.email)) + '</b><small>'
+    return '<div class="admin-row"><div class="grow"><b>' + esc(u.email || "账号") + '</b><small>'
       + esc(T("收藏 {i} 条 · 分类 {c} 个", {i: u.items || 0, c: u.cats || 0})) + ' · '
       + (u.last_sign_in_at ? esc(T("上次登录 {t}", {t: timeAgo(Date.parse(u.last_sign_in_at))})) : esc(T("还没登录过"))) + '</small></div>'
-      + '<button class="btn" data-ask-view="' + esc(u.user_id) + '" data-ask-email="' + esc(maskEmailHard(u.email)) + '" style="padding:6px 9px;font-size:11px">' + esc(T("申请查看")) + '</button></div>';
+      + '<button class="btn" data-ask-view="' + esc(u.user_id) + '" data-ask-email="' + esc(u.email || "账号") + '" style="padding:6px 9px;font-size:11px">' + esc(T("申请查看")) + '</button></div>';
   }).join("");
 }
 function adminLinksHTML(rows){
   if(!rows || !rows.length) return '<p class="hint">' + esc(T("现在没有生效的只读链接。")) + '</p>';
   return rows.map(function(l){
-    return '<div class="admin-row"><div class="grow"><b>' + esc(l.folder_name || "分类") + '</b><small>' + esc(maskEmailHard(l.owner_email)) + ' · ' + esc(String(l.token).slice(0, 8)) + '…</small></div>'
+    return '<div class="admin-row"><div class="grow"><b>' + esc(l.folder_name || "分类") + '</b><small>' + esc(l.owner_email || "账号") + ' · ' + esc(String(l.token).slice(0, 8)) + '…</small></div>'
       + '<button class="member-del" data-kill-link="' + esc(l.token) + '">' + esc(T("关闭")) + '</button></div>';
   }).join("");
 }
