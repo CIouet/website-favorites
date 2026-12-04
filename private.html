@@ -265,14 +265,22 @@ header .spacer{flex:1}
       .then(function(rows){return (rows||[]).map(function(r){
         return {t:'link',id:r.id,title:r.title,url:r.url,note:r.note,tag:r.tag,pinned:r.pinned,date:(r.created_at||'').slice(0,10),raw:r};
       })}).catch(function(e){if(String(e.message)==='AUTH'){lock();throw e}return []});
+    var metaP=rest('private_file_meta?select=name,title,tag,group_name,is_primary,note').catch(function(){return []});
     var files=stor('object/list/private-files',{method:'POST',body:JSON.stringify({prefix:'',limit:100,sortBy:{column:'name',order:'asc'}})})
       .then(function(list){return (list||[]).filter(function(f){return f&&f.id}).map(function(f){
-        return {t:'file',id:f.name,title:f.name,size:(f.metadata&&f.metadata.size)||0,
+        return {t:'file',id:f.name,fname:f.name,title:f.name,size:(f.metadata&&f.metadata.size)||0,
           date:(f.updated_at||f.created_at||'').slice(0,10)};
       })}).catch(function(e){if(String(e.message)==='AUTH'){lock();throw e}
         $('#grid').insertAdjacentHTML('beforeend','<div class="empty">文件列表读取失败：'+esc(String(e.message).slice(0,80))+'</div>');return []});
-    Promise.all([links,files]).then(function(r){
-      ITEMS=r[0].concat(r[1]);
+    Promise.all([links,files,metaP]).then(function(r){
+      var meta={};(r[2]||[]).forEach(function(m){meta[m.name]=m});
+      var fs=r[1].map(function(f){
+        var m=meta[f.fname]||{};
+        f.title=m.title||f.fname; f.tag=m.tag||null; f.group=m.group_name||null;
+        f.pri=!!m.is_primary; if(m.note)f.note=m.note;
+        return f;
+      });
+      ITEMS=r[0].concat(fs);
       renderChips();render();stats();
     }).catch(function(){});
   }
@@ -283,8 +291,9 @@ header .spacer{flex:1}
     var d=ITEMS.map(function(i){return i.date}).filter(Boolean).sort().pop();
     $('#s3').textContent=d?d.replace(/-/g,'/'):'-';
   }
+  function keyOf(i){return i.tag||(i.t==='file'?'文件':'链接')}
   function kinds(){
-    var k={};ITEMS.forEach(function(i){k[i.t==='file'?'文件':(i.tag||'链接')]=1});
+    var k={};ITEMS.forEach(function(i){k[keyOf(i)]=1});
     return ['全部'].concat(Object.keys(k));
   }
   function renderChips(){
@@ -294,38 +303,48 @@ header .spacer{flex:1}
   }
   function badge(it){
     if(it.t==='file'){
-      var e=(it.title.split('.').pop()||'').toLowerCase();
+      var e=((it.fname||it.title).split('.').pop()||'').toLowerCase();
       return {txt:(e||'file').toUpperCase().slice(0,4),cls:e};
     }
     return {txt:(it.title||'?').slice(0,1).toUpperCase(),cls:'link'};
   }
   function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
+  function extraLabel(x){var t=x.title||x.fname;return t.length>7?t.slice(0,7)+'…':t}
   function render(){
     var q=($('#q').value||'').trim().toLowerCase();
     var list=ITEMS.filter(function(i){
-      if(FILTER!=='全部'){
-        var k=i.t==='file'?'文件':(i.tag||'链接');
-        if(k!==FILTER)return false;
-      }
+      if(FILTER!=='全部'&&keyOf(i)!==FILTER)return false;
       if(!q)return true;
-      return ((i.title||'')+' '+(i.note||'')+' '+(i.tag||'')+' '+(i.url||'')+' '+i.t).toLowerCase().indexOf(q)>=0;
-    }).sort(function(a,b){
-      if(!!b.pinned!==!!a.pinned)return (b.pinned?1:0)-(a.pinned?1:0);
-      return String(b.date||'').localeCompare(String(a.date||''));
+      return ((i.title||'')+' '+(i.note||'')+' '+(i.tag||'')+' '+(i.url||'')+' '+(i.fname||'')+' '+i.t).toLowerCase().indexOf(q)>=0;
     });
     var g=$('#grid');
     if(!list.length){g.innerHTML='<div class="empty">'+((q||FILTER!=='全部')?'没有匹配的资源':'还没有资源，点「上传文件」或「新增」')+'</div>';return}
-    g.innerHTML=list.map(function(i){
-      var b=badge(i);
-      if(i.t==='file'){
-        return '<div class="card" data-t="file" data-id="'+esc(i.id)+'">'
-          +'<div class="top"><div class="ft '+esc(b.cls)+'">'+esc(b.txt)+'</div><h3>'+esc(i.title)+'</h3></div>'
-          +'<p class="desc">私有存储里的文件，下载需你的登录态现场签名。</p>'
-          +'<div class="meta"><span class="tag ver">文件</span><span class="tag">'+kb(i.size)+'</span><span class="tag">'+esc(i.date||'')+'</span></div>'
-          +'<div class="acts"><button class="dl" data-a="dl">⤓ 下载 '+kb(i.size)+'</button>'
-          +'<button class="mini" data-a="cp">复制</button><button class="mini del" data-a="fdel">删除</button></div></div>';
-      }
-      var h=host(i.url);
+    var grp={},order=[];
+    list.forEach(function(i){
+      if(i.t!=='file')return;
+      var k=i.group||('#'+i.id);
+      if(!grp[k]){grp[k]=[];order.push(k)}
+      grp[k].push(i);
+    });
+    var blocks=order.map(function(k){
+      var arr=grp[k].slice().sort(function(a,b){return (b.pri?1:0)-(a.pri?1:0)||b.size-a.size});
+      var main=arr[0],extras=arr.slice(1),total=arr.reduce(function(a,x){return a+x.size},0);
+      var b=badge(main),names=arr.map(function(x){return x.id}).join('|');
+      return '<div class="card" data-t="file" data-id="'+esc(main.id)+'" data-multi="'+esc(names)+'">'
+        +'<div class="top"><div class="ft '+esc(b.cls)+'">'+esc(b.txt)+'</div><h3>'+esc(main.title)+'</h3></div>'
+        +'<p class="desc">'+esc(main.note||('私有存储文件'+(extras.length?'，含 '+extras.length+' 个配套文件':'')))+'</p>'
+        +'<div class="meta"><span class="tag ver">'+(extras.length?'文件包':'文件')+'</span>'
+        +(main.tag?'<span class="tag">'+esc(main.tag)+'</span>':'')
+        +'<span class="tag">'+kb(total)+'</span><span class="tag">'+esc(main.date||'')+'</span></div>'
+        +'<div class="acts"><button class="dl" data-a="dl" data-f="'+esc(main.id)+'">⤓ 下载 '+kb(main.size)+'</button>'
+        +extras.map(function(x){return '<button class="mini" data-a="dl" data-f="'+esc(x.id)+'">⤓ '+esc(extraLabel(x))+'</button>'}).join('')
+        +'<button class="mini del" data-a="fdel">'+(extras.length?'删除整组':'删除')+'</button></div></div>';
+    });
+    var links=list.filter(function(i){return i.t==='link'}).sort(function(a,b){
+      if(!!b.pinned!==!!a.pinned)return (b.pinned?1:0)-(a.pinned?1:0);
+      return String(b.date||'').localeCompare(String(a.date||''));
+    }).map(function(i){
+      var b=badge(i),h=host(i.url);
       return '<div class="card'+(i.pinned?' pin':'')+'" data-t="link" data-id="'+esc(i.id)+'">'
         +'<div class="top"><div class="ft link">'+esc(b.txt)+'</div><h3>'+esc(i.title)+'</h3></div>'
         +(h?'<p class="desc">'+esc(h)+(i.note?' · '+esc(i.note):'')+'</p>':'<p class="desc">'+esc(i.note||'私藏链接')+'</p>')
@@ -336,7 +355,8 @@ header .spacer{flex:1}
         +'<button class="mini" data-a="edit">编辑</button>'
         +'<button class="mini" data-a="pin">'+(i.pinned?'取消顶':'置顶')+'</button>'
         +'<button class="mini del" data-a="del">删除</button></div></div>';
-    }).join('');
+    });
+    g.innerHTML=blocks.concat(links).join('');
   }
 
   function safeName(n){
@@ -404,10 +424,19 @@ header .spacer{flex:1}
 
   $('#grid').addEventListener('click',function(e){
     var b=e.target.closest('[data-a]');if(!b)return;
-    var card=b.closest('.card'),id=card.getAttribute('data-id'),type=card.getAttribute('data-t'),a=b.getAttribute('data-a');
+    var card=b.closest('.card'),type=card.getAttribute('data-t'),a=b.getAttribute('data-a');
+    var id=b.getAttribute('data-f')||card.getAttribute('data-id');
+    if(a==='fdel'){
+      var names=(card.getAttribute('data-multi')||card.getAttribute('data-id')).split('|');
+      if(!confirm(names.length>1?('把这一组 '+names.length+' 个文件全删掉？删了不可恢复。'):('删除文件「'+names[0]+'」？删了不可恢复。')))return;
+      Promise.all(names.map(function(n){
+        return stor('object/private-files/'+encodeURIComponent(n),{method:'DELETE'});
+      })).then(function(){toast('已删除');loadAll()}).catch(function(e){toast('删除失败：'+String(e.message).slice(0,40))});
+      return;
+    }
     var it=ITEMS.filter(function(x){return x.id===id&&x.t===type})[0];if(!it)return;
     if(a==='dl'){
-      stor('object/sign/private-files/'+encodeURIComponent(it.id),{method:'POST',body:JSON.stringify({expiresIn:3600})})
+      stor('object/sign/private-files/'+encodeURIComponent(id),{method:'POST',body:JSON.stringify({expiresIn:3600})})
         .then(function(j){window.open(SB+'/storage/v1'+j.signedURL,'_blank')})
         .catch(function(e){toast('签名失败：'+String(e.message).slice(0,50))});
       return;
@@ -424,11 +453,8 @@ header .spacer{flex:1}
         .then(loadAll).catch(function(){toast('操作失败')});
       return;
     }
-    var isFile=a==='fdel';
-    if(!confirm(isFile?('删除文件「'+it.title+'」？删了不可恢复。'):('删除「'+it.title+'」？')))return;
-    var req=isFile
-      ? stor('object/private-files/'+encodeURIComponent(it.id),{method:'DELETE'})
-      : rest('private_resources?id=eq.'+it.id,{method:'DELETE'});
+    if(!confirm('删除「'+it.title+'」？'))return;
+    var req=rest('private_resources?id=eq.'+it.id,{method:'DELETE'});
     req.then(function(){toast('已删除');loadAll()}).catch(function(e){toast('删除失败：'+String(e.message).slice(0,40))});
   });
 
