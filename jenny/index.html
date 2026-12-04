@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Jenny 资源站 · 皮肤与动画包下载</title>
+<meta name="description" content="Jenny Mod 皮肤包合集，按角色分类，单个包直接下载。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjQ3MjhiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzAyNjVkIi8+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTIyIDI2YTEwIDEwIDAgMCAxIDIwIDB2Nm0tMjQgMGgzMHYxNkgyMHoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+PC9zdmc+">
+<style>
+:root{
+  --bg:#fdf5f7;--surface:#fff;--surface-2:#fff7f9;
+  --line:rgba(80,20,40,.09);--line-strong:rgba(80,20,40,.17);
+  --text:#1d1216;--text-2:#6b5560;--text-3:#9c8791;
+  --brand:#ef5b81;--brand-2:#b3286b;--brand-soft:rgba(239,91,129,.11);
+  --shadow:0 1px 2px rgba(80,20,40,.05),0 10px 28px rgba(80,20,40,.07);
+  --shadow-lg:0 28px 70px rgba(80,20,40,.16);--r:18px;
+}
+html[data-theme="dark"]{
+  --bg:#120b0f;--surface:#1b1216;--surface-2:#22161b;
+  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.17);
+  --text:#f5ecef;--text-2:#bfa8b1;--text-3:#8d7580;
+  --brand:#ff86a5;--brand-2:#d1477f;--brand-soft:rgba(255,134,165,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 14px 36px rgba(0,0,0,.4);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:46px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background:
+  radial-gradient(900px 480px at 8% -10%,var(--brand-soft),transparent 70%),
+  radial-gradient(760px 420px at 96% -6%,rgba(179,40,107,.10),transparent 72%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:12px;z-index:30;margin:16px auto 0;max-width:1180px;display:flex;align-items:center;gap:12px;
+  background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:16px;padding:10px 16px;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:15px}
+.logo .mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));box-shadow:0 8px 20px var(--brand-soft)}
+.logo small{display:block;font-size:10.5px;font-weight:500;color:var(--text-3);letter-spacing:.4px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:600;
+  background:var(--brand-soft);color:var(--brand-2);border:1px solid color-mix(in srgb,var(--brand) 26%,transparent)}
+header .spacer{flex:1}
+.ico{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);
+  cursor:pointer;display:grid;place-items:center;font-size:15px;transition:.16s;text-decoration:none}
+.ico:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
+.hero{padding:42px 0 20px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4.6vw,42px);line-height:1.12;letter-spacing:-.6px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:620px;color:var(--text-2);font-size:13.5px}
+.stats{display:flex;justify-content:center;gap:30px;margin-top:22px;flex-wrap:wrap}
+.stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.stat span{font-size:11.5px;color:var(--text-3)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text-2);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#fff;box-shadow:0 8px 20px var(--brand-soft)}
+.chip i{font-style:normal;opacity:.66;margin-left:5px;font-size:11px}
+.search{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;min-width:190px;background:var(--surface);
+  border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:12.5px}
+.search input::placeholder{color:var(--text-3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));opacity:.85}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.card .top{display:flex;align-items:center;gap:10px}
+.ft{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;letter-spacing:.4px}
+.card h3{margin:0;font-size:14px;font-weight:750;line-height:1.35;flex:1;word-break:break-word}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-3)}
+.tag.ver{color:var(--brand-2);border-color:color-mix(in srgb,var(--brand) 26%,transparent);background:var(--brand-soft);font-weight:600}
+.acts{display:flex;gap:7px;margin-top:auto}
+.dl{flex:1;height:36px;border-radius:11px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 10px 22px var(--brand-soft);
+  display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:.16s}
+.dl:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.mini{height:36px;padding:0 11px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--text-2);font:inherit;font-size:12px;cursor:pointer;transition:.15s}
+.mini:hover{color:var(--text);border-color:var(--line-strong)}
+.empty{grid-column:1/-1;text-align:center;padding:54px 20px;color:var(--text-3);border:1px dashed var(--line-strong);border-radius:var(--r)}
+.notes{margin:34px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.note h4{margin:0 0 8px;font-size:13.5px}
+.note p{margin:0;color:var(--text-2);font-size:12.5px;line-height:1.75}
+.note code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:11.5px}
+.foot{max-width:1180px;margin:26px auto 0;padding:0 20px;color:var(--text-3);font-size:11.5px;text-align:center;line-height:1.9}
+.more{grid-column:1/-1;text-align:center;padding:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:var(--text);color:var(--bg);
+  padding:10px 18px;border-radius:12px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.wrap{padding:0 14px}header{top:8px;margin:8px 14px 0;padding:8px 12px}
+  .hero{padding:28px 0 14px}.grid{grid-template-columns:1fr}.search{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="mark">🎀</span><span>Jenny 资源站<small>public · 皮肤 / 模型 / 动画</small></span></div>
+  <span class="pill">● 公开</span>
+  <div class="spacer"></div>
+  <button class="ico" id="theme" title="切换主题">◐</button>
+  <a class="ico" href="../index.html" title="返回收藏夹">←</a>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Jenny <em>皮肤包合集</em></h1>
+    <p>来自 Jenny Mod Skin Pack Mega Collection 的 619 MB 大包，已拆成单包：按角色分好类，点哪个下哪个，不用先拖一个 600 MB 的压缩包。</p>
+    <div class="stats">
+      <div class="stat"><b>315</b><span>个资源包</span></div>
+      <div class="stat"><b>624 MB</b><span>总体积</span></div>
+      <div class="stat"><b>8</b><span>个分类</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <div class="search"><span style="color:var(--text-3)">⌕</span><input id="q" placeholder="搜包名 / 角色…" autocomplete="off"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="notes">
+    <div class="note">
+      <h4>怎么装</h4>
+      <p>模型/皮肤包直接丢进 <code>.minecraft/resourcepacks</code>（或整合包里对应的资源目录），游戏里在「资源包」中启用；动画替换包放到 SexMod 的模型目录里，同名文件先备份再覆盖。</p>
+    </div>
+    <div class="note">
+      <h4>关于体积</h4>
+      <p>单个包最大约 39 MB，最大的 keion discs 已拆成 2 卷。少数包内部只含单机版配置文件（singleplayer 系列），属于正常结构。</p>
+    </div>
+    <div class="note">
+      <h4>版本号</h4>
+      <p>包名开头的 <code>(1.2)</code>、<code>(2.0)</code> 是社区作者标注的适配版本，不是本站版本号；1.12.2 与 1.18.2 的模型大多通用。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    Jenny 资源站 · 内容托管于 Supabase 公开存储 · 与私人资源库完全隔离<br>
+    原始合集 619 MB 已逐个校验，读不出内容的包没有上线
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var BUCKET='https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/';
+  var DATA=[["(3.2)Hexmother.zip", "Allie", 4244268, "p031-3-2-hexmother.zip"], ["(3.4)HexManiac.zip", "Allie", 3883151, "p032-3-4-hexmaniac.zip"], ["FnafSlPack.zip", "Allie", 26216987, "p123-fnafslpack.zip"], ["haloweenie (1).zip", "Allie", 2247079, "p273-haloweenie-1.zip"], ["Marionette_Nude.zip", "Allie", 4715251, "p182-marionette-nude.zip"], ["perona.zip", "Allie", 355124, "p294-perona.zip"], ["SakadoYamamura.zip", "Allie", 958689, "p217-sakadoyamamura.zip"], ["wip_resource_pack (1).zip", "Allie", 889951, "p310-wip-resource-pack-1.zip"], ["BIA X ALLIE FRIENDS.zip", "Bia", 1559401, "p066-bia-x-allie-friends.zip"], ["BIA X ALLIE.zip", "Bia", 1761282, "p067-bia-x-allie.zip"], ["BIA X JENNY.zip", "Bia", 1574481, "p068-bia-x-jenny.zip"], ["Bia x Warden no belly.zip", "Bia", 596854, "p081-bia-x-warden-no-belly.zip"], ["Bia_BJ_Doggy.zip", "Bia", 280508, "p083-bia-bj-doggy.zip"], ["Bia_Mimi.zip", "Bia", 1185238, "p086-bia-mimi.zip"], ["bunny.zip", "Bia", 1711720, "p260-bunny.zip"], ["CMS-2.zip", "Bia", 636528, "p094-cms-2.zip"], ["femcell(3) (1).zip", "Bia", 2553555, "p267-femcell-3-1.zip"], ["femcell(3).zip", "Bia", 2553555, "p268-femcell-3.zip"], ["Llulu Dragon Maid.zip", "Bia", 920511, "p166-llulu-dragon-maid.zip"], ["nahida.zip", "Bia", 1491455, "p292-nahida.zip"], ["Noelle.zip", "Bia", 1016706, "p197-noelle.zip"], ["Power Bia-Model.zip", "Bia", 456620, "p209-power-bia-model.zip"], ["Rem_Full.zip", "Bia", 677641, "p214-rem-full.zip"], ["Reskin White Cute Fox Bia-Model.zip", "Bia", 1018284, "p215-reskin-white-cute-fox-bia-model.zip"], ["Toga-BH_B (1).zip", "Bia", 727729, "p233-toga-bh-b-1.zip"], ["Toga-BH_B.zip", "Bia", 727729, "p234-toga-bh-b.zip"], ["vare_genshin (1).zip", "Bia", 2062977, "p305-vare-genshin-1.zip"], ["vare_genshin (2).zip", "Bia", 2062977, "p306-vare-genshin-2.zip"], ["vare_genshin.zip", "Bia", 2062977, "p307-vare-genshin.zip"], ["varesa瓦雷莎 (3).zip", "Bia", 2039961, "p308-varesa-3.zip"], ["varesa瓦雷莎.zip", "Bia", 2039961, "p309-varesa.zip"], ["Wyikit Bia-Model.zip", "Bia", 4789841, "p250-wyikit-bia-model.zip"], ["(1.0)(normal(Gardevoir(ellie).zip", "Ellie", 1167342, "p001-1-0-normal-gardevoir-ellie.zip"], ["(1.2)(LopunnyEdition)(FrontTips)Cynthia.zip", "Ellie", 3610690, "p004-1-2-lopunnyedition-fronttips-cynthia.zip"], ["(1.2)(LopunnyEdition)(SideTips)Cynthia.zip", "Ellie", 3613649, "p005-1-2-lopunnyedition-sidetips-cynthia.zip"], ["(1.2)(LopunnyVersion)(NoTips)Cynthia.zip", "Ellie", 3600139, "p006-1-2-lopunnyversion-notips-cynthia.zip"], ["(1.2)(ShortHair)(New)Marika Rework.zip", "Ellie", 3920699, "p007-1-2-shorthair-new-marika-rework.zip"], ["(1.2)Alice The Angel.zip", "Ellie", 3173849, "p008-1-2-alice-the-angel.zip"], ["(1.2)God Android 18.zip", "Ellie", 452346, "p010-1-2-god-android-18.zip"], ["(1.2)Widowmaker(GymOutfit).zip", "Ellie", 3297287, "p012-1-2-widowmaker-gymoutfit.zip"], ["(1.2)Widowmaker.zip", "Ellie", 3337789, "p013-1-2-widowmaker.zip"], ["(1.3)(Default)Brazilian Miku.zip", "Ellie", 3442675, "p014-1-3-default-brazilian-miku.zip"], ["(1.3)(FrontTips)Cynthia.zip", "Ellie", 3522326, "p015-1-3-fronttips-cynthia.zip"], ["(1.3)(NoTips)Cynthia.zip", "Ellie", 3519679, "p016-1-3-notips-cynthia.zip"], ["(1.3)(SideTips)Cynthia.zip", "Ellie", 3523556, "p017-1-3-sidetips-cynthia.zip"], ["(1.4)(ShortHair)(+FPS)Marika Rework.zip", "Ellie", 3786965, "p018-1-4-shorthair-fps-marika-rework.zip"], ["(1.6)ChubbyGirl Bunny.zip", "Ellie", 1095281, "p023-1-6-chubbygirl-bunny.zip"], ["(2.4)Chubby Girl.zip", "Ellie", 1035068, "p029-2-4-chubby-girl.zip"], ["(CustomArmo)Ms.Pamela.zip", "Ellie", 713460, "p033-customarmo-ms-pamela.zip"], ["(default)Ms.Pamela.zip", "Ellie", 675160, "p037-default-ms-pamela.zip"], ["2B_Officer (2).zip", "Ellie", 507035, "p040-2b-officer-2.zip"], ["Aira-Acrobatic+Silky-DanDaDan.zip", "Ellie", 635941, "p042-aira-acrobatic-silky-dandadan.zip"], ["Albedo(rework by a2(v2 version).zip", "Ellie", 3165675, "p043-albedo-rework-by-a2-v2-version.zip"], ["Alex.zip", "Ellie", 1262885, "p046-alex.zip"], ["Android18.zip", "Ellie", 606263, "p054-android18.zip"], ["Aqua (2).zip", "Ellie", 3551038, "p060-aqua-2.zip"], ["Arctic Bunny.zip", "Ellie", 2462024, "p061-arctic-bunny.zip"], ["bikini ellie.zip", "Ellie", 842688, "p259-bikini-ellie.zip"], ["Bremerton.zip", "Ellie", 2179974, "p090-bremerton.zip"], ["Ceasar King.zip", "Ellie", 4367942, "p097-ceasar-king.zip"], ["Cow Girl for Ellie.zip", "Ellie", 3513460, "p101-cow-girl-for-ellie.zip"], ["Cow_Girl_Ellie_0.4 (2).zip", "Ellie", 1107814, "p102-cow-girl-ellie-0-4-2.zip"], ["Ellie Odyssey Cow Girl.zip", "Ellie", 4337276, "p111-ellie-odyssey-cow-girl.zip"], ["Ellie-Bunny-Girl-Model.zip", "Ellie", 971098, "p115-ellie-bunny-girl-model.zip"], ["Ellie-No-3-Jenny-Mod-Model.zip", "Ellie", 848596, "p116-ellie-no-3-jenny-mod-model.zip"], ["Ellie-Odisey-Model.zip", "Ellie", 1493171, "p117-ellie-odisey-model.zip"], ["Ellie.zip", "Ellie", 3415080, "p118-ellie.zip"], ["EllieFaunafinal.zip", "Ellie", 1139367, "p119-elliefaunafinal.zip"], ["ellie凝光.zip", "Ellie", 592095, "p264-ellie.zip"], ["ellie羊马.zip", "Ellie", 832386, "p265-ellie.zip"], ["Emo ellie oc (1).zip", "Ellie", 931116, "p120-emo-ellie-oc-1.zip"], ["Frenny.zip", "Ellie", 604209, "p124-frenny.zip"], ["Haydee_Full_Robot_V1.1 (1).zip", "Ellie", 2007497, "p131-haydee-full-robot-v1-1-1.zip"], ["Haydee_Full_Robot_V1.1.zip", "Ellie", 2007497, "p132-haydee-full-robot-v1-1.zip"], ["Jane Doe Zone Zero.zip", "Ellie", 725033, "p139-jane-doe-zone-zero.zip"], ["Jane_D.zip", "Ellie", 725057, "p140-jane-d.zip"], ["Jane_D_Ellie.zip", "Ellie", 725057, "p141-jane-d-ellie.zip"], ["Kurumi.zip", "Ellie", 2292074, "p158-kurumi.zip"], ["LingerieEllie-Angel.zip", "Ellie", 1351089, "p163-lingerieellie-angel.zip"], ["Lisa-Ellie-Toast-Model.zip", "Ellie", 1469635, "p164-lisa-ellie-toast-model.zip"], ["Lisa_Ellie_Toast_ANIM.zip", "Ellie", 1466204, "p165-lisa-ellie-toast-anim.zip"], ["Lucoa (1).zip", "Ellie", 772461, "p171-lucoa-1.zip"], ["Lucoa (2).zip", "Ellie", 772461, "p172-lucoa-2.zip"], ["Lucoa.zip", "Ellie", 772461, "p173-lucoa.zip"], ["Makima Ellie-Model.zip", "Ellie", 1179297, "p178-makima-ellie-model.zip"], ["Marie.zip", "Ellie", 486940, "p181-marie.zip"], ["NewClothSoldier(DQ3).zip", "Ellie", 1415149, "p193-newclothsoldier-dq3.zip"], ["Ningguang.zip", "Ellie", 631206, "p194-ningguang.zip"], ["Outis.zip", "Ellie", 623207, "p199-outis.zip"], ["Pink_Ellie.zip", "Ellie", 692626, "p201-pink-ellie.zip"], ["Queen-Cassiopeia-Model.zip", "Ellie", 2689453, "p210-queen-cassiopeia-model.zip"], ["RizeKamishiro.zip", "Ellie", 641469, "p216-rizekamishiro.zip"], ["robot girl.zip", "Ellie", 4761054, "p296-robot-girl.zip"], ["ryuko matoi-560-1-1715338822 (1).zip", "Ellie", 901256, "p297-ryuko-matoi-560-1-1715338822-1.zip"], ["Sally Full.zip", "Ellie", 534490, "p218-sally-full.zip"], ["Sally.zip", "Ellie", 613600, "p219-sally.zip"], ["shygal ver 2.zip", "Ellie", 517365, "p301-shygal-ver-2.zip"], ["Sjan_Jun.zip", "Ellie", 1860707, "p221-sjan-jun.zip"], ["specter (nune).zip", "Ellie", 469896, "p304-specter-nune.zip"], ["Specter.zip", "Ellie", 461485, "p225-specter.zip"], ["The Machinist.zip", "Ellie", 3154045, "p228-the-machinist.zip"], ["Tiger.zip", "Ellie", 243313, "p229-tiger.zip"], ["Tips.zip", "Ellie", 340134, "p231-tips.zip"], ["Tsunade_fix Ellie.zip", "Ellie", 912988, "p240-tsunade-fix-ellie.zip"], ["Tsunade_fix.zip", "Ellie", 912988, "p241-tsunade-fix.zip"], ["TsunadeDelux.zip", "Ellie", 659858, "p239-tsunadedelux.zip"], ["Vermeil.zip", "Ellie", 1833561, "p243-vermeil.zip"], ["Witch.zip", "Ellie", 199341, "p248-witch.zip"], ["Zenin Maki.zip", "Ellie", 785050, "p251-zenin-maki.zip"], ["(1.0)Emma Frost.zip", "Galath", 2152437, "p002-1-0-emma-frost.zip"], ["(1.5 Re created) Esdeath.zip", "Galath", 2147825, "p019-1-5-re-created-esdeath.zip"], ["(2.0)Kaguya.zip", "Galath", 453597, "p026-2-0-kaguya.zip"], ["(2.0)Raven.zip", "Galath", 2504306, "p027-2-0-raven.zip"], ["(2.2)Demon Raven.zip", "Galath", 2545344, "p028-2-2-demon-raven.zip"], ["(2.5)Raven and StarFire.zip", "Galath", 3007165, "p030-2-5-raven-and-starfire.zip"], ["(Full Naked) Esdeath.zip", "Galath", 2093155, "p035-full-naked-esdeath.zip"], ["(naked With Belt and boats) Esdeath.zip", "Galath", 2121828, "p038-naked-with-belt-and-boats-esdeath.zip"], ["(New)(2.1)Fubuki and Tatsumaki.zip", "Galath", 2400399, "p036-new-2-1-fubuki-and-tatsumaki.zip"], ["2b wfm.zip", "Galath", 1361142, "p041-2b-wfm.zip"], ["Albedo.zip", "Galath", 488068, "p044-albedo.zip"], ["Boosette.zip", "Galath", 4746247, "p089-boosette.zip"], ["GALATH MERU.zip", "Galath", 358103, "p125-galath-meru.zip"], ["Galath_Kyonyuu (1).zip", "Galath", 1417710, "p127-galath-kyonyuu-1.zip"], ["galath_reskin.zip", "Galath", 656289, "p269-galath-reskin.zip"], ["Llulu-galath (1).zip", "Galath", 998862, "p167-llulu-galath-1.zip"], ["Llulu-galath.zip", "Galath", 998862, "p168-llulu-galath.zip"], ["magical baiser.zip", "Galath", 354215, "p286-magical-baiser.zip"], ["MagicPizda.zip", "Galath", 1131059, "p177-magicpizda.zip"], ["Meru+special.zip", "Galath", 655356, "p183-meru-special.zip"], ["Meru.zip", "Galath", 816925, "p184-meru.zip"], ["Raiden_Shogun_1.1 (2).zip", "Galath", 1261841, "p211-raiden-shogun-1-1-2.zip"], ["Raven (2).zip", "Galath", 1049676, "p213-raven-2.zip"], ["Tohru Galath.zip", "Galath", 400223, "p235-tohru-galath.zip"], ["Vermeil_V1.zip", "Galath", 1742432, "p244-vermeil-v1.zip"], ["(1.1)Cammy Classic.zip", "Jenny", 1097944, "p003-1-1-cammy-classic.zip"], ["(1.2)Elastigirl.zip", "Jenny", 749730, "p009-1-2-elastigirl.zip"], ["(1.2)Pyra.zip", "Jenny", 3301565, "p011-1-2-pyra.zip"], ["(1.5)(ShorHair)Bowsette.zip", "Jenny", 3431352, "p020-1-5-shorhair-bowsette.zip"], ["(1.6)(Variant)Creeper.zip", "Jenny", 3338060, "p022-1-6-variant-creeper.zip"], ["(1.7)(normal)CreeperGirl.zip", "Jenny", 3347315, "p024-1-7-normal-creepergirl.zip"], ["(2.0)Ellen Joe.zip", "Jenny", 3920442, "p025-2-0-ellen-joe.zip"], ["(FIXV2)Ada Wong.zip", "Jenny", 3061167, "p034-fixv2-ada-wong.zip"], ["2B (4).zip", "Jenny", 884700, "p039-2b-4.zip"], ["Alex (I_m Stuck Version).zip", "Jenny", 237042, "p045-alex-i-m-stuck-version.zip"], ["Amber Green - New Version.zip", "Jenny", 198628, "p050-amber-green-new-version.zip"], ["Amber Green.zip", "Jenny", 155533, "p051-amber-green.zip"], ["Android 18A.zip", "Jenny", 753100, "p052-android-18a.zip"], ["Android 18B.zip", "Jenny", 603366, "p053-android-18b.zip"], ["Android_18_A.zip", "Jenny", 753100, "p055-android-18-a.zip"], ["Angel Dust.zip", "Jenny", 483723, "p056-angel-dust.zip"], ["Ani_Ai.zip", "Jenny", 861674, "p058-ani-ai.zip"], ["Artoria Pendragon.zip", "Jenny", 890789, "p062-artoria-pendragon.zip"], ["Astolfo_Female.zip", "Jenny", 1899322, "p063-astolfo-female.zip"], ["Asuna Blue Archive.zip", "Jenny", 1852861, "p064-asuna-blue-archive.zip"], ["Asuna.zip", "Jenny", 1351831, "p065-asuna.zip"], ["Cammy From Streat Fight .zip", "Jenny", 743793, "p095-cammy-from-streat-fight.zip"], ["Cammy From Streat Fight.zip", "Jenny", 743793, "p096-cammy-from-streat-fight.zip"], ["ChelGoth.zip", "Jenny", 445246, "p098-chelgoth.zip"], ["CMS-1.zip", "Jenny", 627457, "p093-cms-1.zip"], ["Dorothy.zip", "Jenny", 728948, "p106-dorothy.zip"], ["egg girl.zip", "Jenny", 1087646, "p262-egg-girl.zip"], ["elegg_(nikke).zip", "Jenny", 1079691, "p263-elegg-nikke.zip"], ["EllenBunny.zip", "Jenny", 2066295, "p108-ellenbunny.zip"], ["emo_kitty.zip", "Jenny", 2181730, "p266-emo-kitty.zip"], ["Ganyu.zip", "Jenny", 703992, "p128-ganyu.zip"], ["grace christmas model-715-1-1735616059.zip", "Jenny", 1313186, "p270-grace-christmas-model-715-1-1735616059.zip"], ["grace model-714-1-1735615409.zip", "Jenny", 1304202, "p271-grace-model-714-1-1735615409.zip"], ["grace.zip", "Jenny", 1288040, "p272-grace.zip"], ["Helltaker_Modeus.zip", "Jenny", 1095032, "p133-helltaker-modeus.zip"], ["Himiko Toga-556-1-1714782884 (1).zip", "Jenny", 468060, "p134-himiko-toga-556-1-1714782884-1.zip"], ["himoiko toga.zip", "Jenny", 466560, "p274-himoiko-toga.zip"], ["hinataFixArmor.zip", "Jenny", 1090336, "p275-hinatafixarmor.zip"], ["HORNy_Jenny (2).zip", "Jenny", 1020556, "p130-horny-jenny-2.zip"], ["jen do.zip", "Jenny", 515322, "p276-jen-do.zip"], ["Jenny Shorts & Shirt.zip", "Jenny", 405218, "p146-jenny-shorts-shirt.zip"], ["JENNY X BIA(v2).zip", "Jenny", 1299176, "p138-jenny-x-bia-v2.zip"], ["Jenny x Galath.zip", "Jenny", 2095964, "p149-jenny-x-galath.zip"], ["Jenny x Warden Big Belly.zip", "Jenny", 917055, "p150-jenny-x-warden-big-belly.zip"], ["jenny_allay.zip", "Jenny", 6439386, "p279-jenny-allay.zip"], ["Jenny_POV__BJ__DG.zip", "Jenny", 1238929, "p154-jenny-pov-bj-dg.zip"], ["kaynebikini_1.zip", "Jenny", 997857, "p280-kaynebikini-1.zip"], ["Kobayashi Jenny-Model.zip", "Jenny", 1113129, "p157-kobayashi-jenny-model.zip"], ["KyrenPi.zip", "Jenny", 264660, "p159-kyrenpi.zip"], ["legna model-717-1-1735777352.zip", "Jenny", 1238108, "p283-legna-model-717-1-1735777352.zip"], ["legna.zip", "Jenny", 1229045, "p284-legna.zip"], ["Leyley_bikini.zip", "Jenny", 725678, "p161-leyley-bikini.zip"], ["Leyley_casual.zip", "Jenny", 833707, "p162-leyley-casual.zip"], ["Lomik.zip", "Jenny", 1788660, "p169-lomik.zip"], ["Lucy(Cyberpunk).zip", "Jenny", 4611799, "p174-lucy-cyberpunk.zip"], ["melina model-719-1-1735777879.zip", "Jenny", 1272030, "p288-melina-model-719-1-1735777879.zip"], ["melina.zip", "Jenny", 1256407, "p289-melina.zip"], ["Miko.zip", "Jenny", 1057574, "p186-miko.zip"], ["Mimi_Sentry.zip", "Jenny", 346479, "p187-mimi-sentry.zip"], ["minus8.zip", "Jenny", 5946986, "p291-minus8.zip"], ["Mita.zip", "Jenny", 981281, "p189-mita.zip"], ["Mona.zip", "Jenny", 899437, "p190-mona.zip"], ["Mudrock.zip", "Jenny", 325170, "p191-mudrock.zip"], ["Nobara.zip", "Jenny", 4870778, "p196-nobara.zip"], ["Pomni A.zip", "Jenny", 819420, "p203-pomni-a.zip"], ["Pomni+A.zip", "Jenny", 775246, "p204-pomni-a.zip"], ["Pomni-free.zip", "Jenny", 4700317, "p208-pomni-free.zip"], ["Pomni-Full+A.zip", "Jenny", 819420, "p205-pomni-full-a.zip"], ["Pomni-Full+B.zip", "Jenny", 822547, "p206-pomni-full-b.zip"], ["Pomni-Full+C.zip", "Jenny", 845889, "p207-pomni-full-c.zip"], ["sara model-737-1-1736392876.zip", "Jenny", 473834, "p298-sara-model-737-1-1736392876.zip"], ["schoolshirt (or maybe OL) jenny.zip", "Jenny", 3629532, "p299-schoolshirt-or-maybe-ol-jenny.zip"], ["scribbles model-721-1-1735778122.zip", "Jenny", 423386, "p300-scribbles-model-721-1-1735778122.zip"], ["Senko.zip", "Jenny", 2257418, "p220-senko.zip"], ["Toga Himiko.zip", "Jenny", 467004, "p232-toga-himiko.zip"], ["Tohru.zip", "Jenny", 660281, "p236-tohru.zip"], ["Vault Girl.zip", "Jenny", 1015508, "p242-vault-girl.zip"], ["Vivian Zone Zero.zip", "Jenny", 986641, "p245-vivian-zone-zero.zip"], ["Vivian.zip", "Jenny", 600375, "p246-vivian.zip"], ["Witch Jenny.zip", "Jenny", 722113, "p247-witch-jenny.zip"], ["Wolffy.zip", "Jenny", 1632390, "p249-wolffy.zip"], ["yixibutchervanity.zip", "Jenny", 776278, "p311-yixibutchervanity.zip"], ["Zhu Yuan.zip", "Jenny", 3883856, "p252-zhu-yuan.zip"], ["Zoey (2).zip", "Jenny", 190078, "p253-zoey-2.zip"], ["Ani_AIsingleplayer.zip", "其他", 2147, "p057-ani-aisingleplayer.zip"], ["Ciel.zip", "其他", 1530534, "p100-ciel.zip"], ["Dorothy singleplayer.zip", "其他", 2672728, "p105-dorothy-singleplayer.zip"], ["Klee luna (1).zip", "其他", 631266, "p155-klee-luna-1.zip"], ["Klee luna.zip", "其他", 631266, "p156-klee-luna.zip"], ["LeyLey.zip", "其他", 811269, "p160-leyley.zip"], ["Meru_singleplayer.zip", "其他", 8325, "p185-meru-singleplayer.zip"], ["No_Futa.zip", "其他", 132686, "p195-no-futa.zip"], ["pack.7z", "其他", 2879507, "p293-pack.7z"], ["Ram-Full.zip", "其他", 624736, "p212-ram-full.zip"], ["singleplayer-Chirai.zip", "其他", 62742, "p302-singleplayer-chirai.zip"], ["SlipperyT Christmas.zip", "其他", 4130815, "p224-slipperyt-christmas.zip"], ["Sun_Flower.zip", "其他", 553783, "p226-sun-flower.zip"], ["Tatsumaki.zip", "其他", 1187410, "p227-tatsumaki.zip"], ["Tohru_singleplayer.zip", "其他", 6297, "p237-tohru-singleplayer.zip"], ["§6Immersive§8_§6Interfaces§8_§6Curios.zip", "其他", 13262, "p312-6immersive-8-6interfaces-8-6curios.zip"], ["§6Immersive§8_§6Interfaces§8_§6Trinkets.zip", "其他", 9262, "p313-6immersive-8-6interfaces-8-6trinkets.zip"], ["(1.5)(outfit2)Ilulu.zip", "动画替换", 6342795, "p021-1-5-outfit2-ilulu.zip"], ["allie_anal_replacement.zip", "动画替换", 15834, "p255-allie-anal-replacement.zip"], ["ankha goth.zip", "动画替换", 1017923, "p256-ankha-goth.zip"], ["bee p.zip", "动画替换", 2944734, "p257-bee-p.zip"], ["Bee sex for blowjob.zip", "动画替换", 66213, "p069-bee-sex-for-blowjob.zip"], ["Bia Anal  Replacement(vaginal).zip", "动画替换", 26534, "p070-bia-anal-replacement-vaginal.zip"], ["Bia anal for blowjob Replacement.zip", "动画替换", 25617, "p079-bia-anal-for-blowjob-replacement.zip"], ["Bia Anal Replacement (recommended two beds).zip", "动画替换", 25166, "p071-bia-anal-replacement-recommended-two-beds.zip"], ["Bia Anal Replacement semi nelson.zip", "动画替换", 151512, "p072-bia-anal-replacement-semi-nelson.zip"], ["Bia better sex.zip", "动画替换", 131930, "p080-bia-better-sex.zip"], ["Bia Doggy by thighjob A.zip", "动画替换", 128542, "p077-bia-doggy-by-thighjob-a.zip"], ["Bia Doggy by thighjob B.zip", "动画替换", 142757, "p078-bia-doggy-by-thighjob-b.zip"], ["Bia Doggy For Missionary.zip", "动画替换", 59272, "p073-bia-doggy-for-missionary.zip"], ["Bia Doggy Remplacement (cowgirl).zip", "动画替换", 142347, "p074-bia-doggy-remplacement-cowgirl.zip"], ["Bia Doggy Remplacement (hard cow).zip", "动画替换", 821086, "p075-bia-doggy-remplacement-hard-cow.zip"], ["Bia Doggy Remplacement(69).zip", "动画替换", 25691, "p076-bia-doggy-remplacement-69.zip"], ["bia doggy replacement.zip", "动画替换", 119303, "p258-bia-doggy-replacement.zip"], ["Bia_AssSlap.zip", "动画替换", 298608, "p082-bia-assslap.zip"], ["Bia_CowGirl.zip", "动画替换", 87473, "p084-bia-cowgirl.zip"], ["Bia_Cuddles (1).zip", "动画替换", 81785, "p085-bia-cuddles-1.zip"], ["Bia_Missionary (2).zip", "动画替换", 58361, "p087-bia-missionary-2.zip"], ["BlowJobGalath(Replace BedAnimation).zip", "动画替换", 689373, "p088-blowjobgalath-replace-bedanimation.zip"], ["BubbleSlime.zip", "动画替换", 2466513, "p091-bubbleslime.zip"], ["chirai+Broly.zip", "动画替换", 148447, "p261-chirai-broly.zip"], ["Chirai.zip", "动画替换", 1733445, "p099-chirai.zip"], ["Eliie Port.zip", "动画替换", 1038696, "p107-eliie-port.zip"], ["Ellie Cow replacement(reverse cow).zip", "动画替换", 28627, "p109-ellie-cow-replacement-reverse-cow.zip"], ["Ellie missionary by squat.zip", "动画替换", 148217, "p113-ellie-missionary-by-squat.zip"], ["Ellie missionary replacement (anal).zip", "动画替换", 150072, "p114-ellie-missionary-replacement-anal.zip"], ["Ellie Missionary Replacement(better miss).zip", "动画替换", 132414, "p110-ellie-missionary-replacement-better-miss.zip"], ["Female Allay Allie_Model.zip", "动画替换", 309408, "p121-female-allay-allie-model.zip"], ["FemaleAllay bee.zip", "动画替换", 243483, "p122-femaleallay-bee.zip"], ["Galath Loving.zip", "动画替换", 994443, "p126-galath-loving.zip"], ["HumanEraVillagersIllagers[3.6].zip", "动画替换", 41634354, "p135-humaneravillagersillagers-3-6.zip"], ["Jenny (new animations).zip", "动画替换", 190165, "p142-jenny-new-animations.zip"], ["Jenny Boobjob Remplacement(masturbate).zip", "动画替换", 26399, "p143-jenny-boobjob-remplacement-masturbate.zip"], ["JENNY DOGGY REMPLACEMENT (lateral).zip", "动画替换", 26062, "p137-jenny-doggy-remplacement-lateral.zip"], ["jenny Doggy Remplacement(footjob).zip", "动画替换", 27268, "p277-jenny-doggy-remplacement-footjob.zip"], ["Jenny Doggy Replacement(side sex).zip", "动画替换", 80740, "p144-jenny-doggy-replacement-side-sex.zip"], ["Jenny Doggy replacement.zip", "动画替换", 721085, "p145-jenny-doggy-replacement.zip"], ["jenny for elliot animation.zip", "动画替换", 506482, "p278-jenny-for-elliot-animation.zip"], ["Jenny lies down.zip", "动画替换", 316952, "p148-jenny-lies-down.zip"], ["Jenny_2_Anims.zip", "动画替换", 268485, "p152-jenny-2-anims.zip"], ["Jenny_Animation.zip", "动画替换", 269545, "p153-jenny-animation.zip"], ["JennyMissionary.zip", "动画替换", 130247, "p151-jennymissionary.zip"], ["kiss luna.zip", "动画替换", 29982, "p282-kiss-luna.zip"], ["Luna Sex by Cowgirl.zip", "动画替换", 135147, "p175-luna-sex-by-cowgirl.zip"], ["luna touch.zip", "动画替换", 34803, "p285-luna-touch.zip"], ["LunaMissionary.zip", "动画替换", 84091, "p176-lunamissionary.zip"], ["mating press (1).zip", "动画替换", 71648, "p287-mating-press-1.zip"], ["Paizuri Bia.zip", "动画替换", 63051, "p200-paizuri-bia.zip"], ["Poisonous_Bee.zip", "动画替换", 2949376, "p202-poisonous-bee.zip"], ["Slime Girl remake clothes.zip", "动画替换", 1092750, "p222-slime-girl-remake-clothes.zip"], ["Slime Girl remake.zip", "动画替换", 1078852, "p223-slime-girl-remake.zip"], ["slime girle.zip", "动画替换", 5969456, "p303-slime-girle.zip"], ["Tinker Bell.zip", "动画替换", 720122, "p230-tinker-bell.zip"], ["[Forge]Eating Animations More Compat.zip", "资源包", 587319, "p254-forge-eating-animations-more-compat.zip"], ["Allie Shulker.zip", "资源包", 24373429, "p047-allie-shulker.zip"], ["Always Red Bed!.zip", "资源包", 103408, "p048-always-red-bed.zip"], ["Amber Bed.zip", "资源包", 19020803, "p049-amber-bed.zip"], ["Animated Items.zip", "资源包", 49799, "p059-animated-items.zip"], ["CMM x KRC - Villagers Add-On 1.12.2 v1.1.1.zip", "资源包", 34135, "p092-cmm-x-krc-villagers-add-on-1-12-2-v1-1-1.zip"], ["Cute_Mob_models Immersive Eng_1.12.2.zip", "资源包", 47480, "p103-cute-mob-models-immersive-eng-1-12-2.zip"], ["Cute_Mob_models_1.12.2_VB_1.4.zip", "资源包", 384111, "p104-cute-mob-models-1-12-2-vb-1-4.zip"], ["Ellie Stand 1.12.2 (Fixed format).zip", "资源包", 3432023, "p112-ellie-stand-1-12-2-fixed-format.zip"], ["GuP-HD-Paitings (2).zip", "资源包", 9287387, "p129-gup-hd-paitings-2.zip"], ["Itsme64's anime bed overlays 2 [1.12.2].zip", "资源包", 97565, "p136-itsme64-s-anime-bed-overlays-2-1-12-2.zip"], ["Jenny Sign.zip", "资源包", 10343919, "p147-jenny-sign.zip"], ["keion discs (1/2).zip", "资源包", 35787211, "keion-discs-1.zip"], ["keion discs (2/2).zip", "资源包", 30936391, "keion-discs-2.zip"], ["LowOnFire_1.12.zip", "资源包", 36602, "p170-lowonfire-1-12.zip"], ["MandalasGUI_Legacy+Modded_Dakmode_v4.5.zip", "资源包", 1059754, "p179-mandalasgui-legacy-modded-dakmode-v4-5.zip"], ["Marie Prowell Chests 1.12.2-1.13.zip", "资源包", 2096272, "p180-marie-prowell-chests-1-12-2-1-13.zip"], ["minatokunai.zip", "资源包", 7817, "p290-minatokunai.zip"], ["Minimal Armor 1.11 - 1.12.2 v1.2.zip", "资源包", 49745, "p188-minimal-armor-1-11-1-12-2-v1-2.zip"], ["New Allie Shulker.zip", "资源包", 24248554, "p192-new-allie-shulker.zip"], ["Old Allie Shulker.zip", "资源包", 24250467, "p198-old-allie-shulker.zip"], ["pumpkin-scope-20m-zero-v0.0.2.zip", "资源包", 4898, "p295-pumpkin-scope-20m-zero-v0-0-2.zip"], ["Torch Animations.zip", "资源包", 34826, "p238-torch-animations.zip"], ["§6§lClassic 3D§c v2.0.0-A.9§e 1.12.zip", "资源包", 6927798, "p314-6-lclassic-3d-c-v2-0-0-a-9-e-1-12.zip"]];
+  var $=function(s){return document.querySelector(s)};
+  var items=DATA.map(function(d){return {name:d[0],cat:d[1],size:d[2],key:d[3]}});
+  var COLORS={Jenny:['#ef5b81','#b3286b'],Ellie:['#8b5cf6','#5b21b6'],Bia:['#f59e0b','#b45309'],
+    Galath:['#10b981','#047857'],Allie:['#38bdf8','#0369a1'],'动画替换':['#f472b6','#9d174d'],
+    '资源包':['#64748b','#334155'],'其他':['#a3a3a3','#525252']};
+  var FILTER='全部', SHOWN=60;
+  function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1700)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function kb(n){if(!n)return '0 B';if(n<1048576)return (n/1024).toFixed(0)+' KB';return (n/1048576).toFixed(1)+' MB'}
+  function clean(n){
+    var base=n.replace(/\.(zip|7z)$/i,''),ver='';
+    var m=base.match(/^\((\d(?:\.\d)?)\)/);
+    if(m){ver='v'+m[1];base=base.slice(m[0].length)}
+    base=base.replace(/^[\(\s]+/,'').replace(/[\)\s]+$/,'').trim();
+    return {title:base||n,ver:ver};
+  }
+  function cats(){
+    var c={},order=[];
+    items.forEach(function(i){ if(!c[i.cat]){c[i.cat]=0;order.push(i.cat)} c[i.cat]++ });
+    order.sort(function(a,b){return c[b]-c[a]});
+    return {counts:c,order:order};
+  }
+  function chips(){
+    var cc=cats();
+    $('#chips').innerHTML=[['全部',items.length]].concat(cc.order.map(function(k){return [k,cc.counts[k]]}))
+      .map(function(p){return '<button class="chip'+(p[0]===FILTER?' on':'')+'" data-k="'+esc(p[0])+'">'+esc(p[0])+'<i>'+p[1]+'</i></button>'}).join('');
+  }
+  function filtered(){
+    var q=($('#q').value||'').trim().toLowerCase();
+    return items.filter(function(i){
+      if(FILTER!=='全部'&&i.cat!==FILTER)return false;
+      if(!q)return true;
+      return (i.name+' '+i.cat).toLowerCase().indexOf(q)>=0;
+    }).sort(function(a,b){return a.name.toLowerCase()<b.name.toLowerCase()?-1:1});
+  }
+  function card(i){
+    var c=clean(i.name),col=COLORS[i.cat]||COLORS['其他'];
+    var ext=(i.name.split('.').pop()||'').toUpperCase();
+    return '<div class="card">'
+      +'<div class="top"><div class="ft" style="background:linear-gradient(140deg,'+col[0]+','+col[1]+')">'+esc(ext)+'</div>'
+      +'<h3>'+esc(c.title)+'</h3></div>'
+      +'<div class="meta">'+(c.ver?'<span class="tag ver">'+esc(c.ver)+'</span>':'')
+      +'<span class="tag">'+esc(i.cat)+'</span><span class="tag">'+kb(i.size)+'</span></div>'
+      +'<div class="acts"><a class="dl" href="'+BUCKET+encodeURIComponent(i.key)+'" download>⤓ 下载 '+kb(i.size)+'</a>'
+      +'<button class="mini" data-k="'+esc(i.key)+'">复制链接</button></div></div>';
+  }
+  function render(){
+    var list=filtered(),g=$('#grid');
+    if(!list.length){g.innerHTML='<div class="empty">没有匹配的包，换个词试试</div>';return}
+    var html=list.slice(0,SHOWN).map(card).join('');
+    if(list.length>SHOWN)html+='<div class="more"><button class="mini" id="more">再显示 '+(list.length-SHOWN)+' 个</button></div>';
+    g.innerHTML=html;
+    var mb=$('#more'); if(mb)mb.onclick=function(){SHOWN+=90;render()};
+  }
+  $('#q').addEventListener('input',function(){SHOWN=60;render()});
+  $('#chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    FILTER=b.getAttribute('data-k');SHOWN=60;chips();render();
+  });
+  $('#grid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-k]');if(!b||b.tagName==='A')return;
+    var u=BUCKET+encodeURIComponent(b.getAttribute('data-k'));
+    (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('链接已复制')}).catch(function(){toast(u)});
+  });
+  (function(){
+    var t=null;try{t=localStorage.getItem('jn-theme')}catch(e){}
+    if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+    document.documentElement.setAttribute('data-theme',t);
+    $('#theme').onclick=function(){
+      var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      document.documentElement.setAttribute('data-theme',n);
+      try{localStorage.setItem('jn-theme',n)}catch(e){}
+    };
+  })();
+  chips();render();
+})();
+</script>
+</body>
+</html>
