@@ -1,3 +1,4 @@
+# publish trigger
 name: publish-favorites
 on:
   push:
