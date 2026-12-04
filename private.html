@@ -359,7 +359,9 @@ body::before{
       })
       .catch(function(e){
         if(String(e.message)==='AUTH'){showLock();return}
-        $('#files').innerHTML='<div class="fe">文件列表读取失败</div>';
+        var m=String(e.message||'');
+        try{var j=JSON.parse(m);m=j.message||j.error||m}catch(x){}
+        $('#files').innerHTML='<div class="fe">文件列表读取失败：'+esc(m.slice(0,90))+'</div>';
       });
   }
 
