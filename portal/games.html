@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>游戏资源 · 我攒的那些</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%23ef5350'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='14' y='22' width='36' height='20' rx='10' fill='%23fff'/%3E%3Crect x='20' y='28' width='3' height='9' rx='1.5' fill='%23f59e0b'/%3E%3Crect x='17' y='31' width='9' height='3' rx='1.5' fill='%23f59e0b'/%3E%3Ccircle cx='42' cy='29' r='3' fill='%23ef5350'/%3E%3Ccircle cx='47' cy='34' r='3' fill='%23ef5350'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f9;--surface:#fff;--surface-2:#f8f9fc;
+  --line:rgba(17,24,39,.08);--line-strong:rgba(17,24,39,.14);
+  --text:#141821;--text-2:#5b6478;--text-3:#8a93a6;
+  --primary:#4f63e8;--primary-2:#7c5cf5;--primary-soft:rgba(79,99,232,.10);
+  --game:#f59e0b;--game2:#ef5350;--game-soft:rgba(245,158,11,.12);
+  --danger:#e5484d;--ok:#12a150;--warn:#d98324;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 24px 60px rgba(16,24,40,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0d12;--surface:#151922;--surface-2:#1b202b;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --text:#eef1f7;--text-2:#a3adc0;--text-3:#7b859a;
+  --primary:#7f8dff;--primary-2:#a78bfa;--primary-soft:rgba(127,141,255,.14);
+  --game:#f5b544;--game2:#ff7b72;--game-soft:rgba(245,158,11,.16);
+  --danger:#ff6b6b;--ok:#3ddc97;--warn:#f0b45e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--game),var(--game2));
+  display:grid;place-items:center;color:#fff;font-size:16px;box-shadow:0 6px 16px rgba(245,158,11,.32)}
+.brand b{font-size:16px}
+.brand small{display:block;font-size:11px;color:var(--text-3);line-height:1.1;margin-top:2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:0 12px;height:38px;max-width:400px}
+.search:focus-within{border-color:var(--game);box-shadow:0 0 0 3px var(--game-soft)}
+.search svg{flex:none;opacity:.5}
+.search input{flex:1;border:0;background:transparent;outline:none;height:100%;font-size:14px}
+.spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:600;cursor:pointer;transition:.15s;
+  background:linear-gradient(135deg,var(--game),var(--game2));color:#fff;box-shadow:0 6px 18px rgba(239,83,80,.24);white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--surface-2)}
+
+.hero{padding:34px 0 6px}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+.hero p{margin:0;color:var(--text-2);font-size:14px;max-width:640px}
+
+.how{margin:18px 0 2px;border:1px dashed var(--line-strong);background:var(--surface);border-radius:14px;padding:14px 16px}
+.how b{font-size:13.5px}
+.how p{margin:4px 0 0;font-size:12.5px;color:var(--text-2)}
+.how code{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--game-soft);border-color:transparent;color:var(--game);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--game),var(--game2));box-shadow:0 8px 20px rgba(239,83,80,.22);
+  color:#fff;font-size:20px;font-weight:750;overflow:hidden}
+.ico svg{width:30px;height:30px}
+.ico img{width:100%;height:100%;object-fit:cover}
+.head h3{margin:0;font-size:16px;font-weight:700}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.pill.game{color:var(--game);border-color:color-mix(in srgb,var(--game) 32%,transparent);background:var(--game-soft)}
+.desc{font-size:13px;color:var(--text-2);margin:0}
+.feats{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
+.feats li{margin:2px 0}
+.note{font-size:11.5px;color:var(--text-3)}
+.bar{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.bar .btn{flex:1;text-align:center;padding:10px 12px;font-size:13.5px}
+
+.empty{border:1px dashed var(--line-strong);border-radius:18px;background:var(--surface);
+  padding:46px 22px;text-align:center;grid-column:1/-1}
+.empty .art{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--game),var(--game2));color:#fff}
+.empty h3{margin:0 0 6px;font-size:16px}
+.empty p{margin:0 auto;max-width:460px;font-size:13px;color:var(--text-2)}
+.empty .tip{margin-top:14px;font-size:12px;color:var(--text-3)}
+
+.mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:40;padding:18px;overflow:auto}
+.mask.on{display:grid}
+.dlg{width:min(560px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);overflow:hidden}
+.dlg-h{padding:20px 22px;background:linear-gradient(135deg,var(--game),var(--game2));color:#fff;position:relative}
+.dlg-h h3{margin:0;font-size:18px}
+.dlg-h p{margin:4px 0 0;font-size:12.5px;opacity:.88}
+.dlg-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.18);color:#fff;font-size:15px}
+.dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
+.dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
+.dlg-b h4:first-child{margin-top:0}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surface-2)}
+.dlrow b{font-size:13px;white-space:nowrap}
+.dlrow .sz{font-size:11.5px;color:var(--text-3);flex:1}
+.dlrow .btn{padding:6px 12px;font-size:12px;flex:0 0 auto}
+.dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
+  border-top:1px solid var(--line)}
+.chlog{list-style:none;margin:0;padding:0;font-size:13px}
+.chlog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.chlog li:last-child{border:0}
+.chlog b{flex:none;color:var(--game);font-weight:600;min-width:52px}
+.chlog span{color:var(--text-2)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 26px}
+.foot a{color:var(--primary)}
+@media (max-width:720px){
+  .brand small{display:none}.search{max-width:none}
+  .grid{grid-template-columns:1fr}
+  .hero h1{font-size:22px}
+}
+.dlg-b .bar{position:static!important;bottom:auto!important;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);box-shadow:none}
+/* ------- 动效（2026-11-29 加）------- */
+@keyframes mRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:scale(.962)}to{opacity:1;transform:none}}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  body{animation:mFade .38s ease backwards}
+  .top{animation:mDrop .5s cubic-bezier(.22,.61,.36,1) backwards}
+  h1{animation:mRise .6s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero p,.hero .sub,.lead,.intro{animation:mRise .55s .07s cubic-bezier(.22,.61,.36,1) backwards}
+  h2.sec{animation:mRise .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .chip{animation:mPop .34s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 28ms)}
+  .card,.upd-card,.node{animation:mRise .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 42ms)}
+  .card:hover{transform:translateY(-4px)}
+  .ico{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .ico{transform:scale(1.07) rotate(-2deg)}
+  .btn,.icon-btn,.chip{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.982)}
+  .mask{animation:mFade .18s ease backwards}
+  .mask .dlg,.mask .notice{animation:mPop .3s cubic-bezier(.22,.61,.36,1) backwards}
+  .panel.on{animation:mFade .26s ease backwards}
+  .foot{animation:mFade .55s .16s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">游</div>
+      <div><b>游戏资源</b><small>我攒的游戏，放在这儿</small></div>
+    </div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" placeholder="搜索游戏名、类型、平台…" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="index.html">导航站</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>游戏资源</h1>
+    <p>我在用的游戏本体、整合包和模组。版本、平台、来源都写在卡片上，点开就能下。</p>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    共 <b id="count">0</b> 条 · 都能直接下，不用绕网盘 · 回 <a href="index.html">导航站</a> · 看 <a href="software.html">软件库</a>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="dlg" id="dlg"></div></div>
+
+<script>
+/* 想加一条资源，就往 GAMES 里加一项；字段都有注释，缺的可以留空 */
+const GAMES=[
+  {
+    name:'Jenny 资源站',
+    ver:'2026-12',
+    size:'315 个包 · 624 MB',
+    plat:'Minecraft 1.12.2 / 1.18.2 · Fabric',
+    cat:'资源',
+    date:'2026-12-05',
+    status:'可用',
+    icon:'🎀',
+    desc:'Jenny Mod 皮肤包大合集单独开了一站：原 619 MB 的 Mega Collection 拆成 315 个单包，按 Jenny / Ellie / Galath / Bia / Allie / 动画替换 / 资源包分好类，点哪个下哪个。',
+    feats:[
+      '单独页面：点「打开链接」进资源站，按角色筛选、搜索包名',
+      '单个包 0.02–39 MB，最大的 keion discs 已拆成 2 卷',
+      '包名开头的 (1.2)、(2.0) 是社区作者标称的适配版本，不是我们的版本号',
+      '原包逐个校验过，读不出内容的没有上线'
+    ],
+    link:'../jenny/index.html',
+    dls:[],
+    code:'',
+    changelog:[
+      {v:'2026-12-05',t:'首版：315 个包上线，按角色分类，支持搜索与单包下载'}
+    ]
+  },
+  {
+    name:'曲奇聊天 Quqi Chat',
+    ver:'1.1.12',
+    size:'118 KB',
+    plat:'Minecraft 1.21.11 / 26.x · Fabric',
+    cat:'模组',
+    date:'2026-11-28',
+    status:'可用',
+    icon:'🐱',
+    desc:'客户端 Fabric 模组：聊天喵化（我→本喵、你→主人、句尾加喵）、定时自动发言、关键词应答。设置面板分三页，按 K 打开。',
+    feats:[
+      '两个 jar：1.21.11 一个、26.1/26.2/26.3 通用一个，按版本挑一个丢进 mods',
+      '依赖 Fabric API（1.21.11 用 0.141.6+；26.x 用 0.19.5），可选装 Mod Menu 才能点齿轮进设置',
+      '配置在 config/quqi-chat.txt 与 config/quqi-chat-halo.txt，手改存盘即生效',
+      '本机编译通过、没在真机跑过；出问题把 latest.log 里 quqi_chat 那几行发我'
+    ],
+    link:'files/quqi-chat-1.1.12.zip',
+    dls:[
+      {t:'1.21.11 版 jar',short:'1.21.11',f:'files/quqi-chat-1.21.11.jar',sz:'57 KB'},
+      {t:'26.x 版 jar',short:'26.x',f:'files/quqi-chat-26.x.jar',sz:'58 KB'},
+      {t:'模组安装说明',short:'说明',f:'files/quqi-chat-readme.txt',sz:'11 KB'}
+    ],
+    code:'',
+    changelog:[
+      ['2026-11-28','1.1.12：应答不再等 tick，聊天回调回主线程执行，修掉偶发丢消息；每 tick 最多发 3 条防刷屏'],
+      ['2026-11-28','1.1.11：撤销全屏面板，回到居中 430×330；1.1.5 修 “Can only blur once per frame” 崩溃、补图标和日志']
+    ]
+  },
+];
+
+let filter='全部';
+const chipBox=document.getElementById('chips');
+const grid=document.getElementById('grid');
+const countEl=document.getElementById('count');
+const qEl=document.getElementById('q');
+const mask=document.getElementById('mask');
+const dlg=document.getElementById('dlg');
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function cats(){
+  const s=[];
+  GAMES.forEach(g=>{const c=g.cat||'未分类'; if(!s.includes(c)) s.push(c)});
+  return ['全部',...s];
+}
+function chipRender(){
+  const list=cats();
+  chipBox.innerHTML=list.map(c=>{
+    const n=c==='全部'?GAMES.length:GAMES.filter(g=>(g.cat||'未分类')===c).length;
+    return `<button class="chip ${c===filter?'on':''}" data-c="${esc(c)}">${esc(c)}<span style="font-size:11px;opacity:.6;margin-left:4px">${n}</span></button>`;
+  }).join('');
+  chipBox.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
+}
+function emptyHTML(){
+  return `<div class="empty">
+    <div class="art"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M7 14v-4M5 12h4"/><circle cx="16.2" cy="10.4" r="1.2"/><circle cx="18.4" cy="13.2" r="1.2"/></svg></div>
+    <h3>暂时还没有条目</h3>
+    <p>第一次打开就是这样，不是坏了。把要放的资源发我（名字、版本、平台、链接），我照着上面的格式填进来，这里就会出现卡片。</p>
+    <div class="tip">想要先看排版效果，可以先放一条自己的游戏截图或整合包说明试试。</div>
+  </div>`;
+}
+function render(){
+  chipRender();
+  const q=(qEl.value||'').trim().toLowerCase();
+  const list=GAMES.filter(g=>{
+    if(filter!=='全部' && (g.cat||'未分类')!==filter) return false;
+    if(!q) return true;
+    return ((g.name||'')+' '+(g.desc||'')+' '+(g.plat||'')+' '+(g.cat||'')+' '+(g.feats||[]).join(' ')).toLowerCase().includes(q);
+  });
+  grid.innerHTML=list.length?list.map(g=>{
+    const i=GAMES.indexOf(g);
+    const letter=(g.name||'?').trim().charAt(0);
+    let icon;
+    if(g.icon && /^(https?:|data:)/.test(g.icon)) icon=`<img src="${esc(g.icon)}" alt="">`;
+    else if(g.icon && g.icon.trim().startsWith('<')) icon=g.icon;
+    else if(g.icon) icon=esc(g.icon);
+    else icon=esc(letter);
+    let act;
+    if(g.dls && g.dls.length) act=g.dls.slice(0,2).map(d=>`<a class="btn" href="${esc(d.f)}" download title="下载${esc(d.t)}">↓ ${esc(d.short||d.t)}</a>`).join('');
+    else act=g.link?`<a class="btn" href="${esc(g.link)}" target="_blank" rel="noopener">打开链接</a>`:`<span class="btn" style="opacity:.45;cursor:default">暂无链接</span>`;
+    return `<article class="card">
+      <div class="head">
+        <div class="ico">${icon}</div>
+        <div style="min-width:0">
+          <h3>${esc(g.name)}</h3>
+          <div class="meta">
+            ${g.cat?`<span class="pill game">${esc(g.cat)}</span>`:''}
+            ${g.ver?`<span class="pill">${esc(g.ver)}</span>`:''}
+            ${g.size?`<span class="pill">${esc(g.size)}</span>`:''}
+            ${g.plat?`<span class="pill">${esc(g.plat)}</span>`:''}
+            <span class="pill ${g.status==='可用'?'ok':''}">${esc(g.status||'未标注')}</span>
+          </div>
+        </div>
+      </div>
+      <p class="desc">${esc(g.desc||'')}</p>
+      ${(g.feats&&g.feats.length)?`<ul class="feats">${g.feats.slice(0,3).map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>`:''}
+      <div class="note">更新：${esc(g.date||'—')}${g.code?` · 提取码 ${esc(g.code)}`:''}</div>
+      <div class="bar">
+        <button class="btn ghost" data-detail="${i}">详情</button>
+        ${act}
+      </div>
+    </article>`;
+  }).join(''):emptyHTML();
+  countEl.textContent=GAMES.length;
+  grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));
+}
+function openDetail(i){
+  const g=GAMES[i];
+  dlg.innerHTML=`
+    <div class="dlg-h">
+      <h3>${esc(g.name)} <span style="font-size:12px;opacity:.88;font-weight:400">${esc(g.ver||'')}</span></h3>
+      <p>${esc(g.plat||'')}${g.size?' · '+esc(g.size):''}${g.date?' · 更新于 '+esc(g.date):''}</p>
+      <button class="dlg-x" id="x">✕</button>
+    </div>
+    <div class="dlg-b">
+      <h4>这是什么</h4>
+      <p class="desc" style="margin-bottom:8px">${esc(g.desc||'')}</p>
+      ${(g.feats&&g.feats.length)?`<h4>里面有什么</h4><ul class="feats">${g.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>`:''}
+      ${(g.dls&&g.dls.length)?`<h4>下载哪个</h4>${g.dls.map(d=>`<div class="dlrow"><b>${esc(d.t)}</b><span class="sz">${esc(d.sz||'')}</span><a class="btn" href="${esc(d.f)}" download>下载</a></div>`).join('')}`:''}
+      <h4>提取方式</h4>
+      <p class="note">${(g.dls&&g.dls.length)?'上面挑一个直接下，不用解压；想一次拿全，下面还有整包。':(g.link?(g.link.indexOf('files/')===0?'点下面的按钮直接下载，不用提取码。':'点下面的按钮打开网盘或来源页'+(g.code?`，提取码 <b>${esc(g.code)}</b>`:'')+'。'):'还没放链接，等我补上。')}</p>
+      ${(g.changelog&&g.changelog.length)?`<h4>更新记录</h4><ul class="chlog">${g.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
+      <div class="bar">
+        <a class="btn ghost" href="${esc(g.link||'#')}" ${g.link?'target="_blank" rel="noopener"':''} style="flex:1;text-align:center">整包下载</a>
+      </div>
+    </div>`;
+  mask.classList.add('on');
+  dlg.querySelector('#x').onclick=close;
+}
+function close(){mask.classList.remove('on')}
+mask.onclick=e=>{if(e.target===mask)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const themeBtn=document.getElementById('theme');
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  themeBtn.textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('portal.theme',t)}catch(e){}
+}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
+
+qEl.oninput=render;
+render();
+</script>
+<script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
+t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
+
+<script src="notice.js"></script>
+</body>
+</html>
