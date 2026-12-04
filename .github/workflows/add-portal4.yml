@@ -1,0 +1,30 @@
+name: add-portal-games
+on:
+  push:
+    branches: [main]
+jobs:
+  add:
+    if: contains(github.event.head_commit.message, '[portal4]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch page
+        run: |
+          mkdir -p portal
+          curl -fsSL "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-games-v4.html?t=$RANDOM$RANDOM" -o portal/games.html
+          md5sum portal/games.html; ls -l portal/games.html
+      - name: commit page
+        run: |
+          git config user.name "ciouet-bot"
+          git config user.email "bot@ciouet.local"
+          git add portal/games.html
+          git commit -m "portal games: add jenny jump card [skip ci]" || echo nothing-to-commit
+          git push
+      - name: self delete
+        if: always()
+        run: |
+          git rm -f .github/workflows/add-portal4.yml || true
+          git commit -m "cleanup workflow [skip ci]" || true
+          git push || true
