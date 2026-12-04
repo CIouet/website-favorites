@@ -1,0 +1,29 @@
+name: jenny-release
+on:
+  push:
+    branches: [main]
+jobs:
+  rel:
+    if: contains(github.event.head_commit.message, '[jenrel]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: fetch big files
+        run: |
+          curl -fsSL -o port1182-scaffold.zip "https://aka.doubaocdn.com/s/3vJipAj9TV"
+          curl -fsSL -o v43-test.zip "https://aka.doubaocdn.com/s/DNq44A9iP8"
+          ls -l port1182-scaffold.zip v43-test.zip
+      - name: upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view jenny-v1 >/dev/null 2>&1 || gh release create jenny-v1 --title "Jenny 资源包" --notes "1.18.2 移植工程包与历史版本，供资源站直链下载。"
+          gh release upload jenny-v1 port1182-scaffold.zip v43-test.zip --clobber
+          gh release view jenny-v1 --json assets -q '.assets[] | .name + " " + (.size|tostring)'
+      - name: self delete
+        if: always()
+        run: |
+          git rm -f .github/workflows/jenny-release.yml || true
+          git commit -m "cleanup workflow [skip ci]" || true
+          git push || true
