@@ -131,6 +131,31 @@ body::before{
   grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--text-3);
   border:1px dashed var(--line-strong);border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 60%,transparent);
 }
+/* 私人文件 */
+.sec{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:13px;font-weight:700;color:var(--text-2);letter-spacing:.3px}
+.sec .cnt{font-weight:500;color:var(--text-3);font-size:11.5px}
+.files{display:grid;gap:8px}
+.frow{
+  display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);transition:.15s;
+}
+.frow:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.fico{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;font-size:13px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-weight:700;
+}
+.fmeta{flex:1;min-width:0}
+.fname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsub{font-size:11px;color:var(--text-3);margin-top:1px}
+.fact{display:flex;gap:6px;flex:0 0 auto}
+.fact button{
+  height:30px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--text-2);font:inherit;font-size:12px;cursor:pointer;transition:.15s
+}
+.fact button:hover{color:var(--text);border-color:var(--line-strong)}
+.fact button.pri{color:var(--primary);border-color:color-mix(in srgb,var(--primary) 30%,transparent)}
+.fact button.del:hover{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 34%,transparent)}
+.fe{color:var(--text-3);font-size:12px;padding:16px;text-align:center;border:1px dashed var(--line-strong);border-radius:14px}
 /* 弹窗 */
 .mask{
   position:fixed;inset:0;background:rgba(9,12,18,.52);backdrop-filter:blur(6px);
@@ -199,8 +224,15 @@ body::before{
         <span style="color:var(--text-3)">⌕</span>
         <input id="q" placeholder="搜标题 / 备注 / 标签…" autocomplete="off">
       </div>
+      <button class="btn ghost" id="upload">⇪ 上传文件</button>
       <button class="btn primary" id="add">＋ 新增资源</button>
     </div>
+    <input type="file" id="fu" multiple hidden>
+
+    <div class="sec">私人文件 <span class="cnt" id="fcnt"></span></div>
+    <div class="files" id="files"></div>
+
+    <div class="sec">私藏链接 <span class="cnt" id="rcnt"></span></div>
     <div class="grid" id="grid"></div>
   </div>
 
@@ -234,7 +266,7 @@ body::before{
   var SB='https://ceorubgmijenkerncxmr.supabase.co';
   var KEY='sb_publishable_rdhFxGZPO2XYLwPkFtCOGA_f60LmQzP';
   var KEYS=['supabase.auth.token','sb-ceorubgmijenkerncxmr-auth-token'];
-  var SESS=null, ROWS=[], EDIT=null;
+  var SESS=null, ROWS=[], FILES=[], EDIT=null;
   var $=function(s){return document.querySelector(s)};
 
   function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},1800)}
@@ -292,7 +324,88 @@ body::before{
     if(mail){$('#me').hidden=false;$('#mail').textContent=mail}
     if(uid)$('#pill').textContent='● 仅 '+mail.split('@')[0]+' 可见';
     $('#lock').hidden=true;$('#app').hidden=false;
-    load();
+    load();loadFiles();
+  }
+
+  /* ---------- 私人文件（storage bucket: private-files） ---------- */
+  function sapi(path,opts,retry){
+    opts=opts||{};
+    var h={'apikey':KEY,'Authorization':'Bearer '+SESS.data.access_token};
+    if(opts.body&&!(opts.body instanceof Blob))h['Content-Type']='application/json';
+    h=Object.assign(h,opts.headers||{});
+    return fetch(SB+'/storage/v1/'+path,Object.assign({},opts,{headers:h})).then(function(r){
+      if(r.status===401&&!retry){
+        return refresh(SESS).then(function(ok){if(!ok)throw new Error('AUTH');return sapi(path,opts,true)});
+      }
+      if(!r.ok) return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});
+      if(r.status===204) return null;
+      return r.json();
+    });
+  }
+
+  function kb(n){
+    if(!n&&n!==0)return '';
+    if(n<1024)return n+' B';
+    if(n<1048576)return (n/1024).toFixed(1)+' KB';
+    if(n<1073741824)return (n/1048576).toFixed(1)+' MB';
+    return (n/1073741824).toFixed(2)+' GB';
+  }
+
+  function loadFiles(){
+    sapi('object/list/private-files',{method:'POST',body:JSON.stringify({prefix:'',limit:100,sortBy:{column:'name',order:'asc'}})})
+      .then(function(list){
+        FILES=(list||[]).filter(function(f){return f&&f.id});
+        renderFiles();
+      })
+      .catch(function(e){
+        if(String(e.message)==='AUTH'){showLock();return}
+        $('#files').innerHTML='<div class="fe">文件列表读取失败</div>';
+      });
+  }
+
+  function renderFiles(){
+    var box=$('#files');
+    var total=FILES.reduce(function(a,f){return a+((f.metadata&&f.metadata.size)||0)},0);
+    $('#fcnt').textContent=FILES.length?('共 '+FILES.length+' 个 · '+kb(total)):'';
+    if(!FILES.length){box.innerHTML='<div class="fe">还没有文件，点「上传文件」放进来</div>';return}
+    box.innerHTML=FILES.map(function(f){
+      var ext=(f.name.split('.').pop()||'').toLowerCase();
+      var badge=ext==='exe'?'EXE':ext==='txt'?'TXT':ext==='zip'?'ZIP':ext==='pdf'?'PDF':ext==='apk'?'APK':ext==='png'||ext==='jpg'?'IMG':ext?ext.toUpperCase().slice(0,4):'FILE';
+      var sz=(f.metadata&&f.metadata.size)||0;
+      var dt=f.updated_at?new Date(f.updated_at).toLocaleDateString('zh-CN'):'';
+      return '<div class="frow" data-name="'+esc(f.name)+'">'
+        +'<div class="fico">'+esc(badge)+'</div>'
+        +'<div class="fmeta"><div class="fname">'+esc(f.name)+'</div>'
+        +'<div class="fsub">'+kb(sz)+(dt?' · '+dt:'')+'</div></div>'
+        +'<div class="fact"><button class="pri" data-fa="dl">下载</button>'
+        +'<button class="del" data-fa="fdel">删除</button></div></div>';
+    }).join('');
+  }
+
+  function safeName(n){
+    var m=String(n).match(/^(.*?)(\.[A-Za-z0-9]{1,8})?$/);
+    var base=(m&&m[1])||'file',ext=(m&&m[2])||'';
+    base=base.replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+    if(!base)base='file-'+Date.now();
+    return base+ext;
+  }
+
+  function uploadFiles(fileList){
+    var arr=[].slice.call(fileList||[]);
+    if(!arr.length)return;
+    var i=0;
+    function next(){
+      if(i>=arr.length){toast('上传完成');loadFiles();return}
+      var f=arr[i++];
+      var name=safeName(f.name);
+      sapi('object/private-files/'+encodeURIComponent(name),{
+        method:'POST',
+        headers:{'x-upsert':'true','Content-Type':f.type||'application/octet-stream'},
+        body:f
+      }).then(function(){toast('已上传 '+name);next()})
+        .catch(function(e){toast('上传失败：'+e.message.slice(0,50));next()});
+    }
+    next();
   }
 
   function showLock(){
@@ -393,6 +506,22 @@ body::before{
   // 事件
   $('#q').addEventListener('input',render);
   $('#add').addEventListener('click',function(){openModal(null)});
+  $('#upload').addEventListener('click',function(){$('#fu').click()});
+  $('#fu').addEventListener('change',function(e){uploadFiles(e.target.files);e.target.value=''});
+  $('#files').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-fa]');if(!b)return;
+    var row=b.closest('.frow'),name=row.getAttribute('data-name');
+    if(b.getAttribute('data-fa')==='dl'){
+      sapi('object/sign/private-files/'+encodeURIComponent(name),{method:'POST',body:JSON.stringify({expiresIn:3600})})
+        .then(function(j){window.open(SB+'/storage/v1'+j.signedURL,'_blank')})
+        .catch(function(){toast('生成下载链接失败')});
+      return;
+    }
+    if(!confirm('删除文件「'+name+'」？删了不可恢复。'))return;
+    sapi('object/private-files/'+encodeURIComponent(name),{method:'DELETE'})
+      .then(function(){toast('已删除');loadFiles()})
+      .catch(function(){toast('删除失败')});
+  });
   $('#mCancel').addEventListener('click',closeModal);
   $('#mSave').addEventListener('click',save);
   $('#mask').addEventListener('click',function(e){if(e.target===$('#mask'))closeModal()});
