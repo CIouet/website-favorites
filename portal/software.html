@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>软件库 · 我自己写的软件</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f63e8'/%3E%3Cstop offset='1' stop-color='%237c5cf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='17' y='21' width='30' height='22' rx='4' fill='%23fff'/%3E%3Crect x='17' y='21' width='30' height='6' rx='3' fill='%23c9cdfb'/%3E%3Crect x='23' y='31' width='10' height='3' rx='1.5' fill='%234f63e8'/%3E%3Crect x='23' y='37' width='16' height='3' rx='1.5' fill='%234f63e8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f9;--surface:#fff;--surface-2:#f8f9fc;
+  --line:rgba(17,24,39,.08);--line-strong:rgba(17,24,39,.14);
+  --text:#141821;--text-2:#5b6478;--text-3:#8a93a6;
+  --primary:#4f63e8;--primary-2:#7c5cf5;--primary-soft:rgba(79,99,232,.10);
+  --danger:#e5484d;--ok:#12a150;--warn:#d98324;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 24px 60px rgba(16,24,40,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0d12;--surface:#151922;--surface-2:#1b202b;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --text:#eef1f7;--text-2:#a3adc0;--text-3:#7b859a;
+  --primary:#7f8dff;--primary-2:#a78bfa;--primary-soft:rgba(127,141,255,.14);
+  --danger:#ff6b6b;--ok:#3ddc97;--warn:#f0b45e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);
+  display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 6px 16px rgba(79,99,232,.35)}
+.brand b{font-size:16px}
+.brand small{display:block;font-size:11px;color:var(--text-3);line-height:1.1;margin-top:2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:0 12px;height:38px;max-width:400px}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search svg{flex:none;opacity:.5}
+.search input{flex:1;border:0;background:transparent;outline:none;height:100%;font-size:14px}
+.spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:600;cursor:pointer;transition:.15s;
+  background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;box-shadow:0 6px 18px rgba(79,99,232,.28);white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--surface-2)}
+
+.hero{padding:34px 0 6px}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+.hero p{margin:0;color:var(--text-2);font-size:14px}
+
+.upd{margin:18px 0 2px}
+.upd-h{display:flex;align-items:center;gap:10px;margin-bottom:0}
+.upd-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  border-radius:10px;padding:7px 11px;cursor:pointer;transition:.15s}
+.upd-toggle:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.upd-toggle b{font-size:13px;color:var(--text-2);letter-spacing:.3px;font-weight:600}
+.upd-toggle span{font-size:11.5px;color:var(--text-3)}
+.upd-toggle .chev{transition:.18s;display:inline-block}
+.upd:not(.closed) .upd-toggle .chev{transform:rotate(180deg)}
+.upd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;margin-top:10px}
+.upd.closed .upd-list{display:none}
+.upd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.upd-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;cursor:pointer;
+  transition:.16s;box-shadow:var(--shadow)}
+.upd-card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+.upd-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-3)}
+.upd-ver{color:var(--primary);font-weight:700;font-size:12px}
+.upd-name{font-size:13.5px;font-weight:650;margin-top:5px}
+.upd-txt{font-size:12.5px;color:var(--text-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--primary-soft);border-color:transparent;color:var(--primary);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#5660f6,#9a5af3);box-shadow:0 8px 20px rgba(90,96,246,.28);overflow:hidden}
+.ico svg{width:32px;height:32px}
+.ico img{width:100%;height:100%}
+.head h3{margin:0;font-size:16px;font-weight:700}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.pill{font-size:10.5px;padding:2px 7px;white-space:nowrap;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.desc{font-size:13px;color:var(--text-2);margin:0}
+.feats{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
+.feats li{margin:2px 0}
+.bar{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.bar .btn{flex:1;text-align:center;padding:10px 12px;font-size:13.5px}
+.note{font-size:11.5px;color:var(--text-3)}
+.empty{padding:60px 0;text-align:center;color:var(--text-3)}
+
+.mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:40;padding:18px;overflow:auto}
+.mask.on{display:grid}
+.dlg{width:min(560px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);overflow:hidden}
+.dlg-h{padding:20px 22px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;position:relative}
+.dlg-h h3{margin:0;font-size:18px}
+.dlg-h p{margin:4px 0 0;font-size:12.5px;opacity:.85}
+.dlg-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.18);color:#fff;font-size:15px}
+.dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surface-2)}
+.dlrow b{font-size:13px;white-space:nowrap}
+.dlrow .sz{font-size:11.5px;color:var(--text-3);flex:1}
+.dlrow .btn{padding:6px 12px;font-size:12px;flex:0 0 auto}
+.dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
+  border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(0,0,0,.04)}
+.dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
+.dlg-b h4:first-child{margin-top:0}
+.chlog{list-style:none;margin:0;padding:0;font-size:13px}
+.chlog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.chlog li:last-child{border:0}
+.chlog b{flex:none;color:var(--primary);font-weight:600;min-width:44px}
+.chlog span{color:var(--text-2)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 26px}
+.foot a{color:var(--primary)}
+@media (max-width:720px){
+  .brand small{display:none}.search{max-width:none}
+  .grid{grid-template-columns:1fr}
+}
+.dlg-b .bar{position:static!important;bottom:auto!important;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);box-shadow:none}
+/* ------- 动效（2026-11-29 加）------- */
+@keyframes mRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:scale(.962)}to{opacity:1;transform:none}}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  body{animation:mFade .38s ease backwards}
+  .top{animation:mDrop .5s cubic-bezier(.22,.61,.36,1) backwards}
+  h1{animation:mRise .6s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero p,.hero .sub,.lead,.intro{animation:mRise .55s .07s cubic-bezier(.22,.61,.36,1) backwards}
+  h2.sec{animation:mRise .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .chip{animation:mPop .34s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 28ms)}
+  .card,.upd-card,.node{animation:mRise .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 42ms)}
+  .card:hover{transform:translateY(-4px)}
+  .ico{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .ico{transform:scale(1.07) rotate(-2deg)}
+  .btn,.icon-btn,.chip{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.982)}
+  .mask{animation:mFade .18s ease backwards}
+  .mask .dlg,.mask .notice{animation:mPop .3s cubic-bezier(.22,.61,.36,1) backwards}
+  .panel.on{animation:mFade .26s ease backwards}
+  .foot{animation:mFade .55s .16s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">软</div>
+      <div><b>软件库</b><small>自己写的，随手就能下</small></div>
+    </div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" placeholder="搜索软件、功能…" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="index.html">导航站</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>软件库</h1>
+    <p>全是我自己写的单文件小工具，免安装，下下来就能用。版本、大小、改了什么，卡片上都写着。</p>
+  </div>
+  <div class="upd closed" id="updBox">
+    <div class="upd-h">
+      <button class="upd-toggle" id="updToggle" aria-expanded="false"><b>最近更新</b><span id="updCount"></span><span class="chev">▾</span></button>
+      <span style="flex:1"></span>
+      <a href="updates.html" style="font-size:12px;color:var(--primary);font-weight:600">全部记录 →</a>
+    </div>
+    <div class="upd-list" id="updList"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    共 <b id="count">0</b> 个软件 · 下载卡住了，先回 <a href="index.html">导航站</a> 开一下 GitHub 加速，或者看 <a href="about.html">关于</a>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="dlg" id="dlg"></div></div>
+
+<script>
+const GH_MARK = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+
+const APPS=[
+  {
+    name:'豆包客户端 3.0 · 真机版', ver:'3.0', size:'2.56 MB', plat:'Windows', os:'Win7 SP1 / 8.1 / 10 / 11（32 位与 64 位都有）',
+    date:'2026-12-05', status:'可用', icon:'🍬',
+    desc:'自己搓的豆包桌面壳：WinForms + WebView2 无边框窗口，置顶、半透明、记住大小位置，双击图标或 Ctrl+Alt+D 唤出。包里有 64 位版、32 位兼容版和完整 C# 源码，解压即用不用装。',
+    feats:[
+      '两个版本都实测过：自带 --selftest 全部通过，启动退出正常、置顶/透明度/窗口状态记忆都生效',
+      '64 位版用 x64 WebView2Loader，32 位兼容版 x86 的，Win7 SP1 和 32 位系统走兼容版',
+      'Win8.1 / Win7 需先装 WebView2 Runtime 109；Win10 / 11 系统自带直接跑',
+      '已知问题：Ctrl+Alt+D 会和官方豆包客户端抢，官方开着时注册不上，关掉官方版或用「...」菜单',
+      '源码在 3-源码\，双击 编译.bat 用系统自带 csc 重新编译，不用装 VS'
+    ],
+    dl:'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/doubao-client-3.0.zip',
+    changelog:[
+      ['3.0','无边框窗口 + 置顶 + 透明度 + 窗口状态记忆；带 64 位/32 位兼容双版本与源码']
+    ]
+  },
+  {
+    name:'GitHub 工具箱', ver:'v10.5', size:'183 KB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
+    date:'2026-11-29', status:'可用', icon:GH_MARK,
+    desc:'一键给 GitHub 加速：测速挑最快 IP 写进 hosts，随时一键还原；还能定时自检、慢了自动换。v10.5 在加速卡右边补了「覆盖 8 个域名」块，GH 徽标加域名分组，把右侧空白填上；四张状态小卡、启动记录预填、v10.2 的闪屏修复和动画都保留。另带网络选路面板：测 DNS、挑最快 IP。只有一个 exe，不用安装。',
+    feats:['v10.5 加速卡右边补「覆盖 8 个域名」块：GH 徽标 + 域名分三行，把右侧空白填上','v10.4 四张横排状态小卡：加速状态、hosts 条目、定时自检、最近动作','启动时运行记录预填 hosts 路径、只写 # gh-accel、自检状态，不再是空白大框','v10.2 修 Win8.1 闪屏：去掉整窗透明度淡入，顶部面板双缓冲，窗口加 WS_EX_COMPOSITED','主界面动画保留：卡片上浮、按钮悬停轻抬、状态点呼吸','修 Windows 上点选路报 Split 找不到方法的问题（改用 char[] 重载）','网络选路：4 个公共 DNS 逐个测速，自动换成最快的解析','再对解析出的 IP 逐个连 443 测速，最快那条写进 hosts 标记段','还原键同时恢复 DNS 和 hosts，原 DNS 记在注册表','定时自检：每 60 分钟重测一遍，慢了自动换成更快的 IP','测速挑最快 IP，只改 GitHub 的 8 个域名','还原时只删自己的条目，你加的 hosts 行不动','可选最小化到托盘，双击图标恢复','界面自带运行记录，每个域名多少毫秒都看得到'],
+    dl:'files/GitHubToolbox-v10.5.exe',
+    src:{f:'files/GitHubToolbox-v10.5-source.zip',t:'源代码 + exe 压缩包',short:'源码包',sz:'106 KB'},
+    changelog:[
+      ['v10.5','加速卡右边补「覆盖 8 个域名」块：GH 徽标 + 8 个域名分三行'],
+      ['v10.4','状态摊成四张横排小卡；启动运行记录预填 hosts 路径、写入范围和自检状态'],
+      ['v10.3','界面补状态卡：右上状态胶囊、右侧状态速览、加速卡边界说明'],
+      ['v10.2','修 Win8.1 开窗闪屏：去掉透明度淡入，顶部双缓冲，整窗合成'],
+      ['v10.1','修 Windows 上 Split 崩溃；主界面换成动画版（淡入/上浮/悬停回弹/呼吸点）'],
+      ['v10','新增「网络选路」：DNS 择优 + IP 择优，一键还原；标题改 v10'],
+      ['v9','新加定时自检：每 60 分钟重测，IP 变慢自动换；开关记在注册表'],
+      ['v8','换成 GitHub 官方标记图标；系统代理功能整块删除，只保留加速'],
+      ['v7','界面由两卡片改成一整张，新增「打开 GitHub」按钮'],
+      ['v6','新增「最小化到托盘」，勾选后记住'],
+      ['v5','修卡死：去掉脚本末尾的等待回车；测速按 IP 去重，超时 0.9→0.7 秒'],
+      ['v4','无边框圆角窗口，自绘标题栏'],
+      ['v3','修 .NET 4.5 没有 String.Split 重载导致的报错']
+    ]
+  },
+  {
+    name:'GitHub 工具箱 · 命令行版', ver:'2026-11-28', size:'8 KB', plat:'Windows', os:'Windows 8.1+，需 PowerShell',
+    date:'2026-11-28', status:'可用', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>',
+    desc:'不想开界面就用这个。双击 RUN.bat 出菜单：1 加速 / 2 还原 / 3 开代理 / 4 关代理 / 5 查状态。',
+    feats:['bat 菜单，纯脚本无 exe','proxy-toggle.bat 双击即切换代理开关','自动探测本机代理端口','含 README 说明'],
+    dl:'files/github-toolbox.zip',
+    changelog:[['2026-11-28','加入 -NoPause 参数、IP 测速缓存；与 GUI 版共用同一份脚本']]
+  },
+  {
+    name:'曲奇工具箱', ver:'2026-11-28', size:'477 KB', plat:'Windows', os:'Windows 7 / 8.1 / 10 / 11（x86，含 Win7 版）',
+    date:'2026-11-28', status:'可用',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="11.5" rx="2.4"/><path d="M8.5 8V6.2A1.8 1.8 0 0 1 10.3 4.4h3.4A1.8 1.8 0 0 1 15.5 6.2V8"/><path d="M2.5 12.6h19"/><rect x="10" y="11" width="4" height="3" rx="1" fill="#fff" stroke="none"/></svg>',
+    desc:'桌面小工具：打字回车自动喵化，外加定时自动发言。能收进托盘继续跑、开机自启，只允许开一个实例。',
+    feats:['两个 exe：通用版（.NET 4.x）与 Win7 版（.NET 2.0/3.5），Win8.1 及以下用后者',
+           '自动发言支持单条 + 最多 8 组消息组，每组最多 12 条，各自算间隔',
+           '只对桌面聊天软件有效（QQ / 微信窗口），靠模拟键盘+剪贴板，不进游戏',
+           '发送前备份剪贴板、发完还原；你在动键鼠时会让开，不抢焦点'],
+    dl:'files/quqi-toolbox-2026-11-28.zip',
+    dls:[
+      {t:'普通版 exe（.NET 4.x）',short:'普通版',f:'files/quqi-toolbox.exe',sz:'272 KB'},
+      {t:'Win7 版 exe（.NET 2.0/3.5）',short:'Win7 版',f:'files/quqi-toolbox-win7.exe',sz:'272 KB'},
+      {t:'自动发言说明',short:'说明',f:'files/quqi-toolbox-readme.txt',sz:'3 KB'}
+    ],
+    changelog:[
+      ['2026-11-28','自动发言去掉关键词应答，只留曲奇聊天定时发送（QQ/微信不写聊天文件，留着只会像坏了）'],
+      ['2026-11-28','新增防打扰：目标不在前台且你 0.9 秒内动过键鼠就延后 1.5 秒，最多试 6 次'],
+      ['2026-11-28','配置统一到 %APPDATA%\\QuqiToolbox\\config.txt，和喵化设置同一份']
+    ]
+  }
+];
+
+const UPDATES=[
+  {app:0,ver:'v10.5',when:'今天 12:05',txt:'加速卡右侧补「覆盖 8 个域名」块；状态四卡和预填记录保留'},
+  {app:0,ver:'v10',when:'今天 06:25',txt:'新增网络选路：测 DNS 挑最快，再挑最快 IP 写 hosts，可一键还原'},
+  {app:2,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'},
+  {app:0,ver:'v9',when:'今天 03:20',txt:'新加定时自检，每 60 分钟重测一次，慢了自动换 IP'},
+  {app:0,ver:'v7',when:'今天 19:25',txt:'加速卡片改成整行，新增「打开 GitHub」按钮'},
+  {app:0,ver:'v6',when:'今天 18:31',txt:'新增「最小化到托盘」，勾选后记住'},
+  {app:0,ver:'v5',when:'今天 18:24',txt:'修卡死：去掉脚本末尾的等待回车；测速按 IP 去重'},
+  {app:1,ver:'2026-11-28',when:'今天 18:10',txt:'命令行版打包，含 RUN.bat 菜单与 README'}
+];
+
+let filter='全部';
+const cats=['全部','Windows'];
+
+function chipRender(){
+  chips.innerHTML=cats.map(c=>{
+    const n=c==='全部'?APPS.length:APPS.filter(a=>a.plat==='Windows').length;
+    return `<button class="chip ${c===filter?'on':''}" data-c="${c}">${c}<span style="font-size:11px;opacity:.6;margin-left:4px">${n}</span></button>`
+  }).join('');
+  chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
+}
+
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function renderUpdates(){
+  const el=document.getElementById('updList');
+  document.getElementById('updCount').textContent='最近 '+UPDATES.length+' 条';
+  el.innerHTML=UPDATES.map((u,i)=>`
+    <article class="upd-card" data-u="${i}">
+      <div class="upd-top"><span class="upd-ver">${esc(u.ver)}</span><span>${esc(u.when)}</span></div>
+      <div class="upd-name">${esc(APPS[u.app].name)}</div>
+      <div class="upd-txt">${esc(u.txt)}</div>
+    </article>`).join('');
+  el.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>openDetail(UPDATES[+c.dataset.u].app));
+  const box=document.getElementById('updBox'), btn=document.getElementById('updToggle');
+  btn.onclick=()=>{const closed=box.classList.toggle('closed');btn.setAttribute('aria-expanded',String(!closed))};
+  btn.setAttribute('aria-expanded','false');
+}
+
+function render(){
+  renderUpdates();
+  chipRender();
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  const list=APPS.filter(a=>{
+    if(filter!=='全部' && a.plat!==filter) return false;
+    if(!q) return true;
+    return (a.name+' '+a.desc+' '+a.feats.join(' ')+' '+a.os).toLowerCase().includes(q)
+  });
+  grid.innerHTML=list.length?list.map(a=>{
+    const i=APPS.indexOf(a);
+    return `<article class="card">
+      <div class="head">
+        <div class="ico">${a.icon}</div>
+        <div style="min-width:0">
+          <h3>${esc(a.name)}</h3>
+          <div class="meta">
+            <span class="pill">${esc(a.ver)}</span>
+            <span class="pill">${esc(a.size)}</span>
+            <span class="pill">${esc(a.plat)}</span>
+            <span class="pill ok">${esc(a.status)}</span>
+          </div>
+        </div>
+      </div>
+      <p class="desc">${esc(a.desc)}</p>
+      <ul class="feats">${a.feats.slice(0,3).map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
+      <div class="note">更新：${esc(a.date)}</div>
+      <div class="bar">
+        <button class="btn ghost" data-detail="${i}">详情</button>
+        ${a.src?`<a class="btn ghost" href="${esc(a.src.f)}" download title="下载${esc(a.src.t)}">${esc(a.src.short||'源码包')}</a>`:''}
+        ${(a.dls&&a.dls.length)?a.dls.slice(0,2).map(d=>`<a class="btn" href="${esc(d.f)}" download title="下载${esc(d.t)}">↓ ${esc(d.short||d.t)}</a>`).join(''):`<a class="btn" href="${esc(a.dl)}" download>下载</a>`}
+      </div>
+    </article>`
+  }).join(''):'<div class="empty" style="grid-column:1/-1">没有匹配的软件</div>';
+  count.textContent=APPS.length;
+  grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));
+}
+
+function openDetail(i){
+  const a=APPS[i];
+  dlg.innerHTML=`
+    <div class="dlg-h">
+      <h3>${esc(a.name)} <span style="font-size:12px;opacity:.85;font-weight:400">${esc(a.ver)}</span></h3>
+      <p>${esc(a.os)} · ${esc(a.size)} · 更新于 ${esc(a.date)}</p>
+      <button class="dlg-x" id="x">✕</button>
+    </div>
+    <div class="dlg-b">
+      <h4>能做什么</h4>
+      <p class="desc" style="margin-bottom:8px">${esc(a.desc)}</p>
+      <ul class="feats">${a.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
+      <h4>更新记录</h4>
+      <ul class="chlog">${a.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>
+      ${a.src?`<h4>源代码</h4><div class="dlrow"><b>${esc(a.src.t)}</b><span class="sz">${esc(a.src.sz||'')}</span><a class="btn" href="${esc(a.src.f)}" download>下载</a></div><p class="note" style="margin:-4px 0 10px">含 GuiApp.cs、RouteForm.cs、payload.ps1、icon.ico 和编译说明，exe 也在里面。</p>`:''}
+      ${(a.dls&&a.dls.length)?`<h4>下载哪个</h4>${a.dls.map(d=>`<div class="dlrow"><b>${esc(d.t)}</b><span class="sz">${esc(d.sz||'')}</span><a class="btn" href="${esc(d.f)}" download>下载</a></div>`).join('')}`:''}
+      <p class="note" style="margin-top:14px">下载的是原始文件，Windows 可能提示"不常下载"，点"保留"即可。</p>
+      <div class="bar" style="margin-top:14px">
+        ${(a.dls&&a.dls.length)?`<a class="btn ghost" href="${esc(a.dl)}" download style="flex:1;text-align:center">整包下载</a>`:`<a class="btn" href="${esc(a.dl)}" download style="flex:1;text-align:center">下载 ${esc(a.ver)}</a>`}
+      </div>
+    </div>`;
+  mask.classList.add('on');
+  dlg.querySelector('#x').onclick=close;
+}
+
+function close(){mask.classList.remove('on')}
+mask.onclick=e=>{if(e.target===mask)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const themeBtn=document.getElementById('theme');
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  themeBtn.textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('portal.theme',t)}catch(e){}
+}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
+
+document.getElementById('q').oninput=render;
+render();
+</script>
+<!-- build ping 2026-11-28T22:47 -->
+<script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
+t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
+
+<script src="notice.js"></script>
+</body>
+</html>
