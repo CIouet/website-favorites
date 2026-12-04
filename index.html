@@ -560,12 +560,41 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 .admin-row:last-child{border-bottom:0}
 .admin-row .grow{flex:1;min-width:0}
 .admin-row b{font-size:12.5px;display:block;word-break:break-all}
-.chat-list{max-height:52vh;overflow:auto;padding:4px 2px;display:flex;flex-direction:column;gap:8px}
-.chat-line{max-width:78%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
-.chat-line.mine{align-self:flex-end;background:#4f63e8;color:#fff;border-bottom-right-radius:4px}
-.chat-line.theirs{align-self:flex-start;background:var(--surface-2);color:var(--text);border-bottom-left-radius:4px}
-.chat-time{align-self:center;font-size:11px;color:var(--text-3);margin:6px 0}
-.chat-send{display:flex;gap:8px;margin-top:12px}
+.chat-line{max-width:100%;padding:10px 14px;border-radius:16px;font-size:13.5px;line-height:1.6;word-break:break-word;white-space:pre-wrap}
+.chat-line.mine{background:linear-gradient(135deg,#4f63e8,#6d5cf0);color:#fff;border-bottom-right-radius:6px;box-shadow:0 6px 16px rgba(79,99,232,.22)}
+.chat-line.theirs{background:var(--surface);color:var(--text);border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(16,24,40,.05)}
+#chatMask{background:rgba(10,13,22,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+#chatMask.show{display:flex}
+.chat-card{width:100%;max-width:520px;height:min(720px,84vh);background:var(--surface);border-radius:20px;box-shadow:0 30px 80px rgba(10,15,30,.35);display:flex;flex-direction:column;overflow:hidden;animation:chatIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes chatIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(79,99,232,.10),rgba(124,92,245,.06) 60%,transparent)}
+.chat-av{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;flex:none;box-shadow:0 6px 16px rgba(79,99,232,.28)}
+.chat-av.sm{width:28px;height:28px;border-radius:9px;font-size:12px;box-shadow:none;align-self:flex-end;margin-bottom:15px}
+.chat-who{flex:1;min-width:0}
+.chat-who h2{margin:0;font-size:15px;font-weight:650;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-sub{margin:3px 0 0;font-size:11.5px;color:var(--text-3)}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg-2);overscroll-behavior:contain}
+.chat-row{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.chat-row.mine{justify-content:flex-end}
+.chat-col{display:flex;flex-direction:column;max-width:78%;min-width:0}
+.chat-row.mine .chat-col{align-items:flex-end}
+.chat-time{align-self:center;font-size:11px;color:var(--text-3);background:var(--surface);border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:6px 0}
+.chat-ts{font-size:10.5px;color:var(--text-3);margin:4px 4px 0}
+.chat-composer{display:flex;gap:10px;align-items:flex-end;padding:12px 14px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-input{flex:1;min-width:0;resize:none;max-height:120px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);font:inherit;font-size:13.5px;color:var(--text);line-height:1.5;outline:none}
+.chat-input:focus{border-color:rgba(79,99,232,.5);box-shadow:0 0 0 4px var(--primary-soft);background:var(--surface)}
+.chat-send-btn{width:42px;height:42px;border-radius:14px;border:0;flex:none;background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 18px rgba(79,99,232,.28);transition:transform .15s,filter .15s}
+.chat-send-btn:hover{filter:brightness(1.06)}
+.chat-send-btn:active{transform:scale(.94)}
+.chat-send-btn[disabled]{opacity:.5;box-shadow:none}
+.chat-empty{align-self:center;margin:auto;text-align:center;color:var(--text-3);font-size:12.5px;line-height:1.7;display:flex;flex-direction:column;align-items:center;gap:8px}
+.chat-empty .ico{width:46px;height:46px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--primary);font-size:19px}
+.chat-loading{align-self:center;margin:auto;display:flex;gap:6px}
+.chat-loading i{width:7px;height:7px;border-radius:50%;background:var(--text-3);animation:chatDot 1.1s infinite}
+.chat-loading i:nth-child(2){animation-delay:.18s}
+.chat-loading i:nth-child(3){animation-delay:.36s}
+@keyframes chatDot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:.9;transform:translateY(-3px)}}
+@media (max-width:640px){#chatMask{padding:0}.chat-card{max-width:none;height:100%;border-radius:0}}
 .friend-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .friend-row:last-child{border-bottom:0}
 .friend-main{flex:1;min-width:0}
@@ -1027,14 +1056,20 @@ html[data-view="mobile"] .ask-card{width:min(94vw,400px)}
   </div>
 </div>
 <div class="link-mask" id="chatMask">
-  <div class="link-wrap">
-    <div class="link-head">
-      <div><h2 id="chatWho">好友</h2><p class="sub" id="chatSub">聊天 · 只有你们两个人能看</p></div>
+  <div class="chat-card">
+    <div class="chat-head">
+      <div class="chat-av" id="chatAv">友</div>
+      <div class="chat-who">
+        <h2 id="chatWho">好友</h2>
+        <p class="chat-sub" id="chatSub">聊天 · 只有你们两个人能看</p>
+      </div>
       <button class="icon-btn" id="chatClose" aria-label="关闭"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="chat-list" id="chatList"></div>
-    <div class="chat-send"><input class="input" id="chatText" placeholder="输入消息，回车发送" maxlength="2000" autocomplete="off"><button class="btn btn-main" id="chatSend">发送</button></div>
-    <p class="link-foot">消息存在云端，2~3 秒刷新一次；只有你们双方能读</p>
+    <div class="chat-body" id="chatList"></div>
+    <div class="chat-composer">
+      <textarea class="chat-input" id="chatText" rows="1" placeholder="输入消息，回车发送" maxlength="2000"></textarea>
+      <button class="chat-send-btn" id="chatSend" aria-label="发送"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 20 4.5 13 21l-2.5-7-7-2.5Z"/></svg></button>
+    </div>
   </div>
 </div>
 <div class="ask-card" id="askCard"></div>
@@ -2538,7 +2573,7 @@ function renderAccountBody(){
 /* ===== 好友 & 聊天 ===== */
 var friendsCache = [];
 var friendTimer = null;
-var chatState = { withId: "", email: "", timer: null, sending: false };
+var chatState = { withId: "", email: "", avChar: "友", timer: null, sending: false };
 function friendUnreadTotal(){
   return friendsCache.reduce(function(a, f){ return a + (f.unread || 0); }, 0);
 }
@@ -2650,9 +2685,15 @@ async function respondFriend(id, ok){
 function openChat(uid, email){
   chatState.withId = uid;
   chatState.email = email || "";
+  var who = email || "";
   $("#chatWho").textContent = maskEmailHard(email);
   $("#chatSub").textContent = T("聊天 · 只有你们两个人能看");
-  $("#chatList").innerHTML = '<p class="hint">' + esc(T("正在读取…")) + '</p>';
+  var local = (who.split("@")[0] || "");
+  var m0 = local.match(/[A-Za-z\u4e00-\u9fa5]/);
+  chatState.avChar = m0 ? m0[0].toUpperCase() : "友";
+  var av = $("#chatAv");
+  if(av) av.textContent = chatState.avChar;
+  $("#chatList").innerHTML = '<div class="chat-loading" aria-label="正在读取"><i></i><i></i><i></i></div>';
   $("#chatMask").classList.add("show");
   loadThread(true);
   clearInterval(chatState.timer);
@@ -2671,14 +2712,14 @@ async function loadThread(scroll){
   if(!box) return;
   if(r.error){
     if(!box.querySelector(".chat-line")){
-      box.innerHTML = '<p class="hint">' + esc(T("好友列表读取失败")) + '</p>';
+      box.innerHTML = '<div class="chat-empty"><div class="ico">!</div><div>' + esc(T("好友列表读取失败")) + '</div></div>';
     }
     return;
   }
   if(!r.data) return;
   var rows = r.data.slice().reverse();
   if(!rows.length){
-    box.innerHTML = '<p class="hint">' + esc(T("还没有消息，说点什么吧")) + '</p>';
+    box.innerHTML = '<div class="chat-empty"><div class="ico">💬</div><div>' + esc(T("还没有消息，说点什么吧")) + '</div></div>';
     return;
   }
   var lastDay = "";
@@ -2691,7 +2732,13 @@ async function loadThread(scroll){
       sep = '<div class="chat-time">' + esc(T("{m}月{d}日", {m: d.getMonth()+1, d: d.getDate()})) + '</div>';
     }
     var mine = m.sender === (authUser && authUser.id);
-    return sep + '<div class="chat-line ' + (mine ? "mine" : "theirs") + '">' + esc(m.body) + '</div>';
+    var hh = ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2);
+    return sep +
+      '<div class="chat-row ' + (mine ? "mine" : "theirs") + '">' +
+        (mine ? '' : '<div class="chat-av sm">' + esc(chatState.avChar || "友") + '</div>') +
+        '<div class="chat-col"><div class="chat-line ' + (mine ? "mine" : "theirs") + '">' + esc(m.body) + '</div>' +
+        '<div class="chat-ts">' + esc(hh) + '</div></div>' +
+      '</div>';
   }).join("");
   if(scroll !== false) box.scrollTop = box.scrollHeight;
   if(friendUnreadTotal()) loadFriendBox();
@@ -2702,8 +2749,10 @@ async function sendChat(){
   var txt = inp ? inp.value.trim() : "";
   if(!txt){ toast(T("说点什么吧")); return; }
   chatState.sending = true;
+  var btn = $("#chatSend"); if(btn) btn.disabled = true;
   var r = await getSb().rpc("send_message", { p_to: chatState.withId, p_body: txt });
   chatState.sending = false;
+  if(btn) btn.disabled = false;
   if(r.error){
     toast(/not_friend/.test(String(r.error.message||"")) ? T("发送失败") : T("发送失败"));
     return;
