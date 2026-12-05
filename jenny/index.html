@@ -138,6 +138,76 @@ header .spacer{flex:1}
     padding:5px 10px;border-radius:9px;background:var(--surface-2)}
   .mods .dl a:hover{background:var(--brand-soft);border-color:var(--brand)}
   .mods code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+/* ===== 全局视觉统一 v1（只做表皮：字体、圆角、阴影、过渡、滚动条、焦点环） ===== */
+:root{
+  --px-r: 14px;
+  --px-r-sm: 10px;
+  --px-ease: cubic-bezier(.22,.61,.36,1);
+  --px-shadow-1: 0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.06);
+  --px-shadow-2: 0 2px 4px rgba(16,24,40,.05), 0 18px 44px rgba(16,24,40,.10);
+  --px-accent: var(--primary, var(--brand, #4f63e8));
+}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  font-feature-settings:"tnum" 1;
+  text-rendering:optimizeLegibility;
+  letter-spacing:.004em;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,h2,h3,h4{ letter-spacing:-.018em; }
+p{ line-height:1.62; }
+code,kbd,pre{ font-family:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace; }
+::selection{ background:color-mix(in srgb, var(--px-accent) 24%, transparent); }
+:focus{ outline:none; }
+:focus-visible{ outline:2px solid color-mix(in srgb, var(--px-accent) 60%, transparent); outline-offset:2px; border-radius:8px; }
+img{ -webkit-user-drag:none; }
+*{ scrollbar-width:thin; scrollbar-color:rgba(125,135,155,.42) transparent; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:rgba(125,135,155,.38); border-radius:99px; border:2px solid transparent; background-clip:content-box; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(125,135,155,.60); background-clip:content-box; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{ background:rgba(190,200,220,.30); background-clip:content-box; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{ background:rgba(190,200,220,.46); background-clip:content-box; }
+
+/* 卡片：统一圆角/阴影/过渡（不改布局尺寸） */
+.card,.kind,.note,.mods .card,.pcard{
+  border-radius:var(--px-r);
+  transition:transform .2s var(--px-ease), box-shadow .2s var(--px-ease), border-color .2s var(--px-ease), background .2s var(--px-ease);
+}
+@media (hover:hover){
+  .card:hover,.kind:hover,.mods .card:hover,.pcard:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--px-shadow-2);
+  }
+  .btn:hover,.btn-main:hover,.mini:hover,.icon-btn:hover,.dl:hover{ transform:translateY(-1px); }
+}
+.btn,.btn-main,.mini,.icon-btn,.dl,.tag{
+  transition:transform .16s var(--px-ease), box-shadow .16s var(--px-ease), background .16s var(--px-ease), color .16s var(--px-ease);
+  border-radius:var(--px-r-sm);
+}
+.btn:active,.btn-main:active,.mini:active,.icon-btn:active,.dl:active{ transform:translateY(1px); }
+.btn-main,.dl{ box-shadow:0 6px 16px color-mix(in srgb, var(--px-accent) 26%, transparent); }
+.btn-main:hover,.dl:hover{ box-shadow:0 10px 24px color-mix(in srgb, var(--px-accent) 34%, transparent); }
+
+/* 输入框统一 */
+.input,.field,.input-box{
+  border-radius:var(--px-r-sm);
+  transition:border-color .16s var(--px-ease), box-shadow .16s var(--px-ease), background .16s var(--px-ease);
+}
+.input:focus,.field:focus{
+  border-color:color-mix(in srgb, var(--px-accent) 62%, var(--line, #d5d9e4));
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--px-accent) 14%, transparent);
+}
+
+/* 弹窗/抽屉：更柔的浮起 */
+.modal,.mask .modal,.drawer{
+  border-radius:var(--px-r);
+  box-shadow:var(--px-shadow-2);
+}
+
+/* 缩略图统一裁切感 */
+.card img,.pcard img{ border-radius:calc(var(--px-r) - 4px); }
 </style>
 </head>
 <body>
