@@ -12,14 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: fetch + verify
         run: |
-          curl -fsSL -o /tmp/j.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v11.html"
+          curl -fsSL -o /tmp/j.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v12.html?v=20261205a"
           md5sum /tmp/j.html
-          test "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "0e4765d1f7b3ffb26e023fac69f57397"
+          test "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "deb2587d1dfae5aa34acd309625c73a1"
           cp /tmp/j.html jenny/index.html
       - name: push
         run: |
           git config user.name publisher
           git config user.email publisher@users.noreply.github.com
           git add jenny/index.html
-          git commit -m "jenny: fill 25 missing covers v11" || echo nothing
+          git commit -m "jenny: fix pack section + tools v12" || echo nothing
           git push
