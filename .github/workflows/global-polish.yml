@@ -1,0 +1,39 @@
+name: global-polish
+on:
+  push:
+    branches: [main]
+jobs:
+  polish:
+    if: contains(github.event.head_commit.message, '[jpx]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch-polished-pages
+        run: |
+          set -e
+          B="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site"
+          fetch(){
+            for i in $(seq 1 20); do
+              curl -sL --max-time 30 "$B/$1.html?v=px1$RANDOM$i" -o "$3" || true
+              if [ -f "$3" ] && [ "$(md5sum "$3" | cut -d' ' -f1)" = "$2" ]; then echo "OK $1 -> $3"; return 0; fi
+              sleep 5
+            done
+            echo "MD5 FAIL $1"; exit 1
+          }
+          fetch index-px1 236b0f7083c37d3fb45e9dd0a9c29f17 index.html
+          fetch portal-index-px1 ea21851b709490147b0bd43be9ce35d4 portal/index.html
+          fetch portal-about-px1 0dc6f5a61aab5d674b681e9bdcc95ec6 portal/about.html
+          fetch portal-games-px1 302784ad7229a484e1c592ae2550b9ed portal/games.html
+          fetch portal-software-px1 1957d349d43ef01bb5125931dce7967e portal/software.html
+          fetch portal-tools-px1 4726ca7b93c5d99dafa4401508dc205a portal/tools.html
+          fetch portal-updates-px1 115035a90d9d2137d66bd40368ddd186 portal/updates.html
+          fetch jenny-page-px1 120fd56b3f51c29bdc0b90cd46d5ee6d jenny/index.html
+          fetch private-px1 ed373c0270a249eac2399a81f90d83a7 private.html
+      - name: commit-and-push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html portal jenny private.html
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "chore: global visual polish (jpx2)"
+          git push
