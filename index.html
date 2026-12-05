@@ -760,6 +760,12 @@ html[data-view="mobile"] .ask-card{width:min(94vw,400px)}
   .foot,.hintbar{animation:fmFade .5s .12s ease backwards}
 }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v2.1 手机端滚动兜底：页面整体滚动，不依赖 dvh，也不依赖内层容器 */
+html[data-view="mobile"] body{overflow-y:auto;height:auto;-webkit-overflow-scrolling:touch}
+html[data-view="mobile"] .shell{height:auto!important;min-height:100vh;min-height:100dvh;overflow:visible!important}
+html[data-view="mobile"] .main{overflow:visible!important}
+html[data-view="mobile"] .scroll{overflow:visible!important;padding-bottom:80px}
 </style>
 </head>
 <body>
@@ -3754,8 +3760,8 @@ function bind(){
   function applyViewMode(){
     var eff = effectiveView();
     var html = document.documentElement;
-    if(VIEW === "mobile" || VIEW === "desktop") html.setAttribute("data-view", VIEW);
-    else html.removeAttribute("data-view");
+    /* 自动模式下也按宽度落成 mobile / desktop，手机才不会套用桌面布局 */
+    html.setAttribute("data-view", eff);
     var meta = document.querySelector('meta[name="viewport"]');
     if(meta){
       var want = (VIEW !== "auto" && eff === "desktop")
