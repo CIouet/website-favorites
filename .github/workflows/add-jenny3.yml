@@ -1,0 +1,30 @@
+name: add-jenny-v3
+on:
+  push:
+    branches: [main]
+jobs:
+  add:
+    if: contains(github.event.head_commit.message, '[jenny3]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch page
+        run: |
+          mkdir -p jenny
+          curl -fsSL "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v3.html?t=$RANDOM$RANDOM" -o jenny/index.html
+          md5sum jenny/index.html
+      - name: commit page
+        run: |
+          git config user.name "ciouet-bot"
+          git config user.email "bot@ciouet.local"
+          git add jenny/index.html
+          git commit -m "jenny page: fix anim wording [skip ci]" || echo nothing-to-commit
+          git push
+      - name: self delete
+        if: always()
+        run: |
+          git rm -f .github/workflows/add-jenny3.yml || true
+          git commit -m "cleanup workflow [skip ci]" || true
+          git push || true
