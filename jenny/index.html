@@ -126,6 +126,18 @@ header .spacer{flex:1}
   .core .t em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--brand);padding:2px 7px;border-radius:999px}
   .core .d{color:var(--text-2);font-size:12.5px;line-height:1.65}
   .core .m{margin-top:8px;font-size:11.5px;color:var(--text-3);font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+
+  .mods{margin:18px 0 4px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .mods .card{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+  .mods .t{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .mods .t em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--brand);padding:2px 7px;border-radius:999px}
+  .mods .t em.v{background:var(--brand-2)}
+  .mods .d{color:var(--text-2);font-size:12.5px;line-height:1.65}
+  .mods .dl{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+  .mods .dl a{font-size:12px;font-weight:600;text-decoration:none;color:var(--brand-2);border:1px solid var(--line-strong);
+    padding:5px 10px;border-radius:9px;background:var(--surface-2)}
+  .mods .dl a:hover{background:var(--brand-soft);border-color:var(--brand)}
+  .mods code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
 </style>
 </head>
 <body>
@@ -153,6 +165,39 @@ header .spacer{flex:1}
     <div class="kind"><b>动画替换 · <i>56 个</i></b><span>不换人只换动作：替换 SexMod 里的 animation 文件，覆盖同名文件生效。</span></div>
     <div class="kind"><b>资源包 · <i>24 个</i></b><span>物品、方块、界面类贴图，走普通资源包加载，和角色模型无关。</span></div>
     <div class="kind"><b>其他 / 单机版 / 合集 · <i>17 个</i></b><span>YSM 格式模型、单机版 cfg 配置、内含多个子包的合集包。</span></div>
+  </div>
+
+
+  <div class="kinds" style="margin-top:20px">
+    <div class="kind" style="grid-column:1/-1"><b>模组本体 · <i>jar，不是资源包</i></b><span>这几个是 mod（放 <b>.minecraft/mods</b>），跟上面 315 个皮肤包分开。版本对不上会直接崩，看清 1.12.2 / 1.20.1。</span></div>
+  </div>
+  <div class="mods">
+    <div class="card">
+      <div class="t">🧩 Fapcraft <em class="v">1.12.2</em> <em>v1.1 原版</em></div>
+      <div class="d">SexMod 母体，modid <code>sexmod</code>，3199 个条目，2024-01-07 构建。丢进 <b>.minecraft/mods</b>，Forge 1.12.2 启动。</div>
+      <div class="dl"><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/Fapcraft.1.12.2.v1.1.jar" download>⤓ 45.8 MB</a></div>
+    </div>
+    <div class="card">
+      <div class="t">🌃 Fapcraft <em class="v">1.12.2</em> <em>FN Edition</em></div>
+      <div class="d">Fazclaire's Nightclub Edition，多 986 个条目（含 MCreator 部分），74.2 MB 超过单文件上限，拆成两卷。</div>
+      <div class="d" style="margin-top:6px">合并：把两卷下载到同一目录，命令行跑 <code>copy /b Fapcraft-1.1-FN-Edition.jar.part0 /b Fapcraft-1.1-FN-Edition.jar.part1 "Fapcraft 1.1 (FN Edition).jar"</code></div>
+      <div class="dl"><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/Fapcraft-1.1-FN-Edition.jar.part0" download>⤓ 第 1 卷 35.4 MB</a><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/Fapcraft-1.1-FN-Edition.jar.part1" download>⤓ 第 2 卷 35.4 MB</a></div>
+    </div>
+    <div class="card">
+      <div class="t">💗 SchnurriTV's Sexmod <em class="v">1.12.2</em> <em>1.9.0</em></div>
+      <div class="d">modid 也是 <code>sexmod</code>，与 Fapcraft 同一谱系的老版本，2940 个条目，2023-04 构建。<b>不要和 Fapcraft 同时装</b>，modid 冲突。</div>
+      <div class="dl"><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/SchnurriTVs_Sexmod-1.9.0.jar" download>⤓ 45.6 MB</a></div>
+    </div>
+    <div class="card">
+      <div class="t">🎮 BangCraft <em class="v">1.20.1</em> <em>0.0.8.1</em></div>
+      <div class="d">另一套独立 mod，126 个类全在 <code>net/bangcraft</code>，需要 Forge 47+（即 1.20.1）。与 1.12.2 的那几个互不通用。</div>
+      <div class="dl"><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/BangCraft-Mod-Forge-1.20.1.jar" download>⤓ 11.0 MB</a></div>
+    </div>
+    <div class="card">
+      <div class="t">⚙️ OptiFine <em class="v">1.12.2</em> <em>HD U G5</em></div>
+      <div class="d">光影 / 性能优化，放 mods 走 Forge 加载，<b>不是资源包</b>（原包里它在两个资源包目录各放了一份，同一个文件）。装了它才能开 shaderpacks。</div>
+      <div class="dl"><a href="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/mods/OptiFine-1.12.2_HD_U_G5.jar" download>⤓ 2.4 MB</a></div>
+    </div>
   </div>
 
   <div class="toolbar">
