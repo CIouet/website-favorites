@@ -1407,8 +1407,7 @@ function seed(){
     {id:uid("b"), title:"Gitee 码云", url:"https://gitee.com", categoryId:"c_work", note:"国内代码托管", fav:false, createdAt:t-3000, updatedAt:t},
     {id:uid("b"), title:"MDN Web 文档", url:"https://developer.mozilla.org/zh-CN/", categoryId:"c_study", note:"前端知识查这里", fav:false, createdAt:t-4000, updatedAt:t},
     {id:uid("b"), title:"哔哩哔哩", url:"https://www.bilibili.com", categoryId:"c_fun", note:"", fav:false, createdAt:t-5000, updatedAt:t},
-    {id:uid("b"), title:"GitHub", url:"https://github.com", categoryId:"c_work", note:"开源项目与代码", fav:false, createdAt:t-6000, updatedAt:t},
-    {id:uid("b"), title:"导航站", url:"https://ciouet.github.io/portal/", categoryId:"c_tool", note:"我做过的网站，一处直达", fav:true, createdAt:t, updatedAt:t}
+    {id:uid("b"), title:"GitHub", url:"https://github.com", categoryId:"c_work", note:"开源项目与代码", fav:false, createdAt:t-6000, updatedAt:t}
   ];
   return {categories:cats, items:items, updatedAt:t};
 }
@@ -1445,25 +1444,16 @@ function loadLocal(){
   }catch(e){}
   ensurePortalSeed();
 }
-/* 老用户也补一条「导航站」收藏（只补一次） */
-var LS_SEED_S2 = "bm.v1.seeded.v2";
+/* 以前默认会塞一条「导航站」收藏，这里一次性清掉（只清一次） */
+var LS_SEED_S2 = "bm.v1.portal-removed.v1";
 function ensurePortalSeed(){
   try{
     if(localStorage.getItem(LS_SEED_S2) === "1") return;
     var portalUrl = "https://ciouet.github.io/portal/";
-    var has = state.items.some(function(x){ return (x.url||"").replace(/\/$/,"") === portalUrl.replace(/\/$/,""); });
-    if(!has){
-      var t = now();
-      var cat = state.categories.filter(function(c){ return c.name === "工具"; })[0];
-      if(!cat){
-        cat = {id: uid("c"), name:"工具", color:"#10b981", createdAt:t, updatedAt:t};
-        state.categories.push(cat);
-      }
-      state.items.unshift({id: uid("b"), title:"导航站", url: portalUrl, categoryId: cat.id,
-        note:"我做过的网站，一处直达", fav:true, createdAt:t, updatedAt:t});
-      state.updatedAt = t;
-      saveLocal();
-    }
+    var norm = function(u){ return (u||"").replace(/\/$/, ""); };
+    var n = state.items.length;
+    state.items = state.items.filter(function(x){ return norm(x.url) !== norm(portalUrl); });
+    if(state.items.length !== n){ state.updatedAt = now(); saveLocal(); }
     localStorage.setItem(LS_SEED_S2, "1");
   }catch(e){}
 }
