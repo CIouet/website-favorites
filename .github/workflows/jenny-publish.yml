@@ -13,11 +13,11 @@ jobs:
       - name: fetch + verify
         run: |
           ok=0
-          for i in $(seq 1 20); do
-            curl -fsSL -o /tmp/j.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v13.html?v=$RANDOM" || true
+          for i in $(seq 1 25); do
+            curl -fsSL -o /tmp/j.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v14.html?v=$RANDOM" || true
             echo "try $i $(wc -c < /tmp/j.html 2>/dev/null) $(md5sum /tmp/j.html 2>/dev/null | cut -d' ' -f1)"
-            if [ "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "b20d0bbf4d74caf13eb3fb7b5f274bdd" ]; then ok=1; break; fi
-            sleep 5
+            if [ "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "afa716a22332f756440488bc27fb8bc9" ]; then ok=1; break; fi
+            sleep 4
           done
           test "$ok" = "1"
           cp /tmp/j.html jenny/index.html
@@ -26,5 +26,6 @@ jobs:
           git config user.name publisher
           git config user.email publisher@users.noreply.github.com
           git add jenny/index.html
-          git commit -m "jenny: fix pack section text v13" || echo nothing
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "jenny: dedupe 11 exact-duplicate packs v14"
           git push
