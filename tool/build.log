@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261209151605
+Start time: 20261209152030
 Username: runnervmadfh8\runneradmin
 RunAs User: runnervmadfh8\runneradmin
 Configuration Name: 
 Machine: runnervmadfh8 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\237de064-f921-4ae7-b7a5-67ce115c0eec.ps1'
-Process ID: 3296
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\9fee3f11-90d0-43f3-bbcd-ebb3214a38db.ps1'
+Process ID: 8692
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -30,9 +30,11 @@ try[public] site/toolsrc/v12/icon.ico
 
   curl exit=0 size=121341
 
-BUILD ERROR: The term 'if' is not recognized as a name of a cmdlet, function, script file, or executable program.
-Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+aria2 zip size=2475379
+aria2c ok 5649408
+
+csc exit=1
 **********************
 PowerShell transcript end
-End time: 20261209151608
+End time: 20261209152041
 **********************
