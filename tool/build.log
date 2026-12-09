@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261209150535
-Username: runnervmadfh8\runneradmin
-RunAs User: runnervmadfh8\runneradmin
+Start time: 20261209151011
+Username: runnervm97w80\runneradmin
+RunAs User: runnervm97w80\runneradmin
 Configuration Name: 
-Machine: runnervmadfh8 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\4c51366d-eae0-4b8b-91c8-cc8ea0d9c605.ps1'
-Process ID: 6628
+Machine: runnervm97w80 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\7c6e3152-1952-4213-af0e-43095b3738ef.ps1'
+Process ID: 6876
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -17,22 +17,11 @@ PSRemotingProtocolVersion: 2.4
 SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
-csc present: True
-PS>TerminatingError(Invoke-WebRequest): "
-{
-  "statusCode": "404",
-  "error": "not_found",
-  "message": "Object not found",
-  "code": "NoSuchKey"
-}"
-BUILD ERROR: 
-{
-  "statusCode": "404",
-  "error": "not_found",
-  "message": "Object not found",
-  "code": "NoSuchKey"
-}
+GET https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/toolsrc/v12/GuiApp.cs
+
+PS>TerminatingError(): "download failed: site/toolsrc/v12/GuiApp.cs"
+BUILD ERROR: download failed: site/toolsrc/v12/GuiApp.cs
 **********************
 PowerShell transcript end
-End time: 20261209150536
+End time: 20261209151012
 **********************
