@@ -138,6 +138,57 @@ header .spacer{flex:1}
     padding:5px 10px;border-radius:9px;background:var(--surface-2)}
   .mods .dl a:hover{background:var(--brand-soft);border-color:var(--brand)}
   .mods code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+
+/* ===== 全局视觉升级（统一打磨层） ===== */
+:root{
+  --px-r:16px;
+  --px-ease:cubic-bezier(.22,.61,.36,1);
+  --px-s1:0 1px 2px rgba(80,20,40,.05),0 8px 24px rgba(80,20,40,.07);
+  --px-s2:0 2px 8px rgba(80,20,40,.07),0 22px 48px rgba(80,20,40,.13);
+  --px-accent:var(--brand,#ef5b81);
+  --r:18px;
+  --shadow:var(--px-s1); --shadow-lg:var(--px-s2);
+}
+html[data-theme="dark"]{
+  --px-s1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.4);
+  --px-s2:0 2px 8px rgba(0,0,0,.5),0 24px 56px rgba(0,0,0,.55);
+  --shadow:var(--px-s1); --shadow-lg:var(--px-s2);
+}
+html{-webkit-text-size-adjust:100%}
+body{font-feature-settings:"tnum" 1;text-rendering:optimizeLegibility;letter-spacing:.004em;
+  background-image:
+    radial-gradient(1100px 600px at 10% -10%,color-mix(in srgb,var(--px-accent) 10%,transparent),transparent 62%),
+    radial-gradient(900px 520px at 96% 2%,color-mix(in srgb,var(--px-accent) 7%,transparent),transparent 60%);
+  background-repeat:no-repeat;background-attachment:fixed}
+html[data-theme="dark"] body{background-image:
+    radial-gradient(1100px 600px at 10% -10%,color-mix(in srgb,var(--px-accent) 22%,transparent),transparent 62%),
+    radial-gradient(900px 520px at 96% 2%,color-mix(in srgb,var(--px-accent) 14%,transparent),transparent 60%)}
+h1,h2,h3,h4{letter-spacing:-.018em}
+::selection{background:color-mix(in srgb,var(--px-accent) 26%,transparent)}
+:focus{outline:none}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--px-accent) 62%,transparent);outline-offset:2px;border-radius:8px}
+*{scrollbar-width:thin;scrollbar-color:rgba(160,120,135,.35) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(160,120,135,.34);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(160,120,135,.58);background-clip:content-box}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(220,190,205,.28);background-clip:content-box}
+.card,.kind,.note,.item{border-radius:18px;
+  transition:transform .22s var(--px-ease),box-shadow .22s var(--px-ease),border-color .22s var(--px-ease),background .22s var(--px-ease)}
+@media (hover:hover){
+  .card:hover,.kind:hover,.note:hover{transform:translateY(-3px);box-shadow:var(--px-s2);
+    border-color:color-mix(in srgb,var(--px-accent) 30%,var(--line,rgba(80,20,40,.09)))}
+  .dl:hover,.mini:hover,.pill:hover{transform:translateY(-1px)}
+}
+.tag,.mini,.pill,.dot{border-radius:999px}
+.dl,.mini,.tag,.pill{transition:transform .16s var(--px-ease),box-shadow .16s var(--px-ease),background .16s var(--px-ease),color .16s var(--px-ease)}
+.dl:active,.mini:active,.tag:active{transform:translateY(1px)}
+.dl{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px color-mix(in srgb,var(--px-accent) 30%,transparent)}
+.dl:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px color-mix(in srgb,var(--px-accent) 38%,transparent)}
+.search{border-radius:12px;transition:border-color .16s var(--px-ease),box-shadow .16s var(--px-ease),background .16s var(--px-ease)}
+.search:focus-within{border-color:color-mix(in srgb,var(--px-accent) 60%,var(--line,rgba(80,20,40,.17)));box-shadow:0 0 0 3px color-mix(in srgb,var(--px-accent) 14%,transparent)}
+.modal,.toast{border-radius:18px;box-shadow:var(--px-s2)}
+
 </style>
 </head>
 <body>
