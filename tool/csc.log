@@ -1,0 +1,5 @@
+tool\GuiApp.cs(1535,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
+c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
+tool\RouteForm.cs(470,53): error CS1525: Invalid expression term 'int'
+tool\RouteForm.cs(470,55): error CS1002: ; expected
+tool\RouteForm.cs(470,55): error CS1525: Invalid expression term ')'
