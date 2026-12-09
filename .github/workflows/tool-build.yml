@@ -18,14 +18,19 @@ jobs:
           New-Item -ItemType Directory -Force tool | Out-Null
           Start-Transcript -Path tool/build.log -Force | Out-Null
           $ErrorActionPreference = 'Continue'
-          Write-Host "csc present: $(Test-Path 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe')"
+          $b = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public'
+          function GetFile($name, $path) {
+            $u = "$b/$path"
+            Write-Host "GET $u"
+            curl.exe -sS -L "$u?v=$([guid]::NewGuid())" -o $name -w "  http=%{http_code} size=%{size_download}`n"
+            if (-not (Test-Path $name) -or (Get-Item $name).Length -lt 100) { throw "download failed: $path" }
+          }
           try {
-            $b = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public'
-            foreach ($f in 'GuiApp.cs','RouteForm.cs','payload_gui.ps1','icon.ico') {
-              Invoke-WebRequest "$b/site/toolsrc/v12/$f?v=$([guid]::NewGuid())" -OutFile "tool/$f" -TimeoutSec 60
-              Write-Host "got $f"
-            }
-            Invoke-WebRequest "$b/jenny/tools/toolbox-dl.zip?v=$([guid]::NewGuid())" -OutFile tool/toolbox-dl.zip -TimeoutSec 60
+            GetFile 'tool/GuiApp.cs' 'site/toolsrc/v12/GuiApp.cs'
+            GetFile 'tool/RouteForm.cs' 'site/toolsrc/v12/RouteForm.cs'
+            GetFile 'tool/payload_gui.ps1' 'site/toolsrc/v12/payload_gui.ps1'
+            GetFile 'tool/icon.ico' 'site/toolsrc/v12/icon.ico'
+            GetFile 'tool/toolbox-dl.zip' 'jenny/tools/toolbox-dl.zip'
             Expand-Archive tool/toolbox-dl.zip -DestinationPath tool/dl -Force
             $a = Get-ChildItem tool/dl -Recurse -Filter aria2c.exe | Select-Object -First 1
             if ($a) { Copy-Item $a.FullName tool/aria2c.exe; Write-Host "aria2c ok $((Get-Item tool/aria2c.exe).Length)" } else { Write-Host 'aria2c NOT FOUND in zip' }
@@ -35,7 +40,7 @@ jobs:
             if (Test-Path tool\GitHubToolboxGui.exe) { Write-Host ('exe size=' + (Get-Item tool\GitHubToolboxGui.exe).Length) }
           } catch { Write-Host "BUILD ERROR: $_" }
           Stop-Transcript | Out-Null
-          Get-Content tool/build.log -Tail 40
+          Get-Content tool/build.log -Tail 60
 
       - name: publish
         if: always()
