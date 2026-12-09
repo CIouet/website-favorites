@@ -2705,6 +2705,7 @@ function bind(){
   $("#chatSend").addEventListener("click", sendChat);
   $("#chatText").addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); } });
   $("#modalMask").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
+  var dm = $("#drawerMask"); if(dm) dm.addEventListener("click", closeDrawer);
   $("#fUrl").addEventListener("keydown", function(e){
     if(e.key === "Enter"){ e.preventDefault(); $("#fTitle").focus(); }
   });
@@ -2839,10 +2840,9 @@ function closeLinkView(){
 }
 
 function closeDrawer(){
-  $("#importDrawer").classList.remove("show");
-  $("#accountDrawer").classList.remove("show");
-  $("#shareDrawer").classList.remove("show");
-  $("#drawerMask").classList.remove("show");
+  ["#importDrawer","#accountDrawer","#shareDrawer","#drawerMask"].forEach(function(sel){
+    var el = $(sel); if(el) el.classList.remove("show");
+  });
 }
 
 /* 渲染后自动套用当前语言 */

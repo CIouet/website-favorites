@@ -521,6 +521,14 @@ html[data-theme="dark"] .fav img{background:rgba(255,255,255,.06)}
 }
 .drawer.show{transform:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between}
+
+/* 抽屉：顶部固定，内容再长关闭键也一直在；点遮罩也能关 */
+.drawer-head{
+  position:sticky;top:0;z-index:6;background:var(--surface);
+  margin:-22px -22px 12px;padding:16px 22px 12px;
+  border-bottom:1px solid var(--line);
+}
+
 .drawer-head h3{margin:0;font-size:16px;font-weight:700}
 .hint{font-size:12px;color:var(--text-3);line-height:1.6;margin:0}
 .code-box{
