@@ -23,10 +23,10 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html a05d0bf37b523bad425cf916d45d8f81 index.html
-          fetch split-app.css d842d1be5bd4faa5265dd4c3493531ae app.css
+          fetch split-index.html 931adc8ec849549c11411f569253a8d7 index.html
+          fetch split-app.css 63de6f141310c35cc8236a030b992faa app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
-          fetch split-app-b.js b3d7ebe67109ea41890c37cde20a0a59 app-b.js
+          fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
