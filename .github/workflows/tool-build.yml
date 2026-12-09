@@ -18,24 +18,33 @@ jobs:
           New-Item -ItemType Directory -Force tool | Out-Null
           Start-Transcript -Path tool/build.log -Force | Out-Null
           $ErrorActionPreference = 'Continue'
-          $b = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public'
-          function GetFile($name, $path) {
-            $u = "$b/$path"
-            Write-Host "GET $u"
-            curl.exe -sS -L "$u?v=$([guid]::NewGuid())" -o $name -w "  http=%{http_code} size=%{size_download}`n"
-            if (-not (Test-Path $name) -or (Get-Item $name).Length -lt 100) { throw "download failed: $path" }
+          $base = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object'
+          $key = 'sb_publishable_rdhFxGZPO2XYLwPkFtCOGA_f60LmQzP'
+          function GetFile($name, $bucketPath) {
+            $ok = $false
+            foreach ($mode in @('public','auth')) {
+              if ($mode -eq 'public') {
+                $u = "$base/public/$bucketPath"
+                $args = @('-sS','-L','--ipv4',"$u`) ?v=$([guid]::NewGuid())",'-o',$name)
+              } else {
+                $u = "$base/$bucketPath"
+                $args = @('-sS','-L','--ipv4',"$u`) ?v=$([guid]::NewGuid())",'-H',"apikey: $key",'-o',$name)
+              }
+              Write-Host "try[$mode] $bucketPath"
+              & curl.exe @args
+              Write-Host "  exit=$LASTEXITCODE size=$(if (Test-Path $name) {(Get-Item $name).Length} else {0})"
+              if ((Test-Path $name) -and (Get-Item $name).Length -gt 100) { $ok = $true; break }
+            }
+            if (-not $ok) { throw "download failed: $bucketPath" }
           }
           try {
             GetFile 'tool/GuiApp.cs' 'site/toolsrc/v12/GuiApp.cs'
             GetFile 'tool/RouteForm.cs' 'site/toolsrc/v12/RouteForm.cs'
             GetFile 'tool/payload_gui.ps1' 'site/toolsrc/v12/payload_gui.ps1'
             GetFile 'tool/icon.ico' 'site/toolsrc/v12/icon.ico'
-            GetFile 'tool/toolbox-dl.zip' 'jenny/tools/toolbox-dl.zip'
-            Expand-Archive tool/toolbox-dl.zip -DestinationPath tool/dl -Force
-            $a = Get-ChildItem tool/dl -Recurse -Filter aria2c.exe | Select-Object -First 1
-            if ($a) { Copy-Item $a.FullName tool/aria2c.exe; Write-Host "aria2c ok $((Get-Item tool/aria2c.exe).Length)" } else { Write-Host 'aria2c NOT FOUND in zip' }
+            GetFile 'tool/aria2.zip' 'x'
             $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-            & $csc /nologo /target:winexe /out:tool\GitHubToolboxGui.exe /win32icon:tool\icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll '/res:tool\payload_gui.ps1,GitHubToolbox.data' '/res:tool\aria2c.exe,Aria2.data' tool\GuiApp.cs tool\RouteForm.cs
+            & $csc /nologo /target:winexe /out:tool\GitHubToolboxGui.exe /win32icon:tool\icon.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll '/res:tool\payload_gui.ps1,GitHubToolbox.data' tool\GuiApp.cs tool\RouteForm.cs
             Write-Host "csc exit=$LASTEXITCODE"
             if (Test-Path tool\GitHubToolboxGui.exe) { Write-Host ('exe size=' + (Get-Item tool\GitHubToolboxGui.exe).Length) }
           } catch { Write-Host "BUILD ERROR: $_" }
@@ -48,6 +57,5 @@ jobs:
         run: |
           git config user.name publisher
           git config user.email publisher@users.noreply.github.com
-          rm -rf tool/dl tool/toolbox-dl.zip || true
           git add -A tool || true
           if git diff --cached --quiet; then echo 'no change'; else git commit -m 'tool: build v12 log' && git push && echo pushed; fi
