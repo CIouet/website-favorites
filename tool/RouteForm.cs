@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -467,7 +467,8 @@ class RouteForm : Form
         List<string> result = new List<string>();
         try
         {
-            byte[] pkt = BuildQuery(domain, out int id);
+            int id;
+            byte[] pkt = BuildQuery(domain, out id);
             UdpClient udp = new UdpClient();
             udp.Client.ReceiveTimeout = timeoutMs;
             IPEndPoint ep = new IPEndPoint(IPAddress.Parse(server), 53);

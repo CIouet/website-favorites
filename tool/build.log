@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261209152504
-Username: runnervm97w80\runneradmin
-RunAs User: runnervm97w80\runneradmin
+Start time: 20261209152924
+Username: runnervmadfh8\runneradmin
+RunAs User: runnervmadfh8\runneradmin
 Configuration Name: 
-Machine: runnervm97w80 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\10c79d7b-3a81-428e-8ce8-af9047a2ad05.ps1'
-Process ID: 3024
+Machine: runnervmadfh8 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\7d4ccb1d-3202-4ad5-bed9-3a921f83cafc.ps1'
+Process ID: 3784
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -20,20 +20,17 @@ WSManStackVersion: 3.0
 
 get site/toolsrc/v12/GuiApp.cs size=54399
 
-get site/toolsrc/v12/RouteForm.cs size=28684
+get site/toolsrc/v12/RouteForm.cs size=28703
 
 get site/toolsrc/v12/payload_gui.ps1 size=19675
 
 get site/toolsrc/v12/icon.ico size=121341
 
-csc exit=1
+csc exit=0
 tool\GuiApp.cs(1535,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
 c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
-tool\RouteForm.cs(470,53): error CS1525: Invalid expression term 'int'
-tool\RouteForm.cs(470,55): error CS1002: ; expected
-tool\RouteForm.cs(470,55): error CS1525: Invalid expression term ')'
-NO EXE
+exe size=5852160
 **********************
 PowerShell transcript end
-End time: 20261209152514
+End time: 20261209152930
 **********************
