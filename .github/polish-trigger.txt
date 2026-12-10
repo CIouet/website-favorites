@@ -1,2 +1,2 @@
-2026-12-10 23:06 CST
-[jn9] polish v2 + mod buttons
+2026-12-10 23:12 CST
+[jpx] retry polish v2 (last run raced with jenny push)
