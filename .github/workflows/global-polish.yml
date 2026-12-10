@@ -23,16 +23,16 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html bbbe88c5483d934e4f144a470102f101 index.html
-          fetch split-app.css 4934e5f1c558044549924e564fd3f54e app.css
+          fetch split-index.html 9e7116c0f8728d9c9603eec3cf412ac5 index.html
+          fetch split-app.css 70720aa80db3e6fc169d27ccb610f0c6 app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
-          fetch split-private.html 2951665995592ab885b212faec42245d private.html
+          fetch split-private.html 6ef4a4d6952caf9ffa29eb652260ab99 private.html
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: split index into html + css + js"
+          git commit -m "chore: dark mode tuning (css v4)"
           git push
