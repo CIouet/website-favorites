@@ -27,11 +27,12 @@ jobs:
           fetch split-app.css 4934e5f1c558044549924e564fd3f54e app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
+          fetch split-private.html 2951665995592ab885b212faec42245d private.html
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html app.css app-a.js app-b.js
+          git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "chore: split index into html + css + js"
           git push
