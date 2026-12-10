@@ -215,6 +215,36 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{ background:rgba(190,200,220,.
 }
 /* 弹窗 / 抽屉 */
 .modal,.drawer{ border-radius:18px; box-shadow:var(--px-s2); }
+/* ===== 细节打磨 v2（2026-12-10） ===== */
+html{min-height:100%}
+body{min-height:100dvh}
+/* 锁卡片：柔光底 + 描边环 + 轻微浮起 */
+.wrap{position:relative}
+.wrap::before{
+  content:"";position:absolute;left:50%;top:96px;width:min(720px,92vw);height:420px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--brand) 16%,transparent),transparent 72%);
+  pointer-events:none;z-index:0;filter:blur(2px);
+}
+.lock{position:relative;z-index:1;border-color:color-mix(in srgb,var(--brand) 20%,var(--line));
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 44px color-mix(in srgb,var(--brand) 14%,transparent);
+  animation:pxFloat .6s var(--px-ease) backwards}
+@keyframes pxFloat{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.lock .big{position:relative}
+.lock .big::after{
+  content:"";position:absolute;inset:-6px;border-radius:24px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 6%,transparent);
+}
+.lock h2{letter-spacing:-.3px}
+.lock p{line-height:1.85}
+.lock .btn.primary{height:42px;border-radius:13px;font-weight:700;letter-spacing:.3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 26px color-mix(in srgb,var(--brand) 26%,transparent)}
+.lock .btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+/* 底部说明收窄，读起来不散 */
+.foot{max-width:720px;color:color-mix(in srgb,var(--text-3) 88%,var(--text));line-height:1.95}
+/* 卡片悬停细节（登录后可见的那部分） */
+.card{transition:transform .24s var(--px-ease),box-shadow .24s var(--px-ease),border-color .24s var(--px-ease)}
+.card:hover .ft{transform:scale(1.05) rotate(-2deg)}
+.ft{transition:transform .24s var(--px-ease)}
 </style>
 </head>
 <body>

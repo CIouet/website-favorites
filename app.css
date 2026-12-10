@@ -845,3 +845,37 @@ html[data-view="mobile"] body{overflow-y:auto;height:auto;-webkit-overflow-scrol
 html[data-view="mobile"] .shell{height:auto!important;min-height:100vh;min-height:100dvh;overflow:visible!important}
 html[data-view="mobile"] .main{overflow:visible!important}
 html[data-view="mobile"] .scroll{overflow:visible!important;padding-bottom:80px}
+
+/* ===== 细节打磨 v2（2026-12-10） ===== */
+/* 背景铺满视口 */
+body{min-height:100dvh}
+.shell{min-height:100dvh}
+/* 卡片：主色柔光 + 图标轻抬（渐次入场沿用原有 rise 动画） */
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 90% at 14% -6%,color-mix(in srgb,var(--primary) 14%,transparent),transparent 62%);
+  opacity:0;transition:opacity .3s var(--px-ease);
+}
+.card:hover::before{opacity:1}
+.card > *{position:relative;z-index:1}
+.grid .card:nth-child(3n+2){animation-delay:.035s}
+.grid .card:nth-child(3n){animation-delay:.07s}
+.card:hover{border-color:color-mix(in srgb,var(--primary) 32%,var(--line))}
+.card:hover .card-title{color:color-mix(in srgb,var(--primary) 62%,var(--text))}
+.card-title{transition:color .24s var(--px-ease)}
+.fav{transition:transform .28s var(--px-ease),box-shadow .28s var(--px-ease)}
+.card:hover .fav{transform:scale(1.06) rotate(-2deg);box-shadow:0 10px 22px color-mix(in srgb,var(--primary) 20%,transparent)}
+/* 侧栏选中项：左侧主色条 */
+.cat{position:relative;overflow:hidden}
+.cat.active::before{
+  content:"";position:absolute;left:0;top:50%;width:3px;height:24px;transform:translateY(-50%);
+  border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.cat-name{font-weight:600}
+/* 搜索与按钮细节 */
+.search{transition:border-color .2s var(--px-ease),box-shadow .2s var(--px-ease)}
+.search:focus-within{border-color:color-mix(in srgb,var(--primary) 52%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 10%,transparent)}
+.icon-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.star.on{filter:drop-shadow(0 2px 6px color-mix(in srgb,var(--warn) 45%,transparent))}
+/* 数字对齐 */
+.card-host,.time,.cat-count,.stat b{font-variant-numeric:tabular-nums}
