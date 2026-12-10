@@ -1,2 +1,2 @@
-2026-12-10 22:40 CST
-[jpx] drawer close fix: mask click + sticky head (?v=2)
+2026-12-10 23:05 CST
+[jpx] polish v2: 收藏夹卡片光晕 + 私人库锁卡片光晕 + css?v=3
