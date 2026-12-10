@@ -189,6 +189,28 @@ html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:rgba(220,190,205,.2
 .search:focus-within{border-color:color-mix(in srgb,var(--px-accent) 60%,var(--line,rgba(80,20,40,.17)));box-shadow:0 0 0 3px color-mix(in srgb,var(--px-accent) 14%,transparent)}
 .modal,.toast{border-radius:18px;box-shadow:var(--px-s2)}
 
+
+/* ===== 细节打磨 v2（2026-12-10） ===== */
+/* 模组卡：下载按钮不再被 flex 拉成大色块 */
+.mods{align-items:start}
+.mods .card{display:flex;flex-direction:column}
+.mods .dl{flex:0 0 auto;height:auto;background:none;box-shadow:none;padding:0;margin-top:12px;gap:8px;flex-wrap:wrap}
+.mods .dl a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:0;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;
+  box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 26%,transparent);transition:transform .18s var(--px-ease),filter .18s var(--px-ease),box-shadow .18s var(--px-ease)}
+.mods .dl a:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 12px 24px color-mix(in srgb,var(--brand) 34%,transparent)}
+.mods .d b{white-space:nowrap}
+.kind span b{display:inline;white-space:nowrap;font-weight:700}
+/* 卡片进入与悬停更细腻 */
+.card,.kind{animation:pxRise .46s var(--px-ease) backwards}
+.card:nth-child(2n){animation-delay:.03s}
+.card:nth-child(3n){animation-delay:.06s}
+@keyframes pxRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kind{transition:transform .26s var(--px-ease),box-shadow .26s var(--px-ease),border-color .26s var(--px-ease)}
+.kind:hover{transform:translateY(-2px);box-shadow:var(--px-s2);border-color:color-mix(in srgb,var(--brand) 26%,var(--line))}
+.card:hover .ft{transform:scale(1.06) rotate(-2deg)}
+.ft{transition:transform .26s var(--px-ease)}
+.stat b,.chip i{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
