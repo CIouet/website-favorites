@@ -226,6 +226,26 @@ html[data-theme="dark"] .mods .dl a:hover{filter:brightness(1.1)}
 html[data-theme="dark"] .card{background:linear-gradient(180deg,color-mix(in srgb,#ffffff 5%,var(--surface)),var(--surface));
   border-color:rgba(255,255,255,.10)}
 html[data-theme="dark"] .kind{border-color:rgba(255,255,255,.10)}
+/* ===== 手机端专项（2026-12-11） ===== */
+@media (max-width:640px){
+  header{gap:8px;padding:9px 11px}
+  header .logo{flex:1;min-width:0;gap:8px}
+  .logo .mark{flex:0 0 34px;width:34px;height:34px}
+  .logo > span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .logo small{display:none}
+  header .pill{flex:0 0 auto;white-space:nowrap;height:22px;font-size:11px;padding:0 8px;letter-spacing:0}
+  header .ico{width:34px;height:34px;flex:0 0 34px}
+  header .spacer{display:none}
+  .hero{padding:24px 16px 16px}
+  .hero h1{font-size:26px}
+  .stats{gap:14px}
+  .stat b{font-size:20px}
+  .kinds,.grid{gap:10px}
+  .card{padding:13px}
+  .mods .dl a{height:32px}
+  .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+}
+
 </style>
 </head>
 <body>
