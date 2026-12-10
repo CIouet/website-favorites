@@ -901,3 +901,34 @@ html[data-theme="dark"] .search{background:rgba(255,255,255,.045);border-color:r
 html[data-theme="dark"] .modal,html[data-theme="dark"] .drawer,html[data-theme="dark"] .notice{
   border:1px solid rgba(255,255,255,.10);
 }
+
+/* ===== 手机端专项（2026-12-11） ===== */
+@media (max-width:900px){
+  .sidebar{background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
+  .top-actions{gap:7px;margin-left:auto}
+  .pill-btn.icon-only{width:38px;height:38px;border-radius:11px}
+  .primary-btn{height:38px;width:38px;padding:0;justify-content:center;border-radius:11px}
+  .search{padding:11px 13px}
+  .side-scroll{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);
+  }
+  .cat{padding:8px 13px;font-size:13px}
+  .card-menu{gap:4px;margin-top:2px}
+  .card-menu .mini{width:32px;height:32px;border-radius:10px}
+  .card-menu .mini svg{width:14px;height:14px}
+  .grid .card{padding:13px 13px 11px}
+  .scroll{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .toast-wrap{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .drawer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .notice{width:100%;border-radius:20px}
+  .notice-body{padding:16px 16px 2px}
+  .notice-foot{padding:2px 16px 16px}
+  .notice-hero{padding:14px 16px 12px}
+  .hero-orb.a{opacity:.8}
+}
+@media (max-width:560px){
+  .head{align-items:flex-start}
+  .head-right{gap:6px}
+  .grid{grid-template-columns:1fr}
+}
