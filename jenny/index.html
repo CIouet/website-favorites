@@ -280,8 +280,8 @@ html[data-theme="dark"] .empty{
   .chips{
     flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:2px 2px 4px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 18px),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 18px),transparent);
   }
   .chips::-webkit-scrollbar{display:none}
   .chips > *{flex:0 0 auto}
@@ -503,6 +503,12 @@ html[data-theme="dark"] .empty{
   })();
   chips();render();
 })();
+</script>
+<script>
+/* 小屏把搜索/筛选搬到顶栏下面（2026-12-11） */
+(function(){var tb=document.querySelector('.toolbar');if(!tb)return;var host=tb.parentNode,nxt=tb.nextElementSibling;
+function place(){if(window.innerWidth<=640){var h=document.querySelector('header');if(h&&h.parentNode.insertBefore){h.parentNode.insertBefore(tb,h.nextElementSibling);}}else if(tb.parentNode!==host){host.insertBefore(tb,nxt);}}
+place();window.addEventListener('resize',place);})();
 </script>
 </body>
 </html>
