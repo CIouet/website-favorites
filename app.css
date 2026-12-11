@@ -932,3 +932,28 @@ html[data-theme="dark"] .modal,html[data-theme="dark"] .drawer,html[data-theme="
   .head-right{gap:6px}
   .grid{grid-template-columns:1fr}
 }
+
+/* ===== 空状态统一（2026-12-11） ===== */
+@keyframes pxFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.empty{padding:78px 20px 86px;gap:15px}
+.empty-art{
+  width:112px;height:112px;border-radius:30px;position:relative;
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--primary) 16%,transparent),transparent 72%),
+             linear-gradient(160deg,color-mix(in srgb,var(--primary) 10%,var(--surface)),var(--surface));
+  border:1px solid color-mix(in srgb,var(--primary) 26%,var(--line));
+  box-shadow:0 20px 44px -24px color-mix(in srgb,var(--primary) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+  animation:pxFloatY 7s ease-in-out infinite;
+}
+.empty-art::after{
+  content:"";position:absolute;inset:-11px;border-radius:38px;pointer-events:none;
+  border:1px dashed color-mix(in srgb,var(--primary) 22%,transparent);
+}
+.empty-art svg{width:44px;height:44px;opacity:.95}
+.empty h3{font-size:17px;letter-spacing:-.2px;font-weight:750}
+.empty p{font-size:13px;line-height:1.7;color:var(--text-3);max-width:330px}
+.empty .btn,.empty .btn-main,.empty .primary-btn{min-height:38px}
+html[data-theme="dark"] .empty-art{
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--primary) 22%,transparent),transparent 72%),
+             linear-gradient(160deg,color-mix(in srgb,#ffffff 5%,var(--surface)),var(--surface));
+  border-color:rgba(255,255,255,.12);
+}
