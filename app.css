@@ -957,3 +957,17 @@ html[data-theme="dark"] .empty-art{
              linear-gradient(160deg,color-mix(in srgb,#ffffff 5%,var(--surface)),var(--surface));
   border-color:rgba(255,255,255,.12);
 }
+
+/* Jenny 入口（2026-12-11） */
+.side-jenny{display:flex;align-items:center;gap:9px;margin:0 0 9px;padding:9px 10px;border-radius:12px;
+  text-decoration:none;color:var(--text);font-size:12px;font-weight:600;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 12%,var(--surface)),var(--surface));
+  border:1px solid color-mix(in srgb,var(--primary) 24%,var(--line));transition:transform .16s,border-color .16s,color .16s}
+.side-jenny:hover{border-color:color-mix(in srgb,var(--primary) 42%,var(--line));color:var(--primary);transform:translateY(-1px)}
+.side-jenny .sj-ic{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;font-size:12px;
+  background:linear-gradient(140deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--primary) 70%,transparent)}
+.side-jenny .sj-go{margin-left:auto;color:var(--text-3);font-size:12px}
+.side-jenny:hover .sj-go{color:var(--primary)}
+html[data-theme="dark"] .side-jenny{background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 18%,var(--surface)),var(--surface));
+  border-color:color-mix(in srgb,var(--primary) 34%,transparent)}
+html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--primary) 55%,transparent)}
