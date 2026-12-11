@@ -378,6 +378,9 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
   color:var(--text-2);border-radius:11px;padding:9px 18px;font:inherit;font-size:12.5px;cursor:pointer}
 .empty .eh-clear:hover{color:var(--text);border-color:color-mix(in srgb,var(--brand) 30%,var(--line-strong))}
 .empty .eh-clear:active{transform:scale(.98)}
+
+/* ===== 弹窗下滑关闭（2026-12-12 i） ===== */
+.modal{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
 </style>
 </head>
 <body>
@@ -626,6 +629,27 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
   });
   $('#mClose').onclick=closeDetail;
   $('#mask').onclick=function(e){if(e.target===$('#mask'))closeDetail()};
+  /* 下滑关闭弹窗（2026-12-12 i） */
+  (function(){
+    var m=document.querySelector('#mask .modal'),mk=$('#mask'),y0=0,dy=0,on=false;
+    if(!m)return;
+    m.addEventListener('touchstart',function(e){
+      if(m.scrollTop>0||e.touches.length!==1)return;
+      on=true;y0=e.touches[0].clientY;dy=0;m.style.transition='none';
+    },{passive:true});
+    m.addEventListener('touchmove',function(e){
+      if(!on)return;
+      dy=e.touches[0].clientY-y0;
+      if(dy>0){m.style.transform='translateY('+dy+'px)';}
+    },{passive:true});
+    m.addEventListener('touchend',function(){
+      if(!on)return;on=false;m.style.transition='';
+      var close=dy>96;
+      m.style.transform='';
+      if(close)closeDetail();
+    },{passive:true});
+    m.addEventListener('touchcancel',function(){if(!on)return;on=false;m.style.transition='';m.style.transform='';},{passive:true});
+  })();
   $('#mCopy').onclick=function(){
     if(!CUR)return;
     var u=BUCKET+encodeURIComponent(CUR.key);
