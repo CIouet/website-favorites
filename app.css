@@ -1018,3 +1018,27 @@ html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--p
   .card-foot{padding-right:104px;min-height:26px;align-items:center}
   .grid.list .card-foot{padding-right:96px}
 }
+
+/* ============ 弹窗改手机底部抽屉（2026-12-12 a） ============ */
+@media (max-width:640px){
+  .mask{align-items:flex-end;padding:0;background:rgba(8,10,16,.46)}
+  .modal{
+    width:100%;max-width:none;max-height:84vh;border-radius:20px 20px 0 0;
+    border-bottom:0;padding:6px 18px 0;
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .modal::before{
+    content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;
+    border-radius:4px;background:var(--line-strong);opacity:.75;
+  }
+  .modal h3{padding-top:14px}
+  .modal-body{padding-bottom:4px}
+  .modal-foot,.macts{
+    position:sticky;bottom:0;left:0;right:0;margin:14px -18px 0;
+    padding:11px 18px calc(11px + env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line);
+    display:flex;gap:10px;justify-content:stretch;
+  }
+  .modal-foot .btn{flex:1;height:42px;justify-content:center}
+  .modal-foot .btn-main{flex:1.2}
+}

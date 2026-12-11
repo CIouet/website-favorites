@@ -308,6 +308,26 @@ html[data-theme="dark"] .jentry{background:linear-gradient(135deg,color-mix(in s
   .card{transition:border-color .16s,background-color .16s}
   .card:hover,.card:active{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
 }
+
+/* ============ 弹窗改手机底部抽屉（2026-12-12 a） ============ */
+@media (max-width:640px){
+  .mask{align-items:flex-end;padding:0;background:rgba(9,12,18,.46);backdrop-filter:none}
+  .modal{
+    width:100%;max-width:none;max-height:84vh;border-radius:20px 20px 0 0;
+    border-bottom:0;padding:22px 18px 0;position:relative;
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .modal::before{
+    content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;
+    border-radius:4px;background:var(--line-strong);opacity:.75;
+  }
+  .modal h3{padding-top:12px}
+  .macts{
+    position:sticky;bottom:0;margin:16px -18px 0;
+    padding:11px 18px calc(11px + env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line);
+  }
+}
 </style>
 </head>
 <body>
