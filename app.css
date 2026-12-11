@@ -995,3 +995,26 @@ html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--p
   :root{--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.05)}
   html[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.32),0 6px 16px rgba(0,0,0,.28)}
 }
+
+/* ===== 手机端卡片紧凑化（2026-12-11 e） ===== */
+@media (max-width:900px){
+  .card{min-height:0;padding:12px 12px 10px;gap:7px;border-radius:14px}
+  .card-title{font-size:14px;line-height:1.35}
+  .card-host{font-size:11.5px}
+  .card-note{font-size:12px;line-height:1.5}
+  .card-foot{margin-top:2px;gap:8px}
+  .card-menu{margin-top:0;order:5}
+  .card-menu .mini{width:28px;height:28px;border-radius:9px}
+  .grid{gap:9px}
+  .grid.list .card{padding:9px 11px;gap:9px}
+}
+
+/* ===== 手机端卡片底部合行（2026-12-11 f） ===== */
+@media (max-width:900px){
+  .card{position:relative}
+  .card-menu{position:absolute!important;top:auto!important;right:9px!important;bottom:8px!important;margin:0!important;
+    opacity:.55;transform:none!important;order:0!important;gap:6px}
+  .card-menu .mini{width:26px;height:26px;border-radius:8px}
+  .card-foot{padding-right:104px;min-height:26px;align-items:center}
+  .grid.list .card-foot{padding-right:96px}
+}
