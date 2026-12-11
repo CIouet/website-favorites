@@ -2,37 +2,40 @@ name: global-polish
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 jobs:
-  polish:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[jpx]')
+  p:
+    if: contains(github.event.head_commit.message, '[jpx]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: fetch-polished-pages
+      - name: fetch + verify
         run: |
-          set -e
-          B="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site"
-          fetch(){
+          f() {
             for i in $(seq 1 25); do
-              curl -sL --max-time 30 "$B/$1?v=sp$RANDOM$i" -o "$3" || true
-              if [ -f "$3" ] && [ "$(md5sum "$3" | cut -d' ' -f1)" = "$2" ]; then echo "OK $1 -> $3"; return 0; fi
+              curl -fsSL -o /tmp/$2 "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/$1?v=$RANDOM" || true
+              m=$(md5sum /tmp/$2 | cut -d' ' -f1)
+              [ "$m" = "$3" ] && { echo "$2 ok $m"; return 0; }
               sleep 4
             done
-            echo "MD5 FAIL $1"; exit 1
+            echo "$2 fail $m"; return 1
           }
-          fetch split-index.html c41ae3997fdfde2051630b5633794581 index.html
-          fetch split-app.css bdc0b70354f0bfb6117c6d5fc9804811 app.css
-          fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
-          fetch split-app-b.js 99a11048437cb15a527a8c63eaf09820 app-b.js
-          fetch split-private.html 1e516422707b1da6cb64a423fa9555a7 private.html
-      - name: commit-and-push
+          f split-index.html i.html 669f026a746c0fa8f7795a3cb24211e8
+          f split-app.css a.css bdc0b70354f0bfb6117c6d5fc9804811
+          f split-app-a.js a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26
+          f split-app-b.js b.js 2e31ea1c03d00c44bb61229bc5f145ac
+          f split-private.html p.html 78e9afc7e00f1119472dfa392752219d
+          cp /tmp/i.html index.html
+          cp /tmp/a.css app.css
+          cp /tmp/a.js app-a.js
+          cp /tmp/b.js app-b.js
+          cp /tmp/p.html private.html
+      - name: push
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: dark mode small parts + muted text"
+          git commit -m "site: swipe down to close modals"
           git push
