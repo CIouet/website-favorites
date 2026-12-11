@@ -303,6 +303,25 @@ html[data-theme="dark"] .empty{
   .card .acts .dl{height:33px;font-size:12px;border-radius:11px}
   .card .acts .mini{height:33px;border-radius:10px}
 }
+
+/* 筛选开关（2026-12-11 i） */
+.chips .sep{flex:0 0 1px;align-self:center;height:22px;margin:0 3px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--line-strong) 70%,transparent),transparent)}
+.chip.tg{border-style:dashed;color:var(--text-2)}
+.chip.tg.on{border-style:solid}
+.chip.tg:active{transform:scale(.97)}
+
+/* 筛选开关（2026-12-11 i） */
+.toggles{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.toggles .chip{padding:0 11px}
+.chip.tg{border-style:dashed;color:var(--text-2);font-weight:600}
+.chip.tg.on{border-style:solid;color:#fff}
+.chip.tg:active{transform:scale(.97)}
+@media (max-width:640px){
+  .toggles{order:3;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .toggles::-webkit-scrollbar{display:none}
+  .toggles .chip{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -368,6 +387,7 @@ html[data-theme="dark"] .empty{
   <div class="toolbar">
     <div class="chips" id="chips"></div>
     <div class="search"><span style="color:var(--text-3)">⌕</span><input id="q" placeholder="搜包名 / 角色 / 用途…" autocomplete="off"></div>
+    <div class="toggles" id="toggles"></div>
   </div>
   <div class="grid" id="grid"></div>
 
@@ -414,7 +434,7 @@ html[data-theme="dark"] .empty{
   var COLORS={Jenny:['#ef5b81','#b3286b'],Ellie:['#8b5cf6','#5b21b6'],Bia:['#f59e0b','#b45309'],
     Galath:['#10b981','#047857'],Allie:['#38bdf8','#0369a1'],'动画替换':['#f472b6','#9d174d'],
     '资源包':['#64748b','#334155'],'其他':['#a3a3a3','#525252']};
-  var FILTER='全部', SHOWN=60, CUR=null;
+  var FILTER='全部', SHOWN=60, CUR=null, SORT='name', ONLY_ANIM=false;
   function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1700)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function kb(n){if(!n)return '0 B';if(n<1048576)return (n/1024).toFixed(0)+' KB';return (n/1048576).toFixed(1)+' MB'}
@@ -437,14 +457,24 @@ html[data-theme="dark"] .empty{
     var cc=cats();
     $('#chips').innerHTML=[['全部',items.length]].concat(cc.order.map(function(k){return [k,cc.counts[k]]}))
       .map(function(p){return '<button class="chip'+(p[0]===FILTER?' on':'')+'" data-k="'+esc(p[0])+'">'+esc(p[0])+'<i>'+p[1]+'</i></button>'}).join('');
+    var tg=$('#toggles');
+    if(tg)tg.innerHTML='<button class="chip tg'+(SORT==='size'?' on':'')+'" data-t="sort">⇅ '+(SORT==='size'?'体积':'名称')+'</button>'
+      +'<button class="chip tg'+(ONLY_ANIM?' on':'')+'" data-t="anim">★ 只看动画<i>'+animCount()+'</i></button>';
   }
   function filtered(){
     var q=($('#q').value||'').trim().toLowerCase();
     return items.filter(function(i){
       if(FILTER!=='全部'&&i.cat!==FILTER)return false;
+      if(ONLY_ANIM&&!(i.anim>0))return false;
       if(!q)return true;
       return (i.name+' '+i.cat+' '+i.kind+' '+useOf(i)+' '+i.meta).toLowerCase().indexOf(q)>=0;
-    }).sort(function(a,b){return a.name.toLowerCase()<b.name.toLowerCase()?-1:1});
+    }).sort(function(a,b){
+      if(SORT==='size')return b.size-a.size;
+      return a.name.toLowerCase()<b.name.toLowerCase()?-1:1;
+    });
+  }
+  function animCount(){
+    return items.filter(function(i){return (FILTER==='全部'||i.cat===FILTER)&&i.anim>0}).length;
   }
   function card(i){
     var c=clean(i.name),col=COLORS[i.cat]||COLORS['其他'];
@@ -489,6 +519,13 @@ html[data-theme="dark"] .empty{
   function closeDetail(){$('#mask').classList.remove('on');CUR=null}
 
   $('#q').addEventListener('input',function(){SHOWN=60;render()});
+  $('#toggles').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    var t=b.getAttribute('data-t');
+    if(t==='sort'){SORT=(SORT==='size'?'name':'size');}
+    else if(t==='anim'){ONLY_ANIM=!ONLY_ANIM;}
+    SHOWN=60;chips();render();
+  });
   $('#chips').addEventListener('click',function(e){
     var b=e.target.closest('.chip');if(!b)return;
     FILTER=b.getAttribute('data-k');SHOWN=60;chips();render();
