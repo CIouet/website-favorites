@@ -381,6 +381,10 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
 
 /* ===== 弹窗下滑关闭（2026-12-12 i） ===== */
 .modal{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
+
+/* ===== 搜索命中计数（2026-12-12 l） ===== */
+.hits{font-size:12px;color:var(--text-3);margin:-6px 2px 10px;line-height:1.5}
+.hits b{color:var(--text);font-weight:650}
 </style>
 </head>
 <body>
@@ -449,6 +453,7 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
     <div class="toggles" id="toggles"></div>
     <div class="roles" id="roles" hidden></div>
   </div>
+  <div class="hits" id="hits" hidden></div>
   <div class="grid" id="grid"></div>
 
   <div class="notes">
@@ -529,16 +534,25 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
       }
     }
   }
+  function score(i,q){
+    var n=(i.name||'').toLowerCase(),c=(i.cat||'').toLowerCase();
+    var p=n.indexOf(q); if(p>=0)return p;
+    if(c.indexOf(q)>=0)return 999;
+    var m=((i.kind||'')+' '+(i.meta||'')+' '+(useOf(i)||'')).toLowerCase().indexOf(q);
+    return m>=0?1999+m:99999;
+  }
   function filtered(){
     var q=($('#q').value||'').trim().toLowerCase();
-    return items.filter(function(i){
+    var out=items.filter(function(i){
       if(FILTER!=='全部'&&i.cat!==FILTER)return false;
       if(ATTR!=='全部'&&!ATTRS[ATTR].test(i))return false;
       if(ONLY_ANIM&&!(i.anim>0))return false;
       if(!q)return true;
       return (i.name+' '+i.cat+' '+i.kind+' '+useOf(i)+' '+i.meta).toLowerCase().indexOf(q)>=0;
-    }).sort(function(a,b){
+    });
+    return out.sort(function(a,b){
       if(SORT==='size')return b.size-a.size;
+      if(q){var d=score(a,q)-score(b,q); if(d)return d;}
       return a.name.toLowerCase()<b.name.toLowerCase()?-1:1;
     });
   }
@@ -576,7 +590,16 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
       +'<button class="mini" data-detail="'+esc(i.key)+'">详情</button></div></div>';
   }
   function render(){
-    var list=filtered(),g=$('#grid');
+    var list=filtered(),g=$('#grid'),q=($('#q').value||'').trim(),hb=$('#hits');
+    if(hb){
+      if(!q){hb.hidden=true;hb.textContent='';}
+      else{
+        hb.hidden=false;
+        hb.innerHTML=list.length
+          ? '搜到 <b>'+list.length+' 个</b> · 名称命中排前面 · 共 '+items.length+' 个资源'
+          : '没有匹配的包 · 共 '+items.length+' 个资源';
+      }
+    }
     if(!list.length){g.innerHTML='<div class="empty"><b>没有匹配的包</b><p>换个关键词，或者把条件放宽一点。清空搜索就能看到全部 304 个。</p><button class="eh-clear" id="emptyClear">清空搜索</button></div>';var ec=$('#emptyClear');if(ec)ec.onclick=function(){var q=$('#q');q.value='';SHOWN=60;render()};return}
     var html=list.slice(0,SHOWN).map(card).join('');
     if(list.length>SHOWN)html+='<div class="more"><button class="mini" id="more">再显示 '+(list.length-SHOWN)+' 个</button></div>';
