@@ -27,12 +27,12 @@ jobs:
           fetch split-app.css ab61c4604f169b6392d6ac07d17fcf60 app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
-          fetch split-private.html 64dac517d91feddb3dc06b1d5055bdaf private.html
+          fetch split-private.html 9326755ce0f8dddd7ede188abbdf7c95 private.html
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: compact mobile cards (css v11)"
+          git commit -m "chore: private library mobile pass"
           git push
