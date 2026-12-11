@@ -292,6 +292,22 @@ html[data-theme="dark"] .pill{background:color-mix(in srgb,var(--brand) 18%,tran
 html[data-theme="dark"] .jentry{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 16%,var(--surface)),var(--surface));
   border-color:color-mix(in srgb,var(--brand) 34%,transparent)}
 
+
+/* 私人库手机紧凑（2026-12-11 h） */
+@media (max-width:640px){
+  .grid{gap:10px}
+  .card{padding:12px;gap:8px;border-radius:15px}
+  .toolbar{gap:8px;margin:0 0 12px}
+  .toolbar .search{height:38px}
+  .btn{height:38px}
+  header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:color-mix(in srgb,var(--surface) 97%,transparent)}
+  .wrap{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+@media (hover:none){
+  .card{transition:border-color .16s,background-color .16s}
+  .card:hover,.card:active{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
+}
 </style>
 </head>
 <body>
