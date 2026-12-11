@@ -971,3 +971,13 @@ html[data-theme="dark"] .empty-art{
 html[data-theme="dark"] .side-jenny{background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 18%,var(--surface)),var(--surface));
   border-color:color-mix(in srgb,var(--primary) 34%,transparent)}
 html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--primary) 55%,transparent)}
+
+/* ===== 手机滚动稳定（2026-12-11 c） ===== */
+@media (max-width:900px){
+  .shell{height:auto;min-height:100dvh}
+  .main{min-height:100dvh;overflow:visible}
+  .sidebar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:color-mix(in srgb,var(--surface) 97%,transparent)}
+  .scroll,.side-scroll{overscroll-behavior:contain}
+  .side-scroll{-webkit-overflow-scrolling:touch}
+}
