@@ -981,3 +981,17 @@ html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--p
   .scroll,.side-scroll{overscroll-behavior:contain}
   .side-scroll{-webkit-overflow-scrolling:touch}
 }
+
+/* ===== 手机端静态阴影（2026-12-11 d） ===== */
+@media (hover:none){
+  .card{transition:border-color .16s,background-color .16s}
+  .card:hover,.card:active{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
+  .card:hover::after{opacity:0}
+  .card:hover .fav{transform:none;box-shadow:none}
+  .card:hover .card-title{color:var(--text)}
+  .mini{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)}
+}
+@media (max-width:900px){
+  :root{--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.05)}
+  html[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.32),0 6px 16px rgba(0,0,0,.28)}
+}
