@@ -23,8 +23,8 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html 508211a94996d57e34a5c3bef7058555 index.html
-          fetch split-app.css a889ff95f3caf405aa9db9e71add51fc app.css
+          fetch split-index.html bd537ca14963dca9bfc1acd4a69328e1 index.html
+          fetch split-app.css ceeaff9e7a40dd12b276a01cd545ffa6 app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
           fetch split-private.html 64dac517d91feddb3dc06b1d5055bdaf private.html
@@ -34,5 +34,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: mobile scroll stability (css v8)"
+          git commit -m "chore: static card shadows on touch (css v9)"
           git push
