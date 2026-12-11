@@ -246,6 +246,27 @@ html[data-theme="dark"] .kind{border-color:rgba(255,255,255,.10)}
   .wrap{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 }
 
+/* ===== 空状态统一（2026-12-11） ===== */
+.empty{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:58px 22px 62px;border:1px dashed color-mix(in srgb,var(--brand) 26%,var(--line-strong));
+  border-radius:var(--r);
+  background:radial-gradient(420px 220px at 50% 0%,color-mix(in srgb,var(--brand) 9%,transparent),transparent 72%);
+  color:var(--text-2);line-height:1.7;
+}
+.empty::before{
+  content:"";width:68px;height:68px;border-radius:22px;
+  background-color:color-mix(in srgb,var(--brand) 8%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--brand) 24%,var(--line));
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c62b6e' stroke-width='1.8' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.2'/><path d='M15.4 15.4l4.2 4.2'/></svg>");
+  background-repeat:no-repeat;background-position:center;background-size:28px;
+  box-shadow:0 16px 34px -20px color-mix(in srgb,var(--brand) 55%,transparent);
+}
+html[data-theme="dark"] .empty{
+  border-color:rgba(255,255,255,.12);
+  background:radial-gradient(420px 220px at 50% 0%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 72%);
+}
+
 </style>
 </head>
 <body>
