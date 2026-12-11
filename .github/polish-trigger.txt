@@ -1,2 +1,2 @@
-2026-12-11 17:33 CST
-[jpx] private jenny entry aligned
+2026-12-11 17:37 CST
+[jpx] sidebar jenny entry css v7
