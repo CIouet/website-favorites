@@ -341,6 +341,9 @@ html[data-theme="dark"] .jentry{background:linear-gradient(135deg,color-mix(in s
 /* ===== 深色说明文字提亮（2026-12-12 g） ===== */
 html[data-theme="dark"] .foot{color:#95a0b3}
 html[data-theme="dark"] .lock p{color:#c0c8d8}
+
+/* ===== 弹窗下滑关闭（2026-12-12 j） ===== */
+.modal{transition:transform .22s cubic-bezier(.2,.8,.3,1)}
 </style>
 </head>
 <body>
@@ -686,5 +689,26 @@ html[data-theme="dark"] .lock p{color:#c0c8d8}
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(b);}
 function sync(){mk();var on=window.scrollY>520;if(on!==t){t=on;b.classList.toggle('show',on);}}
 window.addEventListener('scroll',sync,{passive:true});window.addEventListener('load',sync);})();
+
+/* ===== 弹窗下滑关闭（2026-12-12 j） ===== */
+(function(){
+  var mk=document.getElementById('mask'); if(!mk) return;
+  var m=mk.querySelector('.modal'); if(!m) return;
+  var y0=0,dy=0,on=false;
+  m.addEventListener('touchstart',function(e){
+    if(m.scrollTop>0||e.touches.length!==1)return;
+    on=true;y0=e.touches[0].clientY;dy=0;m.style.transition='none';
+  },{passive:true});
+  m.addEventListener('touchmove',function(e){
+    if(!on)return;
+    dy=e.touches[0].clientY-y0;
+    if(dy>0)m.style.transform='translateY('+dy+'px)';
+  },{passive:true});
+  m.addEventListener('touchend',function(){
+    if(!on)return;on=false;m.style.transition='';m.style.transform='';
+    if(dy>96){var c=m.querySelector('#mCancel');if(c)c.click();}
+  },{passive:true});
+  m.addEventListener('touchcancel',function(){if(!on)return;on=false;m.style.transition='';m.style.transform='';},{passive:true});
+})();
 </script></body>
 </html>

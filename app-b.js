@@ -2898,3 +2898,24 @@ loadRemoteNotice().then(maybeShowNotice, maybeShowNotice);
   window.addEventListener('scroll',function(){if(!b)sync();else{var on=window.scrollY>520;if(on!==t){t=on;b.classList.toggle('show',on);}}},{passive:true});
   document.addEventListener('DOMContentLoaded',sync);
 })();
+
+/* ===== 弹窗下滑关闭（2026-12-12 j） ===== */
+(function(){
+  var mk=document.getElementById('modalMask'); if(!mk) return;
+  var m=mk.querySelector('.modal'); if(!m) return;
+  var y0=0,dy=0,on=false;
+  m.addEventListener('touchstart',function(e){
+    if(m.scrollTop>0||e.touches.length!==1)return;
+    on=true;y0=e.touches[0].clientY;dy=0;m.style.transition='none';
+  },{passive:true});
+  m.addEventListener('touchmove',function(e){
+    if(!on)return;
+    dy=e.touches[0].clientY-y0;
+    if(dy>0)m.style.transform='translateY('+dy+'px)';
+  },{passive:true});
+  m.addEventListener('touchend',function(){
+    if(!on)return;on=false;m.style.transition='';m.style.transform='';
+    if(dy>96){var c=m.querySelector('#modalCancel');if(c)c.click();}
+  },{passive:true});
+  m.addEventListener('touchcancel',function(){if(!on)return;on=false;m.style.transition='';m.style.transform='';},{passive:true});
+})();
