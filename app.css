@@ -1055,3 +1055,16 @@ html[data-theme="dark"] .side-jenny:hover{border-color:color-mix(in srgb,var(--p
 .to-top.show{opacity:1;transform:none;pointer-events:auto}
 .to-top:active{transform:scale(.96)}
 html[data-theme="dark"] .to-top{box-shadow:0 12px 28px -14px rgba(0,0,0,.7)}
+
+/* ============ 列表视图手机压缩（2026-12-12 c） ============ */
+@media (max-width:560px){
+  .grid.list{gap:5px}
+  .grid.list .card{gap:9px;padding:8px 9px 8px 10px;border-radius:12px}
+  .grid.list .fav{width:28px;height:28px;flex:0 0 28px;border-radius:8px}
+  .grid.list .card-title{font-size:14px}
+  .grid.list .card-foot{padding-right:0;margin-left:auto;gap:0}
+  .grid.list .card-foot .chip,.grid.list .card-foot .time{display:none}
+  .grid.list .card-menu{gap:5px}
+  .grid.list .card-menu .mini{width:27px;height:27px;border-radius:8px}
+  .grid.list .star{width:24px;height:24px;flex:0 0 24px}
+}
