@@ -1068,3 +1068,12 @@ html[data-theme="dark"] .to-top{box-shadow:0 12px 28px -14px rgba(0,0,0,.7)}
   .grid.list .card-menu .mini{width:27px;height:27px;border-radius:8px}
   .grid.list .star{width:24px;height:24px;flex:0 0 24px}
 }
+
+/* ============ 深色小按钮加清晰（2026-12-12 f） ============ */
+html[data-theme="dark"] .mini{
+  background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#bcc5d6;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html[data-theme="dark"] .mini:hover{background:rgba(255,255,255,.11);color:#b9c4ff;border-color:rgba(130,145,255,.45)}
+html[data-theme="dark"] .mini.del:hover{background:rgba(255,110,110,.12);color:#ff9a9a;border-color:rgba(255,110,110,.42)}
+html[data-theme="dark"] .time{color:#8e99ad}
