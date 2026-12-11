@@ -23,16 +23,16 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html 4b6f7a73684b1a134b607f50da5c8085 index.html
-          fetch split-app.css 3a5373fa500e9f6e7e01cea108c944b4 app.css
+          fetch split-index.html c41ae3997fdfde2051630b5633794581 index.html
+          fetch split-app.css bdc0b70354f0bfb6117c6d5fc9804811 app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js 99a11048437cb15a527a8c63eaf09820 app-b.js
-          fetch split-private.html 64725668b7fcd46423cb2a50b22d6519 private.html
+          fetch split-private.html 1e516422707b1da6cb64a423fa9555a7 private.html
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: compact list rows on phones"
+          git commit -m "chore: dark mode small parts + muted text"
           git push
