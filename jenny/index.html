@@ -347,6 +347,14 @@ html[data-theme="dark"] .empty{
   .macts .dl{flex:1;justify-content:center}
 }
 @keyframes sheetUp{from{transform:translateY(14px);opacity:.86}to{transform:translateY(0);opacity:1}}
+
+.to-top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;
+ width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+ background:var(--surface);color:var(--text-2);border:1px solid var(--line);
+ box-shadow:0 10px 24px -12px rgba(80,20,40,.45);opacity:0;transform:translateY(8px);
+ pointer-events:none;transition:opacity .18s,transform .18s;font-size:15px;line-height:1;cursor:pointer}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -626,5 +634,11 @@ function place(){
   sync();}
 place();window.addEventListener('resize',place);window.addEventListener('load',sync);})();
 </script>
-</body>
+<script>
+/* 回到顶部 */
+(function(){var b=null,t=false;function mk(){if(b)return;b=document.createElement('button');b.className='to-top';b.type='button';b.setAttribute('aria-label','回到顶部');b.textContent='↑';
+b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(b);}
+function sync(){mk();var on=window.scrollY>520;if(on!==t){t=on;b.classList.toggle('show',on);}}
+window.addEventListener('scroll',sync,{passive:true});window.addEventListener('load',sync);})();
+</script></body>
 </html>
