@@ -23,8 +23,8 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html 3b95dfe6925e08c881698a3dd943043f index.html
-          fetch split-app.css 1038dc58a634fde16da12fb41147ab87 app.css
+          fetch split-index.html 3411b3d7a611c357cd64e941d9f18dc5 index.html
+          fetch split-app.css 67e54507b295fcb73bf1c287511884c4 app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
           fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
           fetch split-private.html f1f9ec33ca70742beab8b6195dfcf6e9 private.html
@@ -34,5 +34,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: mobile pass (css v5)"
+          git commit -m "chore: empty state pass (css v6)"
           git push
