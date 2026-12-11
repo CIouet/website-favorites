@@ -23,16 +23,16 @@ jobs:
             done
             echo "MD5 FAIL $1"; exit 1
           }
-          fetch split-index.html d6f2bfbc0d1d70e50125604b3ce54f89 index.html
-          fetch split-app.css 4809ba9d66d8b95ff5e8a348bdd45bc8 app.css
+          fetch split-index.html dd7542f48698055a553377bbda62573e index.html
+          fetch split-app.css 08d9639fb87b2abe6c74b669e337db7e app.css
           fetch split-app-a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26 app-a.js
-          fetch split-app-b.js edc682a3d55eba039b6fe74f45a2df0a app-b.js
-          fetch split-private.html 9a32d27782ef51f31455acf2177cb133 private.html
+          fetch split-app-b.js 99a11048437cb15a527a8c63eaf09820 app-b.js
+          fetch split-private.html 64725668b7fcd46423cb2a50b22d6519 private.html
       - name: commit-and-push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "chore: modal bottom sheets on phones"
+          git commit -m "chore: back to top button"
           git push
