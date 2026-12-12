@@ -1,2 +1,2 @@
-2026-12-12 18:01 CST
-[jpx] bigger tap targets
+2026-12-12 18:12 CST
+[jpx] cat row fade
