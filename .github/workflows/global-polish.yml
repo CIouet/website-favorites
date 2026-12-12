@@ -21,8 +21,8 @@ jobs:
             done
             echo "$2 fail $m"; return 1
           }
-          f split-index.html i.html 025217e17ac6ccaa5c8a4a03fc29130d
-          f split-app.css a.css 02313e9e35b4581767ac2e1e1acb73a0
+          f split-index.html i.html 398284a3834d93f3e490ecca2ff61dd6
+          f split-app.css a.css 519ccc04e9c0f739e86ed6e86813768e
           f split-app-a.js a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26
           f split-app-b.js b.js 789fd7a313d63f37e34b78c7460e6a52
           f split-private.html p.html 46050b76163e19ccb43bb541449690a4
@@ -37,5 +37,5 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "site: calm re-render"
+          git commit -m "site: list view host on mobile"
           git push
