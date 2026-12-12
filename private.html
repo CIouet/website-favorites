@@ -361,6 +361,16 @@ html[data-theme="dark"] .lock p{color:#c0c8d8}
   background-repeat:no-repeat;background-position:center;background-size:25px;
   box-shadow:0 14px 30px -18px color-mix(in srgb,var(--brand) 55%,transparent)}
 
+
+/* ===== 空文件夹直接入口（2026-12-12 t） ===== */
+.empty .eh-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.empty .eh-row .eh-clear{margin-top:0}
+.empty .eh-main{border-color:transparent!important;color:#fff!important;
+  background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 70%,#8a5cf6))!important;
+  box-shadow:0 10px 24px -14px color-mix(in srgb,var(--brand) 70%,transparent)}
+.empty .eh-main:active{transform:scale(.985)}
+html[data-theme="dark"] .empty .eh-row .eh-clear{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#dbe2ee}
+html[data-theme="dark"] .empty .eh-row .eh-main{background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 68%,#8a5cf6))!important;border-color:transparent!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -559,9 +569,14 @@ html[data-theme="dark"] .lock p{color:#c0c8d8}
       var hit=(!!q||FILTER!=='全部')&&ITEMS.length>0;
       g.innerHTML='<div class="empty">'+(hit
         ? '<b>没有匹配的资源</b><p>换个关键词，或把分类切回「全部」。清空搜索就能看到全部 '+ITEMS.length+' 个。</p><button class="eh-clear" id="emptyClear">清空搜索</button>'
-        : '<b>这里还空着</b><p>点上面的「上传文件」或「新增」放第一个东西进来。</p>')+'</div>';
+        : '<b>这里还空着</b><p>把第一个链接、笔记或文件放进来，之后就能按分类和关键词找。</p>'
+          +'<div class="eh-row"><button class="eh-clear eh-main" id="emptyAdd">＋ 新增资源</button>'
+          +'<button class="eh-clear" id="emptyUp">⇪ 上传文件</button></div>')+'</div>';
       var clr=$('#emptyClear');
       if(clr)clr.onclick=function(){var qq=$('#q');qq.value='';FILTER='全部';renderChips();render();};
+      var ea=$('#emptyAdd'),eu=$('#emptyUp');
+      if(ea)ea.onclick=function(){var b=$('#add');if(b)b.click();};
+      if(eu)eu.onclick=function(){var b=$('#upload');if(b)b.click();};
       return;
     }
     var grp={},order=[];
