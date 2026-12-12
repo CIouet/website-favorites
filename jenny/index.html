@@ -397,6 +397,17 @@ html[data-theme="dark"] .kind{background:rgba(255,255,255,.035);border-color:rgb
 html[data-theme="dark"] .kind span{color:#c8b3bb}
 /* ===== 切分类不重播入场动画（2026-12-12 calm2） ===== */
 .no-anim .card,.no-anim .kind{animation:none!important}
+/* ===== 手机端说明卡折叠（2026-12-13 fold） ===== */
+.kinds-more{display:none}
+@media (max-width:560px){
+  .kinds[data-fold="1"] .kind:nth-child(n+3){display:none}
+  .kinds-more{
+    display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);color:var(--text-2);
+    font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .kinds-more:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body>
@@ -752,5 +763,21 @@ place();window.addEventListener('resize',place);window.addEventListener('load',s
 b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(b);}
 function sync(){mk();var on=window.scrollY>520;if(on!==t){t=on;b.classList.toggle('show',on);}}
 window.addEventListener('scroll',sync,{passive:true});window.addEventListener('load',sync);})();
-</script></body>
+</script><script id="kind-fold">(function(){
+  function run(){
+    var k=document.querySelector('.kinds'); if(!k||k.children.length<3||k.getAttribute('data-fold')) return;
+    k.setAttribute('data-fold','1');
+    var n=k.children.length-2, b=document.createElement('button');
+    b.type='button'; b.className='kinds-more';
+    b.textContent='展开其余 '+n+' 条分类说明';
+    b.addEventListener('click',function(){
+      var fold=k.getAttribute('data-fold')==='1';
+      k.setAttribute('data-fold',fold?'0':'1');
+      b.textContent=fold?'收起说明':'展开其余 '+n+' 条分类说明';
+    });
+    k.parentNode.insertBefore(b,k.nextSibling);
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();</script>
+</body>
 </html>
