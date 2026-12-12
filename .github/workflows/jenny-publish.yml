@@ -4,7 +4,7 @@ on:
     branches: [main]
 jobs:
   p:
-    if: contains(github.event.head_commit.message, '[jn15]')
+    if: contains(github.event.head_commit.message, '[jn16]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -15,8 +15,7 @@ jobs:
           ok=0
           for i in $(seq 1 25); do
             curl -fsSL -o /tmp/j.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/jenny-page-v16.html?v=$RANDOM" || true
-            echo "try $i $(wc -c < /tmp/j.html 2>/dev/null) $(md5sum /tmp/j.html 2>/dev/null | cut -d' ' -f1)"
-            if [ "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "81b56296446795eef5c42d5c26c1ee56" ]; then ok=1; break; fi
+            if [ "$(md5sum /tmp/j.html | cut -d' ' -f1)" = "2ef31d7400531f76d0687cd4cce49019" ]; then ok=1; break; fi
             sleep 4
           done
           test "$ok" = "1"
@@ -27,5 +26,5 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           git add jenny/index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "jenny: calm category switch"
+          git commit -m "jenny: fold kind cards on mobile"
           git push
