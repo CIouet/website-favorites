@@ -510,6 +510,14 @@ html[data-theme="dark"] .kind span{color:#c8b3bb}
     Galath:['#10b981','#047857'],Allie:['#38bdf8','#0369a1'],'动画替换':['#f472b6','#9d174d'],
     '资源包':['#64748b','#334155'],'其他':['#a3a3a3','#525252']};
   var FILTER='全部', SHOWN=60, CUR=null, SORT='name', ONLY_ANIM=false, ATTR='全部';
+  var FKEY='jn.f1';
+  function saveF(){try{localStorage.setItem(FKEY,JSON.stringify({f:FILTER,s:SORT,a:ONLY_ANIM,r:ATTR}))}catch(e){}}
+  function loadF(){try{var o=JSON.parse(localStorage.getItem(FKEY)||'{}')||{};
+    if(typeof o.f==='string'&&o.f)FILTER=o.f;
+    if(o.s==='size')SORT='size';
+    if(o.a===true)ONLY_ANIM=true;
+    if(typeof o.r==='string'&&o.r)ATTR=o.r;
+  }catch(e){}}
   function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1700)}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function kb(n){if(!n)return '0 B';if(n<1048576)return (n/1024).toFixed(0)+' KB';return (n/1048576).toFixed(1)+' MB'}
@@ -657,18 +665,18 @@ html[data-theme="dark"] .kind span{color:#c8b3bb}
     var b=e.target.closest('.chip[data-r]');if(!b)return;
     var k=b.getAttribute('data-r');
     ATTR=(ATTR===k?'全部':k);
-    SHOWN=60;chips();render();
+    SHOWN=60;saveF();chips();render();
   });
   $('#toggles').addEventListener('click',function(e){
     var b=e.target.closest('.chip');if(!b)return;
     var t=b.getAttribute('data-t');
     if(t==='sort'){SORT=(SORT==='size'?'name':'size');}
     else if(t==='anim'){ONLY_ANIM=!ONLY_ANIM;}
-    SHOWN=60;chips();render();
+    SHOWN=60;saveF();chips();render();
   });
   $('#chips').addEventListener('click',function(e){
     var b=e.target.closest('.chip');if(!b)return;
-    FILTER=b.getAttribute('data-k');ATTR='全部';SHOWN=60;chips();render();
+    FILTER=b.getAttribute('data-k');ATTR='全部';SHOWN=60;saveF();chips();render();
   });
   $('#grid').addEventListener('click',function(e){
     var b=e.target.closest('[data-detail]');
@@ -713,7 +721,12 @@ html[data-theme="dark"] .kind span{color:#c8b3bb}
       try{localStorage.setItem('jn-theme',n)}catch(e){}
     };
   })();
-  chips();render();
+  loadF();chips();
+  try{
+    var alive=[].slice.call(document.querySelectorAll('#chips .chip')).some(function(b){return b.getAttribute('data-k')===FILTER});
+    if(!alive){FILTER='全部';ATTR='全部';}
+  }catch(e){}
+  render();
 })();
 </script>
 <script>
