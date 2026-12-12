@@ -1083,3 +1083,16 @@ html[data-theme="dark"] .seg{border-color:rgba(255,255,255,.10);background:rgba(
 html[data-theme="dark"] .seg button{color:#a4aec0}
 html[data-theme="dark"] .seg button:hover{color:#e6ebf5}
 html[data-theme="dark"] .seg button.on{color:#cdd6ff;background:rgba(126,137,255,.18)}
+
+/* ===== 手机端小按钮触达（2026-12-12 r） ===== */
+@media (max-width:560px){
+  .star{width:32px;height:32px;flex:0 0 32px;border-radius:10px}
+  .star svg{width:16px;height:16px}
+  .card-menu{gap:6px}
+  .card-menu .mini{width:32px;height:32px;border-radius:10px}
+  .mini svg{width:15px;height:15px}
+  .card-menu .mini + .mini{margin-left:0}
+}
+html[data-view="mobile"] .star{width:32px;height:32px;flex:0 0 32px}
+html[data-view="mobile"] .card-menu{gap:6px}
+html[data-view="mobile"] .card-menu .mini{width:32px;height:32px}
