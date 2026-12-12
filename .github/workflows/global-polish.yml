@@ -21,10 +21,10 @@ jobs:
             done
             echo "$2 fail $m"; return 1
           }
-          f split-index.html i.html c7d5f0e6f6b973c648b1b6dae6c1364e
-          f split-app.css a.css 2438e86b39cf2339b697975c699af0f8
+          f split-index.html i.html 22051b91389be94aa7c35e60ab271bbe
+          f split-app.css a.css 7e3b7c90c9bb97346bcb3a5efa1d6129
           f split-app-a.js a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26
-          f split-app-b.js b.js 2e31ea1c03d00c44bb61229bc5f145ac
+          f split-app-b.js b.js ffbdee0fbe8bbc658a6824306e2916b4
           f split-private.html p.html a5655f4f87052f62f30e70ab8df23b4d
           cp /tmp/i.html index.html
           cp /tmp/a.css app.css
@@ -37,5 +37,5 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "site: bigger tap targets"
+          git commit -m "site: cat row fade"
           git push
