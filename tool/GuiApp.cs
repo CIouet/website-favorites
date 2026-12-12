@@ -392,7 +392,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.1";
+        Text = "GitHub 工具箱 v12.2";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -617,7 +617,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.1", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.2", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1172,11 +1172,11 @@ class MainForm : Form
                 EndAction(null);
                 return;
             }
-            if ((DateTime.Now - startedAt).TotalSeconds > 100)
+            if ((DateTime.Now - startedAt).TotalSeconds > 180)
             {
                 try { running.Kill(); } catch { }
                 ReadRunLog();
-                EndAction("超过 100 秒还没结束，已强制停止。");
+                EndAction("超过 180 秒还没结束，已强制停止。");
             }
         }
         catch (Exception ex)
