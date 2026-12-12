@@ -1096,3 +1096,16 @@ html[data-theme="dark"] .seg button.on{color:#cdd6ff;background:rgba(126,137,255
 html[data-view="mobile"] .star{width:32px;height:32px;flex:0 0 32px}
 html[data-view="mobile"] .card-menu{gap:6px}
 html[data-view="mobile"] .card-menu .mini{width:32px;height:32px}
+
+/* ===== 分类行右侧渐隐提示（2026-12-12 s） ===== */
+@media (max-width:900px){
+  .side-scroll{scroll-padding-right:26px}
+  .side-scroll.fade-r{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+  }
+}
+html[data-view="mobile"] .side-scroll.fade-r{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
+}

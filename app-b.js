@@ -2919,3 +2919,16 @@ loadRemoteNotice().then(maybeShowNotice, maybeShowNotice);
   },{passive:true});
   m.addEventListener('touchcancel',function(){if(!on)return;on=false;m.style.transition='';m.style.transform='';},{passive:true});
 })();
+
+/* ===== 分类行右侧渐隐（2026-12-12 s） ===== */
+(function(){
+  var sc=document.getElementById('catList');
+  if(!sc) return;
+  function upd(){
+    var more=sc.scrollWidth-sc.clientWidth-sc.scrollLeft>6;
+    sc.classList.toggle('fade-r', more && sc.scrollWidth>sc.clientWidth+4);
+  }
+  sc.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  setTimeout(upd,60);setTimeout(upd,400);
+})();
