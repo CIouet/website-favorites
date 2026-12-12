@@ -4,7 +4,7 @@ on:
     branches: [main]
 jobs:
   b:
-    if: contains(github.event.head_commit.message, '[tb2]')
+    if: contains(github.event.head_commit.message, '[tb3]')
     runs-on: windows-latest
     permissions:
       contents: write
@@ -55,4 +55,4 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           rm -rf tool/dl tool/aria2.zip tool/toolbox-dl.zip || true
           git add -A tool || true
-          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'tool: build v12.1 artifact' && git push && echo pushed; fi
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'tool: build v12.2 artifact' && git push && echo pushed; fi
