@@ -1077,3 +1077,9 @@ html[data-theme="dark"] .mini{
 html[data-theme="dark"] .mini:hover{background:rgba(255,255,255,.11);color:#b9c4ff;border-color:rgba(130,145,255,.45)}
 html[data-theme="dark"] .mini.del:hover{background:rgba(255,110,110,.12);color:#ff9a9a;border-color:rgba(255,110,110,.42)}
 html[data-theme="dark"] .time{color:#8e99ad}
+
+/* ===== 深色排序/视图切换提亮（2026-12-12 p） ===== */
+html[data-theme="dark"] .seg{border-color:rgba(255,255,255,.10);background:rgba(255,255,255,.03)}
+html[data-theme="dark"] .seg button{color:#a4aec0}
+html[data-theme="dark"] .seg button:hover{color:#e6ebf5}
+html[data-theme="dark"] .seg button.on{color:#cdd6ff;background:rgba(126,137,255,.18)}
