@@ -1,2 +1,2 @@
-2026-12-13 00:07 CST
-[jn16] fold kind cards
+2026-12-13 01:53 CST
+[jpx] list view host on mobile
