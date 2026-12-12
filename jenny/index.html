@@ -385,6 +385,9 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
 /* ===== 搜索命中计数（2026-12-12 l） ===== */
 .hits{font-size:12px;color:var(--text-3);margin:-6px 2px 10px;line-height:1.5}
 .hits b{color:var(--text);font-weight:650}
+
+/* 搜索后滚到列表时别被吸顶工具栏挡住（2026-12-12 o） */
+#grid{scroll-margin-top:130px}
 </style>
 </head>
 <body>
@@ -628,7 +631,21 @@ html[data-theme="dark"] .ico{background:#241a1f;border-color:rgba(255,255,255,.1
   }
   function closeDetail(){$('#mask').classList.remove('on');CUR=null}
 
-  $('#q').addEventListener('input',function(){SHOWN=60;render()});
+  /* 搜索后把列表带进视野（2026-12-12 o） */
+  var qTimer=null;
+  function jumpToGrid(){
+    var g=$('#grid'); if(!g) return;
+    var q=($('#q').value||'').trim();
+    if(!q) return;
+    var r=g.getBoundingClientRect();
+    if(r.top>window.innerHeight*0.55){
+      try{g.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){g.scrollIntoView(true);}
+    }
+  }
+  $('#q').addEventListener('input',function(){
+    SHOWN=60;render();
+    clearTimeout(qTimer);qTimer=setTimeout(jumpToGrid,220);
+  });
   $('#roles').addEventListener('click',function(e){
     var b=e.target.closest('.chip[data-r]');if(!b)return;
     var k=b.getAttribute('data-r');
