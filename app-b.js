@@ -503,6 +503,7 @@ function renderCats(){
   var box = $("#catList");
   var list = liveCats();
   var html = "";
+  html += '<button class="cat cat-new" type="button" title="新建分类"><span class="cat-name">＋ 新建</span></button>';
   html += catRow("all", "全部收藏", "#4f63e8", false);
   html += catRow(UNCAT_ID, "未分类", "#94a3b8", false);
   list.forEach(function(c){ html += catRow(c.id, c.name, c.color, true); });
@@ -513,6 +514,12 @@ function renderCats(){
 
   $$(".cat").forEach(function(el){
     el.addEventListener("click", function(e){
+      if(el.classList.contains("cat-new")){
+        e.stopPropagation();
+        var nb=document.getElementById("btnNewCat");
+        if(nb) nb.click();
+        return;
+      }
       if(e.target.closest(".cat-more")) return;
       if(el.getAttribute("data-share")){
         ui.catId = shareCatId(el.getAttribute("data-share"));

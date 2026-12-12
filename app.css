@@ -1109,3 +1109,13 @@ html[data-view="mobile"] .side-scroll.fade-r{
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
   mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);
 }
+
+/* ===== 手机端分类行补“新建分类”（2026-12-12 mkcat） ===== */
+.cat-new{display:none}
+@media (max-width:900px){
+  .cat-new{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    border-style:dashed;color:var(--text-2);background:transparent}
+  .cat-new .cat-name{font-weight:600}
+}
+html[data-view="mobile"] .cat-new{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  border-style:dashed;color:var(--text-2);background:transparent}
