@@ -156,17 +156,55 @@ function Invoke-Restore {
   if (-not $DryRun) { Write-Host '  浏览器可能还要关掉重开一次。' -ForegroundColor DarkGray }
 }
 
+# ---------------------------------------------------------------- 动态 IP（DoH）
+$script:DohCache = @{}
+function Get-DohIPs {
+  param([string]$Domain)
+  if ($script:DohCache.ContainsKey($Domain)) { return $script:DohCache[$Domain] }
+  try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
+  $out = New-Object System.Collections.Generic.List[string]
+  $providers = @(
+    @{ u = ('https://1.1.1.1/dns-query?name={0}&type=A' -f $Domain); h = @{ accept = 'application/dns-json' } },
+    @{ u = ('https://dns.alidns.com/resolve?name={0}&type=A' -f $Domain); h = @{} },
+    @{ u = ('https://doh.pub/dns-query?name={0}&type=A' -f $Domain); h = @{ accept = 'application/dns-json' } }
+  )
+  foreach ($p in $providers) {
+    try {
+      $r = Invoke-RestMethod -Uri $p.u -Headers $p.h -TimeoutSec 3
+      if ($r.Answer) {
+        foreach ($a in @($r.Answer)) {
+          if (($a.type -eq 1 -or $a.type -eq '1' -or $a.type -eq 'A') -and $a.data) { $out.Add([string]$a.data) }
+        }
+      }
+    } catch { }
+  }
+  $script:DohCache[$Domain] = @($out | Sort-Object -Unique)
+  return $script:DohCache[$Domain]
+}
+
 function Invoke-Apply {
   $lines = Read-HostsLines
   $clean = Remove-ManagedLines $lines
 
   Write-Host ''
+  Write-Host '  正在解析各域名当前 IP……' -ForegroundColor DarkGray
+  $pool = @{}
+  foreach ($domain in $targets.Keys) {
+    $dyn = @(Get-DohIPs -Domain $domain)
+    if ($dyn.Count -gt 0) {
+      $all = @(@($targets[$domain]) + $dyn | Sort-Object -Unique)
+      $pool[$domain] = $all
+      Write-Host ('  DNS {0,-36} {1} 个候选（含现网 {2} 个）' -f $domain, $all.Count, $dyn.Count) -ForegroundColor DarkGray
+    } else {
+      $pool[$domain] = @($targets[$domain])
+    }
+  }
   Write-Host '  正在测速（每个候选 IP 试 0.9 秒，请稍等）……' -ForegroundColor DarkGray
   $chosen = [ordered]@{}
   $ipCache = @{}
   foreach ($domain in $targets.Keys) {
     $cand = @()
-    foreach ($ip in $targets[$domain]) {
+    foreach ($ip in $pool[$domain]) {
       if ($ipCache.ContainsKey($ip)) { $ms = $ipCache[$ip] }
       else { $ms = Test-Tcp -IP $ip; $ipCache[$ip] = $ms }
       if ($ms -ge 0) { $cand += @{ ip = $ip; ms = $ms } }
@@ -188,6 +226,7 @@ function Invoke-Apply {
   if ($chosen.Count -eq 0) {
     Write-Host ''
     Write-Host '  一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，hosts 方案无效。' -ForegroundColor Red
+    Write-Host '  可以改用代理：菜单里选「开本地代理」，填你代理软件的端口。' -ForegroundColor Yellow
     return
   }
 
