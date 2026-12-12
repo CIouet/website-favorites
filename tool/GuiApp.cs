@@ -392,7 +392,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.3";
+        Text = "GitHub 工具箱 v12.4";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -406,8 +406,8 @@ class MainForm : Form
 
         try
         {
-            try { script = Payload.ScriptPath(); }
-            catch (Exception ex) { Program.WriteCrash("unpack", ex); MessageBox.Show("解包失败：" + ex.Message); }
+            // 解包放到窗口画出来之后再做：先让界面秒开，再准备脚本
+
 
             // 窗口和任务栏用 exe 内嵌的新图标（不依赖系统缓存）
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); }
@@ -418,6 +418,7 @@ class MainForm : Form
             InitPoll();
             InitAuto();
             InitPulse();
+            if (btnAccel != null) btnAccel.Enabled = false;
             RefreshStatus();
             LogReady();
         }
@@ -427,6 +428,41 @@ class MainForm : Form
             MessageBox.Show("界面初始化失败：" + ex.Message + "\r\n\r\n详细信息：" + Program.CrashLogPath(),
                 "GitHub 工具箱", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    bool preparing;
+    void PreparePayload()
+    {
+        if (preparing) return;
+        preparing = true;
+        Log("· 正在解包内置脚本（第一次启动会慢一两秒，之后就走缓存）……");
+        Thread th = new Thread(delegate()
+        {
+            Exception fail = null;
+            string path = null;
+            try { path = Payload.ScriptPath(); }
+            catch (Exception ex) { fail = ex; }
+            try
+            {
+                BeginInvoke(new Action(delegate
+                {
+                    preparing = false;
+                    if (fail != null)
+                    {
+                        Program.WriteCrash("unpack", fail);
+                        Log("[失败] 解包出错：" + fail.Message);
+                        if (btnAccel != null) btnAccel.Enabled = true;
+                        return;
+                    }
+                    script = path;
+                    if (btnAccel != null) btnAccel.Enabled = !busy;
+                    Log("· 脚本就绪：" + path);
+                }));
+            }
+            catch { }
+        });
+        th.IsBackground = true;
+        th.Start();
     }
 
     bool LoadTrayPref()
@@ -549,6 +585,7 @@ class MainForm : Form
     {
         base.OnShown(e);
         StartIntro();
+        PreparePayload();
     }
 
     void StartIntro()
@@ -617,7 +654,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.3", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.4", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1117,7 +1154,7 @@ class MainForm : Form
     void RunAction(string action, string label)
     {
         if (busy) return;
-        if (script == null) return;
+        if (script == null) { Log("· 脚本还在解包，稍等一下再点。"); return; }
         if (!Program.IsAdmin() && (action == "accel" || action == "restore"))
             Log("· 当前不是管理员权限，系统会弹一次授权窗口，点“是”即可；结束后点“刷新状态”。");
 
@@ -1256,6 +1293,7 @@ class MainForm : Form
         Log("· hosts：" + hosts);
         Log("· 只写 # gh-accel 段，不碰你自己加的行；定时自检" + (autoOn ? "已开（" + AutoMinutes + " 分钟）" : "未开") + "。");
         Log("· 点「加速 GitHub」开始，结束后这里会列出每个域名的测速结果。");
+        Log("· 窗口先画出来、脚本后台解包：如果按钮先是灰的，等一两秒就会变亮。");
     }
 
     void Log(string line)
