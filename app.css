@@ -1122,3 +1122,12 @@ html[data-view="mobile"] .cat-new{display:inline-flex;align-items:center;justify
 
 /* ===== 二次渲染不再整片重播入场动画（2026-12-12 calm） ===== */
 .grid.no-anim .card,.grid.no-anim .empty{animation:none}
+/* ===== 列表视图手机端补域名（2026-12-13 listhost） ===== */
+@media (max-width:560px){
+  .grid.list .card-main{min-width:0}
+  .grid.list .card-host{
+    display:block;margin-top:1px;font-size:11.5px;line-height:1.35;color:var(--text-3);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .grid.list .card{min-height:50px}
+}
