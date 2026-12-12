@@ -81,7 +81,7 @@ function Test-Tcp {
 }
 
 function Test-Tls {
-  param([string]$IP, [string]$HostName, [int]$Wait = 900)
+  param([string]$IP, [string]$HostName, [int]$Wait = 2600)
   $client = New-Object System.Net.Sockets.TcpClient
   try {
     $watch = [Diagnostics.Stopwatch]::StartNew()
@@ -250,10 +250,28 @@ function Invoke-Apply {
   }
 
   if ($chosen.Count -eq 0) {
-    Write-Host ''
-    Write-Host '  一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，hosts 方案无效。' -ForegroundColor Red
-    Write-Host '  可以改用代理：菜单里选「开本地代理」，填你代理软件的端口。' -ForegroundColor Yellow
-    return
+    $fb = [ordered]@{}
+    foreach ($domain in $targets.Keys) {
+      $best = $null
+      foreach ($ip in $pool[$domain]) {
+        if (-not $ipCache.ContainsKey($ip)) { $ipCache[$ip] = Test-Tcp -IP $ip }
+        $ms = $ipCache[$ip]
+        if ($ms -lt 0) { continue }
+        if ($null -eq $best -or $ms -lt $best.ms) { $best = @{ ip = $ip; ms = $ms } }
+      }
+      if ($best) { $fb[$domain] = $best }
+    }
+    if ($fb.Count -gt 0) {
+      Write-Host ''
+      Write-Host '  没有任何域名通过 TLS 校验（多为 SNI 被重置，或线路慢到 2.6 秒还没握手完）。' -ForegroundColor Yellow
+      Write-Host ('  改用旧策略：能 TCP 连上就写。先写入 {0} 条，再复核一次。' -f $fb.Count) -ForegroundColor Yellow
+      $chosen = $fb
+    } else {
+      Write-Host ''
+      Write-Host '  一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，hosts 方案无效。' -ForegroundColor Red
+      Write-Host '  可以改用代理：菜单里选「开本地代理」，填你代理软件的端口。' -ForegroundColor Yellow
+      return
+    }
   }
 
   $block = New-Object System.Collections.Generic.List[string]
@@ -302,7 +320,7 @@ function Invoke-Apply {
     $probe = $null
     try {
       [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-      $probe = Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop
+      $probe = Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 30 -UseBasicParsing -ErrorAction Stop
     } catch { $probe = $null }
     if ($null -ne $probe) {
       Write-Host ('  复核通过：HTTP {0}，GitHub 现在可以打开。' -f [int]$probe.StatusCode) -ForegroundColor Green
@@ -327,7 +345,7 @@ function Invoke-Apply {
         Write-HostsLines $m2.ToArray()
         & ipconfig /flushdns | Out-Null
         Start-Sleep -Milliseconds 400
-        try { Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop | Out-Null; $ok2 = $true } catch { $ok2 = $false }
+        try { Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 30 -UseBasicParsing -ErrorAction Stop | Out-Null; $ok2 = $true } catch { $ok2 = $false }
         if ($ok2) { Write-Host ("  已切到备用 IP：$ip" ) -ForegroundColor Green; break }
       }
       if (-not $ok2) { Write-Host '  备用 IP 也不行：这条线路可能整段被拦，建议改用下载代理线路。' -ForegroundColor Red }
