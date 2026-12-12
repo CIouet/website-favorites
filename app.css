@@ -1119,3 +1119,6 @@ html[data-view="mobile"] .side-scroll.fade-r{
 }
 html[data-view="mobile"] .cat-new{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
   border-style:dashed;color:var(--text-2);background:transparent}
+
+/* ===== 二次渲染不再整片重播入场动画（2026-12-12 calm） ===== */
+.grid.no-anim .card,.grid.no-anim .empty{animation:none}

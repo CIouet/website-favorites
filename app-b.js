@@ -622,9 +622,11 @@ function renderHead(){
   if(n !== total && !ui.q) text += " · 共 " + total;
   $("#headCount").textContent = text;
 }
+var _firstRender = true;
 function renderList(){
   var box = $("#grid");
-  box.className = "grid" + (ui.view==="list" ? " list" : "");
+  box.className = "grid" + (ui.view==="list" ? " list" : "") + (_firstRender ? "" : " no-anim");
+  _firstRender = false;
   var list = currentList();
   var sf = currentSharedFolder();
   if(!list.length){
