@@ -1,0 +1,38 @@
+name: pscheck2
+on:
+  push:
+    branches: [main]
+jobs:
+  c:
+    if: contains(github.event.head_commit.message, '[pck2]')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: parse payload
+        shell: pwsh
+        run: |
+          $u = 'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/toolsrc/v13/payload_gui.ps1?v=' + [guid]::NewGuid().ToString()
+          & curl.exe -sS -L --ipv4 $u -o payload_gui.ps1
+          $lines = @('size=' + (Get-Item payload_gui.ps1).Length)
+          $tokens = $null
+          $errs = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path payload_gui.ps1).Path, [ref]$tokens, [ref]$errs)
+          if ($errs -and $errs.Count -gt 0) {
+            $lines += 'RESULT: ERRORS'
+            foreach ($e in $errs) { $lines += ('line ' + $e.Extent.StartLineNumber + ': ' + $e.Message) }
+          } else {
+            $lines += 'RESULT: PARSE OK'
+            $lines += ('functions=' + @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true)).Count)
+          }
+          $lines | Out-File -Encoding utf8 ci-pscheck.txt
+      - name: commit result
+        if: always()
+        shell: bash
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          rm -f payload_gui.ps1
+          git add ci-pscheck.txt || true
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'ci: pscheck result' && git push && echo pushed; fi
