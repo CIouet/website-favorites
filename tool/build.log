@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261213081924
+Start time: 20261213082158
 Username: runnervm97w80\runneradmin
 RunAs User: runnervm97w80\runneradmin
 Configuration Name: 
 Machine: runnervm97w80 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\de8fb1b0-e0cb-41b6-9cf9-9c6e9c673127.ps1'
-Process ID: 8752
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\a04795d9-f552-4697-aecf-b0c7aecad59c.ps1'
+Process ID: 5664
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -18,7 +18,7 @@ SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
 
-get site/toolsrc/v13/GuiApp.cs size=59436
+get site/toolsrc/v13/GuiApp.cs size=59514
 
 get site/toolsrc/v13/RouteForm.cs size=28703
 
@@ -27,16 +27,11 @@ get site/toolsrc/v13/payload_gui.ps1 size=31332
 get site/toolsrc/v13/icon.ico size=121341
 PS PARSE OK
 
-csc exit=1
-tool\GuiApp.cs(1657,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
+csc exit=0
+tool\GuiApp.cs(1658,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
 c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
-tool\GuiApp.cs(77,9): error CS0103: The name 'autoAccel' does not exist in the current context
-tool\GuiApp.cs(81,33): error CS0103: The name 'autoAccel' does not exist in the current context
-tool\GuiApp.cs(82,35): error CS0103: The name 'autoRestore' does not exist in the current context
-tool\GuiApp.cs(1213,29): error CS0122: 'Program.RelaunchElevated()' is inaccessible due to its protection level
-tool\GuiApp.cs(52,17): (Location of symbol related to previous error)
-exe size=5864448
+exe size=5866496
 **********************
 PowerShell transcript end
-End time: 20261213081930
+End time: 20261213082204
 **********************

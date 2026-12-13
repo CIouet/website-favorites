@@ -35,6 +35,9 @@ static class Program
         }
     }
 
+    public static bool autoAccel;
+    public static bool autoRestore;
+
     public static bool IsAdmin()
     {
         if (Environment.OSVersion.Platform != PlatformID.Win32NT) return true;
@@ -54,7 +57,7 @@ static class Program
         return RelaunchElevated("");
     }
 
-    static bool RelaunchElevated(string extra)
+    public static bool RelaunchElevated(string extra)
     {
         try
         {
@@ -78,8 +81,8 @@ static class Program
         foreach (string a in args)
         {
             if (a == "--elevated") elevated = true;
-            if (a == "--accel") autoAccel = true;
-            if (a == "--restore") autoRestore = true;
+            if (a == "--accel") Program.autoAccel = true;
+            if (a == "--restore") Program.autoRestore = true;
         }
 
         // 用管理员身份跑：加速 hosts 需要；用户拒绝时继续以普通权限启动
@@ -419,8 +422,6 @@ class MainForm : Form
     double headPhase;
     bool accelActive, pulseBright;
     bool busy;
-    static bool autoAccel;
-    static bool autoRestore;
     string lastActionKind;
     bool dragging;
     Point dragStart, winStart;
@@ -498,11 +499,11 @@ class MainForm : Form
                     script = path;
                     if (btnAccel != null) btnAccel.Enabled = !busy;
                     Log("· 脚本就绪：" + path);
-                    if (autoAccel || autoRestore)
+                    if (Program.autoAccel || Program.autoRestore)
                     {
-                        bool accel = autoAccel;
-                        autoAccel = false;
-                        autoRestore = false;
+                        bool accel = Program.autoAccel;
+                        Program.autoAccel = false;
+                        Program.autoRestore = false;
                         RunAction(accel ? "accel" : "restore", accel ? "加速 GitHub" : "还原 hosts");
                     }
                 }));

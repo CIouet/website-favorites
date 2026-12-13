@@ -1,7 +1,2 @@
-tool\GuiApp.cs(1657,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
+tool\GuiApp.cs(1658,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
 c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
-tool\GuiApp.cs(77,9): error CS0103: The name 'autoAccel' does not exist in the current context
-tool\GuiApp.cs(81,33): error CS0103: The name 'autoAccel' does not exist in the current context
-tool\GuiApp.cs(82,35): error CS0103: The name 'autoRestore' does not exist in the current context
-tool\GuiApp.cs(1213,29): error CS0122: 'Program.RelaunchElevated()' is inaccessible due to its protection level
-tool\GuiApp.cs(52,17): (Location of symbol related to previous error)
