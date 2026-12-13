@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261213121700
+Start time: 20261213124555
 Username: runnervm97w80\runneradmin
 RunAs User: runnervm97w80\runneradmin
 Configuration Name: 
 Machine: runnervm97w80 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\2d60ad26-0001-459d-b476-6ce15f178614.ps1'
-Process ID: 8824
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\7831eda7-1274-4607-b118-1ec132b748fc.ps1'
+Process ID: 1200
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -22,7 +22,7 @@ get site/toolsrc/v13/GuiApp.cs size=60980
 
 get site/toolsrc/v13/RouteForm.cs size=28703
 
-get site/toolsrc/v13/payload_gui.ps1 size=36011
+get site/toolsrc/v13/payload_gui.ps1 size=36266
 
 get site/toolsrc/v13/icon.ico size=121341
 PS PARSE OK
@@ -30,8 +30,8 @@ PS PARSE OK
 csc exit=0
 tool\GuiApp.cs(1685,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
 c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
-exe size=5871616
+exe size=5872128
 **********************
 PowerShell transcript end
-End time: 20261213121708
+End time: 20261213124603
 **********************

@@ -440,6 +440,11 @@ function Invoke-Apply {
     $list = @()
     foreach ($ip in @($dyn | Select-Object -First 3)) { if ($list -notcontains $ip) { $list += $ip } }
     foreach ($ip in @($targets[$domain])) { if ($list.Count -ge 5) { break }; if ($list -notcontains $ip) { $list += $ip } }
+    # v12.13：api.github.com 优先用公认稳定节点，避免选到只回证书、后端不响应的边缘 IP
+    if ($domain -eq 'api.github.com') {
+      $pin = '20.205.243.168'
+      $list = @($pin) + @($list | Where-Object { $_ -ne $pin })
+    }
     $pool[$domain] = $list
   }
 
