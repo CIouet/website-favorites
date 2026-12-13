@@ -434,7 +434,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.6";
+        Text = "GitHub 工具箱 v12.7";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -703,7 +703,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.6", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.7", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1239,15 +1239,18 @@ class MainForm : Form
             try { if (File.Exists(runLogPath)) File.Delete(runLogPath); } catch { }
             runLogPos = 0;
 
-            // 子进程自己把输出写进 run.log（不走管道，避免复杂的东西）
-            string psCmd = "& '" + script.Replace("'", "''") + "' -Action " + action + extra + " -NoPause" +
-                           " *>&1 | Out-File -Encoding UTF8 '" + runLogPath.Replace("'", "''") + "'";
+            // v12.7：改用 cmd 包装 + -File，输出走 cmd 重定向
+            // 旧写法 -Command "& 'xxx.ps1' ... *>&1 | Out-File" 在某些机器上会让 powershell.exe 直接崩掉（弹「已停止工作」）
+            string workDir = Path.GetDirectoryName(script);
+            string cmdPath = Path.Combine(workDir, "run-" + action + ".cmd");
+            string body = "@echo off\r\nchcp 65001 >nul\r\n\"" + exe + "\" -NoProfile -ExecutionPolicy Bypass -File \"" +
+                          script + "\" -Action " + action + extra + " -NoPause >> \"" + runLogPath + "\" 2>&1\r\n";
+            File.WriteAllText(cmdPath, body, Encoding.Default);
 
-            ProcessStartInfo psi = new ProcessStartInfo(exe,
-                "-NoProfile -ExecutionPolicy Bypass -Command \"" + psCmd + "\"");
+            ProcessStartInfo psi = new ProcessStartInfo("cmd.exe", "/c \"" + cmdPath + "\"");
             psi.UseShellExecute = false;
             psi.CreateNoWindow = true;
-            psi.WorkingDirectory = Path.GetDirectoryName(script);
+            psi.WorkingDirectory = workDir;
 
             running = new Process();
             running.StartInfo = psi;
