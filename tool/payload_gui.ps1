@@ -80,8 +80,61 @@ function Test-Tcp {
   }
 }
 
+
+# ---------------------------------------------------------------- TLS 探测（C# 实现）
+# PowerShell 里用脚本块当 SSL 回调，在握手线程上会被调用，某些机器上直接把 powershell.exe 崩掉
+# （现象：跑着跑着弹「powershell 已停止工作」）。放到 C# 里用真委托，就不会碰这个问题。
+$script:HaveCsProbe = $false
+try {
+  $csCode = @'
+using System;
+using System.Diagnostics;
+using System.Net.Security;
+using System.Net.Sockets;
+using System.Text;
+
+public static class GhTlsProbe {
+    public static int Probe(string ip, string hostName, int waitMs) {
+        var sw = Stopwatch.StartNew();
+        TcpClient c = new TcpClient();
+        try {
+            IAsyncResult ar = c.BeginConnect(ip, 443, null, null);
+            if (!ar.AsyncWaitHandle.WaitOne(waitMs, false)) return -1;
+            c.EndConnect(ar);
+            SslStream ssl = new SslStream(c.GetStream(), false, delegate { return true; });
+            try {
+                IAsyncResult a2 = ssl.BeginAuthenticateAsClient(hostName, null, (SslProtocols)4032, false, null, null);
+                if (!a2.AsyncWaitHandle.WaitOne(waitMs, false)) return -1;
+                ssl.EndAuthenticateAsClient(a2);
+                ssl.ReadTimeout = 900;
+                ssl.WriteTimeout = 900;
+                byte[] req = Encoding.ASCII.GetBytes("HEAD / HTTP/1.1\r\nHost: " + hostName + "\r\nUser-Agent: GitHubToolbox\r\nConnection: close\r\n\r\n");
+                ssl.Write(req, 0, req.Length);
+                byte[] buf = new byte[64];
+                int n = 0;
+                try { n = ssl.Read(buf, 0, buf.Length); } catch { }
+                sw.Stop();
+                if (n <= 0) return -1;
+                string line = Encoding.ASCII.GetString(buf, 0, n);
+                if (line.IndexOf("HTTP/1.") < 0) return -1;
+                return (int)sw.ElapsedMilliseconds;
+            } finally { try { ssl.Dispose(); } catch { } }
+        } catch { return -1; }
+        finally { try { c.Close(); } catch { } }
+    }
+}
+'@
+  Add-Type -TypeDefinition $csCode -ErrorAction Stop | Out-Null
+  $script:HaveCsProbe = $true
+} catch {
+  $script:HaveCsProbe = $false
+}
+
 function Test-Tls {
   param([string]$IP, [string]$HostName, [int]$Wait = 2600)
+  if ($script:HaveCsProbe) {
+    try { return [GhTlsProbe]::Probe($IP, $HostName, $Wait) } catch { return -1 }
+  }
   $client = New-Object System.Net.Sockets.TcpClient
   try {
     $watch = [Diagnostics.Stopwatch]::StartNew()
@@ -447,6 +500,29 @@ function Invoke-Apply {
       Write-Host ('  {0,-34} -> {1,-16} {2} ms' -f $domain, $pick.ip, $pick.ms) -ForegroundColor Gray
     } else {
       Write-Host ('  {0,-34} -> 试了 {1} 个 IP 都没握手成功' -f $domain, $tries) -ForegroundColor Yellow
+    }
+  }
+
+  if ($chosen.Count -eq 0) {
+    Write-Host ''
+    Write-Host '  所有域名都没通过 TLS 握手，但 TCP 能连上 443。' -ForegroundColor Yellow
+    Write-Host '  两种可能：① 线路按 SNI 重置 TLS（这种情况 hosts 永远无效，只能走代理）；' -ForegroundColor Yellow
+    Write-Host '            ② 本机 .NET 太旧，握不到 TLS 1.2（浏览器自己握手没问题）。' -ForegroundColor Yellow
+    $fb = [ordered]@{}
+    foreach ($domain in $targets.Keys) {
+      $best = $null
+      foreach ($x in @($cand[$domain])) {
+
+        if ($null -eq $best -or $x.ms -lt $best.ms) { $best = @{ ip = $x.ip; ms = $x.ms } }
+      }
+      if ($best) { $fb[$domain] = $best }
+    }
+    if ($fb.Count -gt 0) {
+      Write-Host ('  先按「TCP 能连」写入 {0} 条，用浏览器试；打得开就说明是第 ② 种。' -f $fb.Count) -ForegroundColor Yellow
+      $chosen = $fb
+    } else {
+      Write-Host '  连一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，请改用代理。' -ForegroundColor Red
+      return
     }
   }
 
