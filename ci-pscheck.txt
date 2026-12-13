@@ -1,3 +1,0 @@
-size=29794
-RESULT: PARSE OK
-functions=21
