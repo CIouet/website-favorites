@@ -108,23 +108,53 @@ static class Program
 
 static class Payload
 {
-    public static string ScriptPath()
+    static string CacheDir()
     {
         string dir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "GitHubToolbox");
         Directory.CreateDirectory(dir);
+        return dir;
+    }
+
+    // v12.5：第二次启动直接命中缓存，不再每次解 5.6 MB
+    public static string ScriptPath()
+    {
+        string dir = CacheDir();
         string script = Path.Combine(dir, "github-toolbox.ps1");
+        string stamp = Path.Combine(dir, "github-toolbox.ver");
         Assembly asm = Assembly.GetExecutingAssembly();
         using (Stream res = asm.GetManifestResourceStream("GitHubToolbox.data"))
         {
             if (res == null) throw new Exception("内置脚本缺失");
-            using (FileStream fs = new FileStream(script, FileMode.Create, FileAccess.Write))
+            long len = res.Length;
+            string sig = Signature(res, len);
+            try
             {
-                res.CopyTo(fs);
+                if (File.Exists(script) && File.Exists(stamp) &&
+                    new FileInfo(script).Length == len &&
+                    File.ReadAllText(stamp).Trim() == sig)
+                    return script;
             }
+            catch { }
+            string tmp = script + "." + System.Diagnostics.Process.GetCurrentProcess().Id + ".tmp";
+            res.Position = 0;
+            using (FileStream fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
+                res.CopyTo(fs);
+            try { if (File.Exists(script)) File.Delete(script); } catch { }
+            File.Move(tmp, script);
+            try { File.WriteAllText(stamp, sig); } catch { }
         }
         return script;
+    }
+
+    static string Signature(Stream s, long len)
+    {
+        s.Position = 0;
+        byte[] hash;
+        using (var sha = System.Security.Cryptography.SHA1.Create()) hash = sha.ComputeHash(s);
+        s.Position = 0;
+        return len.ToString() + "-" + BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
     }
 }
 
@@ -392,7 +422,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.4";
+        Text = "GitHub 工具箱 v12.5";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -654,7 +684,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.4", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.5", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1038,6 +1068,8 @@ class MainForm : Form
     System.Windows.Forms.Timer pollTimer;
     DateTime startedAt;
     string runLogPath;
+    long runLogPos;
+    int lastLogLines;
 
     bool LoadAutoPref()
     {
@@ -1172,6 +1204,7 @@ class MainForm : Form
             string extra = (Environment.GetEnvironmentVariable("GHTOOLBOX_DRYRUN") == "1") ? " -DryRun" : "";
             runLogPath = Path.Combine(Path.GetDirectoryName(script), "run.log");
             try { if (File.Exists(runLogPath)) File.Delete(runLogPath); } catch { }
+            runLogPos = 0;
 
             // 子进程自己把输出写进 run.log（不走管道，避免复杂的东西）
             string psCmd = "& '" + script.Replace("'", "''") + "' -Action " + action + extra + " -NoPause" +
@@ -1203,16 +1236,17 @@ class MainForm : Form
         try
         {
             if (running == null) { pollTimer.Stop(); return; }
+            TailRunLog();
             if (running.HasExited)
             {
-                ReadRunLog();
+                TailRunLog();
                 EndAction(null);
                 return;
             }
             if ((DateTime.Now - startedAt).TotalSeconds > 180)
             {
                 try { running.Kill(); } catch { }
-                ReadRunLog();
+                TailRunLog();
                 EndAction("超过 180 秒还没结束，已强制停止。");
             }
         }
@@ -1223,16 +1257,29 @@ class MainForm : Form
         }
     }
 
-    void ReadRunLog()
+    // v12.5：脚本每打一行就立刻显示，不再等 90 秒一次性倒出来
+    void TailRunLog()
     {
         try
         {
             if (runLogPath == null || !File.Exists(runLogPath)) return;
-            string text = File.ReadAllText(runLogPath, Encoding.UTF8);
-            foreach (string line in text.Split(new char[] { '\n' }))
+            if (txtLog == null || txtLog.IsDisposed) return;
+            using (FileStream fs = new FileStream(runLogPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
             {
-                string s = Clean(line);
-                if (s.Length > 0) Log(s);
+                if (runLogPos > fs.Length) runLogPos = 0;
+                fs.Position = runLogPos;
+                byte[] buf = new byte[fs.Length - runLogPos];
+                int n = buf.Length > 0 ? fs.Read(buf, 0, buf.Length) : 0;
+                if (n <= 0) return;
+                string chunk = Encoding.UTF8.GetString(buf, 0, n);
+                int lastNl = chunk.LastIndexOf('\n');
+                string ready = lastNl >= 0 ? chunk.Substring(0, lastNl + 1) : "";
+                runLogPos += Encoding.UTF8.GetByteCount(chunk.Substring(0, (lastNl >= 0 ? lastNl + 1 : 0)));
+                foreach (string line in ready.Split('\n'))
+                {
+                    string s2 = Clean(line);
+                    if (s2.Length > 0) Log(s2);
+                }
             }
         }
         catch

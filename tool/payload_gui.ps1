@@ -201,45 +201,225 @@ function Get-DohIPs {
   return ,@()
 }
 
+# ---------------------------------------------------------------- 并行批处理（v12.5）
+# Windows PowerShell 5.1 没有 ForEach-Object -Parallel，这里用 runspace 池。
+# 三个批处理都是自包含脚本块，互不引用函数，任何一个失败只影响自己。
+function Invoke-TcpBatch {
+  param([string[]]$IPs, [int]$Port = 443, [int]$Wait = 900)
+  $out = @{}
+  if (-not $IPs -or $IPs.Count -eq 0) { return $out }
+  $pool = [runspacefactory]::CreateRunspacePool(1, [Math]::Min([Math]::Max(2, $IPs.Count), 12))
+  $pool.Open()
+  $jobs = @()
+  foreach ($ip in $IPs) {
+    $ps = [powershell]::Create()
+    $ps.RunspacePool = $pool
+    $null = $ps.AddScript({
+      param($ip, $port, $wait)
+      $c = New-Object System.Net.Sockets.TcpClient
+      try {
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        $a = $c.BeginConnect($ip, $port, $null, $null)
+        if (-not $a.AsyncWaitHandle.WaitOne($wait, $false)) { return -1 }
+        $c.EndConnect($a)
+        $sw.Stop()
+        return [int]$sw.ElapsedMilliseconds
+      } catch { return -1 } finally { try { $c.Close() } catch { } }
+    }).AddArgument($ip).AddArgument($Port).AddArgument($Wait)
+    $jobs += @{ ps = $ps; h = $ps.BeginInvoke(); key = $ip }
+  }
+  foreach ($j in $jobs) {
+    $v = -1
+    try {
+      $r = $j.ps.EndInvoke($j.h)
+      if ($r -and $r.Count -gt 0 -and $null -ne $r[0]) { $v = [int]$r[0] }
+    } catch { $v = -1 }
+    $out[$j.key] = $v
+    try { $j.ps.Dispose() } catch { }
+  }
+  try { $pool.Close(); $pool.Dispose() } catch { }
+  return $out
+}
+
+function Invoke-TlsBatch {
+  param([object[]]$Items, [int]$Wait = 3200)
+  $out = @{}
+  if (-not $Items -or $Items.Count -eq 0) { return $out }
+  $pool = [runspacefactory]::CreateRunspacePool(1, [Math]::Min([Math]::Max(2, $Items.Count), 10))
+  $pool.Open()
+  $jobs = @()
+  foreach ($it in $Items) {
+    $ps = [powershell]::Create()
+    $ps.RunspacePool = $pool
+    $null = $ps.AddScript({
+      param($ip, $hostName, $wait)
+      $c = New-Object System.Net.Sockets.TcpClient
+      try {
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        $a = $c.BeginConnect($ip, 443, $null, $null)
+        if (-not $a.AsyncWaitHandle.WaitOne($wait, $false)) { return -1 }
+        $c.EndConnect($a)
+        $st = $c.GetStream()
+        $ssl = New-Object System.Net.Security.SslStream($st, $false, { param($x, $y, $z, $w) return $true })
+        $cb = [System.AsyncCallback]{ param($x) try { $x.AsyncState.EndAuthenticateAsClient($x) } catch { } }
+        $a2 = $ssl.BeginAuthenticateAsClient($hostName, $cb, $null)
+        if (-not $a2.AsyncWaitHandle.WaitOne($wait, $false)) { return -1 }
+        if (-not $ssl.IsAuthenticated) { return -1 }
+        try { $ssl.WriteTimeout = 900 } catch { }
+        $req = [Text.Encoding]::ASCII.GetBytes("HEAD / HTTP/1.1`r`nHost: $hostName`r`nUser-Agent: GitHubToolbox`r`nConnection: close`r`n`r`n")
+        $ssl.Write($req, 0, $req.Length)
+        $buf = New-Object byte[] 64
+        $n = 0
+        try { $ssl.ReadTimeout = 900; $n = $ssl.Read($buf, 0, $buf.Length) } catch { }
+        $sw.Stop()
+        if ($n -le 0) { return -1 }
+        $line = [Text.Encoding]::ASCII.GetString($buf, 0, $n)
+        if ($line -notmatch 'HTTP/1\.') { return -1 }
+        return [int]$sw.ElapsedMilliseconds
+      } catch { return -1 } finally { try { $c.Close() } catch { } }
+    }).AddArgument($it.ip).AddArgument($it.host).AddArgument($Wait)
+    $jobs += @{ ps = $ps; h = $ps.BeginInvoke(); key = ($it.ip + '|' + $it.host) }
+  }
+  foreach ($j in $jobs) {
+    $v = -1
+    try {
+      $r = $j.ps.EndInvoke($j.h)
+      if ($r -and $r.Count -gt 0 -and $null -ne $r[0]) { $v = [int]$r[0] }
+    } catch { $v = -1 }
+    $out[$j.key] = $v
+    try { $j.ps.Dispose() } catch { }
+  }
+  try { $pool.Close(); $pool.Dispose() } catch { }
+  return $out
+}
+
+function Invoke-DohBatch {
+  param([string[]]$Domains, [int]$Wait = 3)
+  $out = @{}
+  if (-not $Domains -or $Domains.Count -eq 0) { return $out }
+  $pool = [runspacefactory]::CreateRunspacePool(1, [Math]::Min([Math]::Max(2, $Domains.Count), 8))
+  $pool.Open()
+  $jobs = @()
+  foreach ($d in $Domains) {
+    $ps = [powershell]::Create()
+    $ps.RunspacePool = $pool
+    $null = $ps.AddScript({
+      param($d, $wait)
+      try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
+      $urls = @(
+        @{ u = ('https://dns.alidns.com/resolve?name={0}&type=A' -f $d); h = @{} },
+        @{ u = ('https://doh.pub/dns-query?name={0}&type=A' -f $d); h = @{ accept = 'application/dns-json' } },
+        @{ u = ('https://1.1.1.1/dns-query?name={0}&type=A' -f $d); h = @{ accept = 'application/dns-json' } }
+      )
+      foreach ($p in $urls) {
+        try {
+          $r = Invoke-RestMethod -Uri $p.u -Headers $p.h -TimeoutSec $wait
+          $ips = @()
+          if ($r.Answer) {
+            foreach ($a in @($r.Answer)) {
+              if (("$($a.type)" -eq '1' -or "$($a.type)" -eq 'A') -and $a.data) { $ips += [string]$a.data }
+            }
+          }
+          if ($ips.Count -gt 0) { return $ips }
+        } catch { }
+      }
+      return @()
+    }).AddArgument($d).AddArgument($Wait)
+    $jobs += @{ ps = $ps; h = $ps.BeginInvoke(); key = $d }
+  }
+  foreach ($j in $jobs) {
+    $ips = @()
+    try {
+      $r = $j.ps.EndInvoke($j.h)
+      if ($r) { foreach ($x in @($r)) { if ($x) { $ips += [string]$x } } }
+    } catch { }
+    $out[$j.key] = @($ips)
+    try { $j.ps.Dispose() } catch { }
+  }
+  try { $pool.Close(); $pool.Dispose() } catch { }
+  return $out
+}
+
 function Invoke-Apply {
   $lines = Read-HostsLines
   $clean = Remove-ManagedLines $lines
+  $total = [Diagnostics.Stopwatch]::StartNew()
 
   Write-Host ''
-  Write-Host '  ① 解析现网 IP（只查 6 个代表域名）……' -ForegroundColor DarkGray
+  Write-Host '  ① 解析现网 IP（6 个代表域名一起查，不再一个个排队）……' -ForegroundColor DarkGray
+  $reps = @('github.com','api.github.com','github.githubassets.com','raw.githubusercontent.com','gist.github.com','codeload.github.com')
   $repCache = @{}
-  foreach ($rep in @('github.com','api.github.com','github.githubassets.com','raw.githubusercontent.com','gist.github.com','codeload.github.com')) {
-    $ips = @(Get-DohIPs -Domain $rep)
-    $repCache[$rep] = $ips
-    if ($ips.Count -gt 0) { Write-Host ('  DNS {0,-30} 现网 {1} 个：{2}' -f $rep, $ips.Count, ($ips -join ', ')) -ForegroundColor DarkGray }
-    else { Write-Host ('  DNS {0,-30} 没拿到（用内置 IP 兜底）' -f $rep) -ForegroundColor Yellow }
+  try { $repCache = Invoke-DohBatch -Domains $reps -Wait 3 } catch { $repCache = @{} }
+  foreach ($rep in $reps) {
+    $ips = @()
+    if ($repCache.ContainsKey($rep)) { $ips = @($repCache[$rep]) }
+    if ($ips.Count -gt 0) {
+      Write-Host ('  DNS {0,-30} {1} 个：{2}' -f $rep, $ips.Count, ($ips -join ', ')) -ForegroundColor DarkGray
+    } else {
+      Write-Host ('  DNS {0,-30} 没拿到（用内置 IP 兜底）' -f $rep) -ForegroundColor Yellow
+    }
   }
+
   $pool = @{}
   foreach ($domain in $targets.Keys) {
     $rep = $domain
     if ($dohRep.ContainsKey($domain)) { $rep = $dohRep[$domain] }
     $dyn = @()
-    if ($repCache.ContainsKey($rep)) { $dyn = $repCache[$rep] }
+    if ($repCache.ContainsKey($rep)) { $dyn = @($repCache[$rep]) }
     $list = @()
     foreach ($ip in @($dyn | Select-Object -First 3)) { if ($list -notcontains $ip) { $list += $ip } }
-    foreach ($ip in @($targets[$domain])) { if ($list.Count -ge 6) { break }; if ($list -notcontains $ip) { $list += $ip } }
+    foreach ($ip in @($targets[$domain])) { if ($list.Count -ge 5) { break }; if ($list -notcontains $ip) { $list += $ip } }
     $pool[$domain] = $list
   }
-  Write-Host '  ② 测速（每个候选 0.7 秒，失败即跳过）……' -ForegroundColor DarkGray
-  $chosen = [ordered]@{}
-  $ipCache = @{}
+
+  $uniq = @()
   foreach ($domain in $targets.Keys) {
-    $cand = @()
+    foreach ($ip in $pool[$domain]) { if ($uniq -notcontains $ip) { $uniq += $ip } }
+  }
+
+  Write-Host ('  ② 测速：{0} 个候选 IP 并行连 443（每个最多 0.9 秒）……' -f $uniq.Count) -ForegroundColor DarkGray
+  $tcpMap = @{}
+  try { $tcpMap = Invoke-TcpBatch -IPs $uniq -Port 443 -Wait 900 }
+  catch {
+    Write-Host '  并行测速不可用，退回串行（会慢一些）' -ForegroundColor Yellow
+    foreach ($ip in $uniq) { $tcpMap[$ip] = Test-Tcp -IP $ip }
+  }
+  $alive = 0
+  foreach ($ip in $uniq) { if ($tcpMap[$ip] -ge 0) { $alive++ } }
+  Write-Host ('  能连上的：{0}/{1} 个' -f $alive, $uniq.Count) -ForegroundColor Gray
+
+  $chosen = [ordered]@{}
+  $cand = @{}
+  $items = @()
+  foreach ($domain in $targets.Keys) {
+    $c = @()
     foreach ($ip in $pool[$domain]) {
-      if ($ipCache.ContainsKey($ip)) { $ms = $ipCache[$ip] }
-      else { $ms = Test-Tcp -IP $ip; $ipCache[$ip] = $ms }
-      if ($ms -ge 0) { $cand += @{ ip = $ip; ms = $ms } }
+      $ms = -1
+      if ($tcpMap.ContainsKey($ip)) { $ms = $tcpMap[$ip] }
+      if ($ms -ge 0) { $c += @{ ip = $ip; ms = $ms } }
     }
-    $cand = $cand | Sort-Object { $_.ms } | Select-Object -First 2
+    $c = @($c | Sort-Object { $_.ms } | Select-Object -First 2)
+    $cand[$domain] = $c
+    foreach ($x in $c) { $items += @{ ip = $x.ip; host = $domain } }
+  }
+
+  Write-Host ('  ③ TLS 复核：{0} 个组合并行握手（最多 3.2 秒）……' -f $items.Count) -ForegroundColor DarkGray
+  $tlsMap = @{}
+  if ($items.Count -gt 0) {
+    try { $tlsMap = Invoke-TlsBatch -Items $items -Wait 3200 }
+    catch {
+      Write-Host '  并行复核不可用，退回串行' -ForegroundColor Yellow
+      foreach ($x in $items) { $tlsMap[($x.ip + '|' + $x.host)] = Test-Tls -IP $x.ip -HostName $x.host }
+    }
+  }
+
+  foreach ($domain in $targets.Keys) {
     $pick = $null
-    foreach ($c in $cand) {
-      $tls = Test-Tls -IP $c.ip -HostName $domain
-      if ($tls -ge 0) { $pick = @{ ip = $c.ip; ms = $tls }; break }
+    foreach ($x in @($cand[$domain])) {
+      $k = $x.ip + '|' + $domain
+      $ms = -1
+      if ($tlsMap.ContainsKey($k)) { $ms = $tlsMap[$k] }
+      if ($ms -ge 0) { $pick = @{ ip = $x.ip; ms = $ms }; break }
     }
     if ($pick) {
       $chosen[$domain] = $pick
@@ -253,18 +433,15 @@ function Invoke-Apply {
     $fb = [ordered]@{}
     foreach ($domain in $targets.Keys) {
       $best = $null
-      foreach ($ip in $pool[$domain]) {
-        if (-not $ipCache.ContainsKey($ip)) { $ipCache[$ip] = Test-Tcp -IP $ip }
-        $ms = $ipCache[$ip]
-        if ($ms -lt 0) { continue }
-        if ($null -eq $best -or $ms -lt $best.ms) { $best = @{ ip = $ip; ms = $ms } }
+      foreach ($x in @($cand[$domain])) {
+        if ($null -eq $best -or $x.ms -lt $best.ms) { $best = @{ ip = $x.ip; ms = $x.ms } }
       }
       if ($best) { $fb[$domain] = $best }
     }
     if ($fb.Count -gt 0) {
       Write-Host ''
-      Write-Host '  没有任何域名通过 TLS 校验（多为 SNI 被重置，或线路慢到 2.6 秒还没握手完）。' -ForegroundColor Yellow
-      Write-Host ('  改用旧策略：能 TCP 连上就写。先写入 {0} 条，再复核一次。' -f $fb.Count) -ForegroundColor Yellow
+      Write-Host '  没有组合通过 TLS 校验（多为 SNI 被重置，或线路慢到 3.2 秒还没握手完）。' -ForegroundColor Yellow
+      Write-Host ('  退化处理：能 TCP 连上就写，先写 {0} 条。' -f $fb.Count) -ForegroundColor Yellow
       $chosen = $fb
     } else {
       Write-Host ''
@@ -284,7 +461,7 @@ function Invoke-Apply {
 
   if (-not $DryRun) {
     $bak = Join-Path $env:TEMP ('hosts.bak.' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-    Copy-Item -LiteralPath $HostsPath -Destination $bak -Force
+    try { Copy-Item -LiteralPath $HostsPath -Destination $bak -Force } catch { }
     Write-Host ''
     Write-Host "  已备份原 hosts 到：$bak" -ForegroundColor DarkGray
   }
@@ -298,11 +475,12 @@ function Invoke-Apply {
 
   if (-not $DryRun -and $isWindowsHost) {
     & ipconfig /flushdns | Out-Null
-    Start-Sleep -Milliseconds 300
+    Start-Sleep -Milliseconds 250
   }
 
   Write-Host ''
   Write-Host ('  已写入 {0} 条 GitHub 域名。' -f $chosen.Count) -ForegroundColor Green
+
   if (-not $DryRun -and $isWindowsHost) {
     $ok = 0
     foreach ($domain in $chosen.Keys) {
@@ -313,46 +491,36 @@ function Invoke-Apply {
       } catch { }
     }
     Write-Host ('  解析校验：{0}/{1} 指向新 IP' -f $ok, $chosen.Count) -ForegroundColor Gray
-  }
-  if (-not $DryRun -and $isWindowsHost) {
+
     Write-Host ''
-    Write-Host '  连通性复核：实际请求 https://github.com/ ……' -ForegroundColor DarkGray
-    $probe = $null
-    try {
-      [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-      $probe = Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 30 -UseBasicParsing -ErrorAction Stop
-    } catch { $probe = $null }
-    if ($null -ne $probe) {
-      Write-Host ('  复核通过：HTTP {0}，GitHub 现在可以打开。' -f [int]$probe.StatusCode) -ForegroundColor Green
+    Write-Host '  ④ 复核：拿 github.com / api / raw 三个关键域名真握手一次……' -ForegroundColor DarkGray
+    $probes = @(
+      @{ ip = $chosen['github.com'].ip; host = 'github.com' },
+      @{ ip = $chosen['api.github.com'].ip; host = 'api.github.com' },
+      @{ ip = $chosen['raw.githubusercontent.com'].ip; host = 'raw.githubusercontent.com' }
+    )
+    $pm = @{}
+    try { $pm = Invoke-TlsBatch -Items $probes -Wait 4000 } catch { }
+    $pass = 0
+    foreach ($p in $probes) {
+      if (-not $p.ip) { continue }
+      $k = $p.ip + '|' + $p.host
+      $ms = -1
+      if ($pm.ContainsKey($k)) { $ms = $pm[$k] }
+      if ($ms -ge 0) { $pass++; Write-Host ('  {0,-30} {1} ms 通' -f $p.host, $ms) -ForegroundColor Green }
+      else { Write-Host ('  {0,-30} 没握手成功' -f $p.host) -ForegroundColor Yellow }
+    }
+    if ($pass -ge 2) {
+      Write-Host '  复核通过：GitHub 现在可以打开。' -ForegroundColor Green
+    } elseif ($pass -eq 1) {
+      Write-Host '  部分通过：能打开但可能偶尔断，建议再点一次「加速」，会换一组 IP。' -ForegroundColor Yellow
     } else {
-      Write-Host '  复核没通过：换一个备用 IP 再写一次 hosts ……' -ForegroundColor Yellow
-      $ok2 = $false
-      foreach ($ip in $githubPool) {
-        if ($ip -eq $chosen['github.com'].ip) { continue }
-        if ((Test-Tls -IP $ip -HostName 'github.com') -lt 0) { continue }
-        $block2 = New-Object System.Collections.Generic.List[string]
-        $block2.Add($MarkerA)
-        $block2.Add("$Tag generated " + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
-        foreach ($d in $chosen.Keys) {
-          if ($d -eq 'github.com' -or $d -eq 'www.github.com') { $block2.Add(('{0} {1} {2}' -f $ip, $d, $Tag)) }
-          else { $block2.Add(('{0} {1} {2}' -f $chosen[$d].ip, $d, $Tag)) }
-        }
-        $block2.Add($MarkerB)
-        $m2 = New-Object System.Collections.Generic.List[string]
-        foreach ($l in $clean) { $m2.Add($l) }
-        if ($m2.Count -gt 0 -and $m2[$m2.Count - 1].Trim() -ne '') { $m2.Add('') }
-        foreach ($l in $block2) { $m2.Add($l) }
-        Write-HostsLines $m2.ToArray()
-        & ipconfig /flushdns | Out-Null
-        Start-Sleep -Milliseconds 400
-        try { Invoke-WebRequest -Uri 'https://github.com/' -Method Head -TimeoutSec 30 -UseBasicParsing -ErrorAction Stop | Out-Null; $ok2 = $true } catch { $ok2 = $false }
-        if ($ok2) { Write-Host ("  已切到备用 IP：$ip" ) -ForegroundColor Green; break }
-      }
-      if (-not $ok2) { Write-Host '  备用 IP 也不行：这条线路可能整段被拦，建议改用下载代理线路。' -ForegroundColor Red }
+      Write-Host '  复核没通过：这条线路对 GitHub 掐得紧，建议改用「开本地代理」。' -ForegroundColor Red
     }
   }
 
   Write-Host ''
+  Write-Host ('  总用时 {0} 秒。' -f [int]$total.Elapsed.TotalSeconds) -ForegroundColor Cyan
   Write-Host '  关掉所有 Chrome 标签页重开（Chrome 自带 DNS 缓存），访问 github.com 试试。' -ForegroundColor Cyan
 }
 

@@ -1,12 +1,12 @@
 **********************
 PowerShell transcript start
-Start time: 20261212182413
+Start time: 20261213063659
 Username: runnervm97w80\runneradmin
 RunAs User: runnervm97w80\runneradmin
 Configuration Name: 
 Machine: runnervm97w80 (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\e394a9be-5362-4909-85e2-9cb5f3ff11a1.ps1'
-Process ID: 832
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\cb0419f9-1c03-41ab-83e3-1c50d9df845d.ps1'
+Process ID: 8388
 PSVersion: 7.6.10
 PSEdition: Core
 GitCommitId: 7.6.10
@@ -18,19 +18,20 @@ SerializationVersion: 1.1.0.1
 WSManStackVersion: 3.0
 **********************
 
-get site/toolsrc/v13/GuiApp.cs size=55752
+get site/toolsrc/v13/GuiApp.cs size=57873
 
 get site/toolsrc/v13/RouteForm.cs size=28703
 
-get site/toolsrc/v13/payload_gui.ps1 size=23766
+get site/toolsrc/v13/payload_gui.ps1 size=29794
 
 get site/toolsrc/v13/icon.ico size=121341
 
 csc exit=0
-tool\GuiApp.cs(1573,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
+tool\GuiApp.cs(1620,10): warning CS0108: 'DlForm.Handle(string)' hides inherited member 'System.Windows.Forms.Control.Handle'. Use the new keyword if hiding was intended.
 c:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Windows.Forms.dll: (Location of symbol related to previous warning)
-exe size=5856768
+tool\GuiApp.cs(1072,9): warning CS0169: The field 'MainForm.lastLogLines' is never used
+exe size=5864448
 **********************
 PowerShell transcript end
-End time: 20261212182420
+End time: 20261213063707
 **********************
