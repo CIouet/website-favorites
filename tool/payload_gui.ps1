@@ -124,8 +124,8 @@ public static class GhTlsProbe {
     }
 }
 '@
-  Add-Type -TypeDefinition $csCode -ErrorAction Stop | Out-Null
-  $script:HaveCsProbe = $true
+  # v12.12：这台机器上 Add-Type 编译会连带崩 powershell，默认不启用 C# 探测
+  $script:HaveCsProbe = $false
 } catch {
   $script:HaveCsProbe = $false
 }
@@ -474,7 +474,7 @@ function Invoke-Apply {
     foreach ($x in $c) { $items += @{ ip = $x.ip; host = $domain } }
   }
 
-  Write-Host '  ③ 逐个域名握手（串行执行，稳；每个 IP 最多 2 秒）……' -ForegroundColor DarkGray
+  Write-Host '  ③ 选 IP（按 TCP 最快写入；不做 TLS 握手——本机 .NET 握手不可用）……' -ForegroundColor DarkGray
   foreach ($domain in $targets.Keys) {
     $list = @()
     foreach ($x in @($cand[$domain])) { $list += $x }
@@ -492,7 +492,7 @@ function Invoke-Apply {
       if ($pick) { break }
       if ($tries -ge 3) { break }
       $tries++
-      $ms = Test-Tls -IP $x.ip -HostName $domain -Wait 2000
+      $ms = $x.ms
       if ($ms -ge 0) { $pick = @{ ip = $x.ip; ms = $ms } }
     }
     if ($pick) {
@@ -616,6 +616,15 @@ function Invoke-Apply {
     Write-Host ('  解析校验：{0}/{1} 指向新 IP' -f $ok, $chosen.Count) -ForegroundColor Gray
 
     Write-Host ''
+    $skipProbe = $false
+    if (-not $script:HaveCsProbe) {
+      Write-Host '  ④ 跳过复核（本机 .NET 握不到 TLS 1.2，复核只会全红；以浏览器实测为准）。' -ForegroundColor DarkGray
+      $skipProbe = $true
+    }
+    if ($skipProbe) {
+      Write-Host ''
+      Write-Host '  提示：hosts 已按 TCP 最快 IP 写好，关掉所有 Chrome 标签再开，直接看 github.com 能不能正常显示。' -ForegroundColor Cyan
+    } else {
     Write-Host '  ④ 复核：拿 github.com / api / raw 三个关键域名真握手一次……' -ForegroundColor DarkGray
     $probes = @(
       @{ ip = $chosen['github.com'].ip; host = 'github.com' },
@@ -635,6 +644,7 @@ function Invoke-Apply {
       Write-Host '  部分通过：能打开但可能偶尔断，建议再点一次「加速」，会换一组 IP。' -ForegroundColor Yellow
     } else {
       Write-Host '  复核没通过：这条线路对 GitHub 掐得紧，建议改用「开本地代理」。' -ForegroundColor Red
+    }
     }
   }
 
