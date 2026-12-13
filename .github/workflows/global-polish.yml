@@ -21,11 +21,11 @@ jobs:
             done
             echo "$2 fail $m"; return 1
           }
-          f split-index.html i.html 398284a3834d93f3e490ecca2ff61dd6
+          f split-index.html i.html 5f13c38932ec35219169e4e82dfa3e60
           f split-app.css a.css ce5792de3fb17748051aaa80ef46652e
           f split-app-a.js a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26
           f split-app-b.js b.js 789fd7a313d63f37e34b78c7460e6a52
-          f split-private.html p.html b7b9f08ecaee277fcd291184103f1137
+          f split-private.html p.html f9091ccb2f0e3a0d53d6e43856a3e90c
           cp /tmp/i.html index.html
           cp /tmp/a.css app.css
           cp /tmp/a.js app-a.js
@@ -37,5 +37,5 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "site: dark empty state"
+          git commit -m "site: md5 after theme sync"
           git push
