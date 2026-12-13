@@ -504,6 +504,24 @@ function Invoke-Apply {
   }
 
   if ($chosen.Count -eq 0) {
+    # 对照组：拿一个和 GitHub 无关的站点握手，判断是本机 TLS 栈的问题还是线路按 SNI 掐 GitHub
+    $ctrl = -1
+    try {
+      $ctrlIp = ([System.Net.Dns]::GetHostAddresses('www.baidu.com') | ForEach-Object { $_.IPAddressToString } | Select-Object -First 1)
+      if ($ctrlIp) { $ctrl = Test-Tls -IP $ctrlIp -HostName 'www.baidu.com' -Wait 2500 }
+    } catch { }
+    if ($ctrl -ge 0) {
+      Write-Host ''
+      Write-Host ('  对照测试：www.baidu.com 握手正常（{0} ms），说明本机 TLS 栈没问题。' -f $ctrl) -ForegroundColor Green
+      Write-Host '  结论：这条线路按 SNI 掐 GitHub 的 TLS，hosts 加速不可能生效，只能走代理。' -ForegroundColor Red
+      Write-Host '  这次不写 hosts（免得把本来能打开的 GitHub 弄坏）；如需清掉旧条目，点「还原 hosts」。' -ForegroundColor Yellow
+      return
+    } else {
+      Write-Host ''
+      Write-Host '  对照测试：www.baidu.com 也握手失败，本机 TLS 栈本身有问题（.NET 版本太旧）。' -ForegroundColor Yellow
+      Write-Host '  这种情况浏览器不受影响，可以按 TCP 结果先写 hosts 试浏览器。' -ForegroundColor Yellow
+    }
+
     Write-Host ''
     Write-Host '  所有域名都没通过 TLS 握手，但 TCP 能连上 443。' -ForegroundColor Yellow
     Write-Host '  两种可能：① 线路按 SNI 重置 TLS（这种情况 hosts 永远无效，只能走代理）；' -ForegroundColor Yellow

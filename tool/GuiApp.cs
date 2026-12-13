@@ -423,6 +423,7 @@ class MainForm : Form
     bool accelActive, pulseBright;
     bool busy;
     string lastActionKind;
+    int logReadback = 0;
     bool dragging;
     Point dragStart, winStart;
     NotifyIcon tray;
@@ -434,7 +435,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.10";
+        Text = "GitHub 工具箱 v12.11";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -703,7 +704,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.10", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.11", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1238,6 +1239,7 @@ class MainForm : Form
             runLogPath = Path.Combine(Path.GetDirectoryName(script), "run.log");
             try { if (File.Exists(runLogPath)) File.Delete(runLogPath); } catch { }
             runLogPos = 0;
+            logReadback = 0;
 
             // v12.7：改用 cmd 包装 + -File，输出走 cmd 重定向
             // 旧写法 -Command "& 'xxx.ps1' ... *>&1 | Out-File" 在某些机器上会让 powershell.exe 直接崩掉（弹「已停止工作」）
@@ -1314,7 +1316,20 @@ class MainForm : Form
                 foreach (string line in ready.Split('\n'))
                 {
                     string s2 = Clean(line);
-                    if (s2.Length > 0) Log(s2);
+                    if (s2.Length > 0)
+                    {
+                        if (s2.IndexOf("回读 hosts：") >= 0)
+                        {
+                            try
+                            {
+                                string tail = s2.Substring(s2.IndexOf("回读 hosts：") + 6).Trim();
+                                int sp = tail.IndexOfAny(new char[] { ' ', '条' });
+                                if (sp > 0) logReadback = int.Parse(tail.Substring(0, sp));
+                            }
+                            catch { }
+                        }
+                        Log(s2);
+                    }
                 }
             }
         }
@@ -1331,7 +1346,16 @@ class MainForm : Form
         else Log("· 用时 " + ((int)(DateTime.Now - startedAt).TotalSeconds) + " 秒");
         SetBusy(false);
         RefreshStatus();
-        if (!accelActive && lastActionKind == "accel")
+        if (!accelActive && lastActionKind == "accel" && logReadback > 0)
+        {
+            accelActive = true;
+            if (lblStatState != null) { lblStatState.Text = "已启用"; lblStatState.ForeColor = Ui.Ok; }
+            if (lblStatCount != null) lblStatCount.Text = logReadback + " / " + DomainCount;
+            lblGitDetail.Text = "已启用 · " + logReadback + " 条域名（界面读 hosts 被拦，按脚本回读计）";
+            lblGitDetail.ForeColor = Ui.Text;
+            UpdateDot();
+        }
+        else if (!accelActive && lastActionKind == "accel")
         {
             lblGitDetail.Text = "未启用 · 这次没写进 hosts，原因看运行记录";
             lblGitDetail.ForeColor = Ui.Warn;
