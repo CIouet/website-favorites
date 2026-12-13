@@ -447,6 +447,46 @@ function Invoke-Apply {
     }
   }
 
+  # v12.8：第一轮没过的域名，换剩下的候选 IP 再补测一轮
+  $miss = @()
+  foreach ($domain in $targets.Keys) { if (-not $chosen.Contains($domain)) { $miss += $domain } }
+  if ($miss.Count -gt 0 -and $miss.Count -lt $targets.Count) {
+    Write-Host ('  补测：{0} 个域名第一轮没过，换候选 IP 再试……' -f $miss.Count) -ForegroundColor DarkGray
+    $items2 = @()
+    foreach ($domain in $miss) {
+      $n = 0
+      foreach ($ip in @($targets[$domain])) {
+        $ms = -1
+        if ($tcpMap.ContainsKey($ip)) { $ms = $tcpMap[$ip] }
+        if ($ms -ge 0) {
+          $already = $false
+          foreach ($x in @($cand[$domain])) { if ($x.ip -eq $ip) { $already = $true } }
+          if (-not $already) { $items2 += @{ ip = $ip; host = $domain } }
+        }
+        $n++
+        if ($n -ge 4) { break }
+      }
+    }
+    if ($items2.Count -gt 0) {
+      $tls2 = @{}
+      try { $tls2 = Invoke-TlsBatch -Items $items2 -Wait 2400 } catch { }
+      foreach ($domain in $miss) {
+        $best = $null
+        foreach ($x in $items2) {
+          if ($x.host -ne $domain) { continue }
+          $k = $x.ip + '|' + $domain
+          $ms = -1
+          if ($tls2.ContainsKey($k)) { $ms = $tls2[$k] }
+          if ($ms -ge 0 -and ($null -eq $best -or $ms -lt $best.ms)) { $best = @{ ip = $x.ip; ms = $ms } }
+        }
+        if ($best) {
+          $chosen[$domain] = $best
+          Write-Host ('  {0,-34} -> {1,-16} {2} ms（补测）' -f $domain, $best.ip, $best.ms) -ForegroundColor Gray
+        }
+      }
+    }
+  }
+
   if ($chosen.Count -eq 0) {
     $fb = [ordered]@{}
     foreach ($domain in $targets.Keys) {
@@ -466,6 +506,18 @@ function Invoke-Apply {
       Write-Host '  一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，hosts 方案无效。' -ForegroundColor Red
       Write-Host '  可以改用代理：菜单里选「开本地代理」，填你代理软件的端口。' -ForegroundColor Yellow
       return
+    }
+  }
+
+  $still = @()
+  foreach ($domain in $targets.Keys) { if (-not $chosen.Contains($domain)) { $still += $domain } }
+  if ($still.Count -gt 0) {
+    Write-Host ''
+    Write-Host ('  没写进去的域名：{0}' -f ($still -join ', ')) -ForegroundColor Yellow
+    $white = @()
+    foreach ($d in $still) { if ($d -like '*githubassets*' -or $d -like '*avatars*' -or $d -like '*objects*') { $white += $d } }
+    if ($white.Count -gt 0) {
+      Write-Host '  注意：githubassets / avatars 不通时，github.com 能打开但页面是白的（样式和脚本加载不出来）。' -ForegroundColor Yellow
     }
   }
 
