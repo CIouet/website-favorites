@@ -4,7 +4,7 @@ on:
     branches: [main]
 jobs:
   b:
-    if: contains(github.event.head_commit.message, '[tb6]')
+    if: contains(github.event.head_commit.message, '[tb7]')
     runs-on: windows-latest
     permissions:
       contents: write
@@ -33,6 +33,10 @@ jobs:
             GetFile 'tool/RouteForm.cs' 'site/toolsrc/v13/RouteForm.cs'
             GetFile 'tool/payload_gui.ps1' 'site/toolsrc/v13/payload_gui.ps1'
             GetFile 'tool/icon.ico' 'site/toolsrc/v13/icon.ico'
+            $perr = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path 'tool/payload_gui.ps1'), [ref]$null, [ref]$perr)
+            if ($perr.Count -gt 0) { $perr | ForEach-Object { Write-Host ('PSERR: ' + $_.Message) }; throw 'ps syntax' }
+            Write-Host 'PS PARSE OK'
             & curl.exe -sS -L --ipv4 -o tool/aria2.zip 'https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-64bit-build1.zip'
             Expand-Archive tool/aria2.zip -DestinationPath tool/dl -Force
             $a = Get-ChildItem tool/dl -Recurse -Filter aria2c.exe | Select-Object -First 1
@@ -53,6 +57,6 @@ jobs:
         run: |
           git config user.name publisher
           git config user.email publisher@users.noreply.github.com
-          rm -rf tool/dl tool/aria2.zip tool/toolbox-dl.zip || true
+          rm -rf tool/dl tool/aria2.zip || true
           git add -A tool || true
-          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'tool: build v12.5 artifact' && git push && echo pushed; fi
+          if git diff --cached --quiet; then echo 'no change'; else git commit -m 'tool: build v12.6 artifact' && git push && echo pushed; fi
