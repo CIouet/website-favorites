@@ -1131,3 +1131,14 @@ html[data-view="mobile"] .cat-new{display:inline-flex;align-items:center;justify
   }
   .grid.list .card{min-height:50px}
 }
+
+/* ===== 手机端卡片动作按钮加大 + 深色看清（2026-12-13） ===== */
+@media (max-width:900px){
+  html[data-view="mobile"] .card-menu{gap:5px}
+  html[data-view="mobile"] .card-menu .mini{width:30px;height:30px;border-radius:9px}
+  html[data-view="mobile"] .card-menu .mini svg{width:15px;height:15px}
+}
+html[data-theme="dark"] .card-menu .mini{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#dfe6f2}
+html[data-theme="dark"] .card-menu .mini:hover{background:rgba(255,255,255,.16);color:#c7d2ff;border-color:rgba(150,164,255,.5)}
+html[data-theme="dark"] .card-menu .mini.del:hover{background:rgba(255,110,110,.16);color:#ffa8a8;border-color:rgba(255,110,110,.5)}
+html[data-theme="dark"] .time{color:#a7b1c2}
