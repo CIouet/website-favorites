@@ -345,6 +345,24 @@ function Invoke-Apply {
   $clean = Remove-ManagedLines $lines
   $total = [Diagnostics.Stopwatch]::StartNew()
 
+  $isAdmin = Test-Admin
+  Write-Host ('  权限：{0}；hosts：{1}' -f $(if ($isAdmin) { '管理员' } else { '普通用户' }), $HostsPath) -ForegroundColor DarkGray
+  if (-not $isAdmin -and -not $DryRun) {
+    Write-Host '  没有管理员权限，hosts 文件写不进去（这次不会生效）。' -ForegroundColor Red
+    Write-Host '  在工具箱里点「以管理员重启」后重新点「加速 GitHub」。' -ForegroundColor Yellow
+    return
+  }
+  if (-not $DryRun) {
+    try {
+      $probe = [System.IO.File]::Open($HostsPath, 'Open', 'ReadWrite', 'None')
+      $probe.Close()
+    } catch {
+      Write-Host ('  hosts 无法写入：{0}' -f $_.Exception.Message) -ForegroundColor Red
+      Write-Host '  多半是杀毒软件/系统保护拦了，或文件只读。' -ForegroundColor Yellow
+      return
+    }
+  }
+
   Write-Host ''
   Write-Host '  ① 解析现网 IP（6 个代表域名一起查，不再一个个排队）……' -ForegroundColor DarkGray
   $reps = @('github.com','api.github.com','github.githubassets.com','raw.githubusercontent.com','gist.github.com','codeload.github.com')
@@ -406,7 +424,7 @@ function Invoke-Apply {
   Write-Host ('  ③ TLS 复核：{0} 个组合并行握手（最多 3.2 秒）……' -f $items.Count) -ForegroundColor DarkGray
   $tlsMap = @{}
   if ($items.Count -gt 0) {
-    try { $tlsMap = Invoke-TlsBatch -Items $items -Wait 3200 }
+    try { $tlsMap = Invoke-TlsBatch -Items $items -Wait 2600 }
     catch {
       Write-Host '  并行复核不可用，退回串行' -ForegroundColor Yellow
       foreach ($x in $items) { $tlsMap[($x.ip + '|' + $x.host)] = Test-Tls -IP $x.ip -HostName $x.host }
@@ -471,7 +489,25 @@ function Invoke-Apply {
   if ($merged.Count -gt 0 -and $merged[$merged.Count - 1].Trim() -ne '') { $merged.Add('') }
   foreach ($l in $block) { $merged.Add($l) }
 
-  Write-HostsLines $merged.ToArray()
+  try {
+    Write-HostsLines $merged.ToArray()
+  } catch {
+    Write-Host ''
+    Write-Host ('  写入 hosts 失败：{0}' -f $_.Exception.Message) -ForegroundColor Red
+    Write-Host '  检查：是否管理员、杀毒软件是否锁了 hosts、文件是否只读。' -ForegroundColor Yellow
+    return
+  }
+
+  # 回读校验：真写进去了才算数
+  $written = 0
+  try {
+    foreach ($l in @(Read-HostsLines)) { if ($l -like "*$Tag*") { $written++ } }
+  } catch { }
+  Write-Host ('  回读 hosts：{0} 条带标记的行' -f $written) -ForegroundColor Gray
+  if ($written -eq 0) {
+    Write-Host '  写进去了但回读不到：可能被杀软拦下或写到了虚拟化目录，加速不会生效。' -ForegroundColor Red
+    return
+  }
 
   if (-not $DryRun -and $isWindowsHost) {
     & ipconfig /flushdns | Out-Null
@@ -500,7 +536,7 @@ function Invoke-Apply {
       @{ ip = $chosen['raw.githubusercontent.com'].ip; host = 'raw.githubusercontent.com' }
     )
     $pm = @{}
-    try { $pm = Invoke-TlsBatch -Items $probes -Wait 4000 } catch { }
+    try { $pm = Invoke-TlsBatch -Items $probes -Wait 3200 } catch { }
     $pass = 0
     foreach ($p in $probes) {
       if (-not $p.ip) { continue }

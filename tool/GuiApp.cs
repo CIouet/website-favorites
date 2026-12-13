@@ -51,9 +51,14 @@ static class Program
 
     static bool RelaunchElevated()
     {
+        return RelaunchElevated("");
+    }
+
+    static bool RelaunchElevated(string extra)
+    {
         try
         {
-            ProcessStartInfo psi = new ProcessStartInfo(Application.ExecutablePath, "--elevated");
+            ProcessStartInfo psi = new ProcessStartInfo(Application.ExecutablePath, "--elevated" + extra);
             psi.UseShellExecute = true;
             psi.Verb = "runas";
             Process.Start(psi);
@@ -69,9 +74,12 @@ static class Program
     static void Main(string[] args)
     {
         bool elevated = false;
+        autoAccel = false;
         foreach (string a in args)
         {
             if (a == "--elevated") elevated = true;
+            if (a == "--accel") autoAccel = true;
+            if (a == "--restore") autoRestore = true;
         }
 
         // 用管理员身份跑：加速 hosts 需要；用户拒绝时继续以普通权限启动
@@ -411,6 +419,9 @@ class MainForm : Form
     double headPhase;
     bool accelActive, pulseBright;
     bool busy;
+    static bool autoAccel;
+    static bool autoRestore;
+    string lastActionKind;
     bool dragging;
     Point dragStart, winStart;
     NotifyIcon tray;
@@ -422,7 +433,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.5";
+        Text = "GitHub 工具箱 v12.6";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -487,6 +498,13 @@ class MainForm : Form
                     script = path;
                     if (btnAccel != null) btnAccel.Enabled = !busy;
                     Log("· 脚本就绪：" + path);
+                    if (autoAccel || autoRestore)
+                    {
+                        bool accel = autoAccel;
+                        autoAccel = false;
+                        autoRestore = false;
+                        RunAction(accel ? "accel" : "restore", accel ? "加速 GitHub" : "还原 hosts");
+                    }
                 }));
             }
             catch { }
@@ -684,7 +702,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.5", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v12.6", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1069,7 +1087,6 @@ class MainForm : Form
     DateTime startedAt;
     string runLogPath;
     long runLogPos;
-    int lastLogLines;
 
     bool LoadAutoPref()
     {
@@ -1188,8 +1205,23 @@ class MainForm : Form
         if (busy) return;
         if (script == null) { Log("· 脚本还在解包，稍等一下再点。"); return; }
         if (!Program.IsAdmin() && (action == "accel" || action == "restore"))
-            Log("· 当前不是管理员权限，系统会弹一次授权窗口，点“是”即可；结束后点“刷新状态”。");
+        {
+            DialogResult dr = MessageBox.Show("加速要改系统 hosts，需要管理员权限。\r\n\r\n现在以管理员身份重启（会自动重新开始加速）？",
+                "GitHub 工具箱", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (dr == DialogResult.Yes)
+            {
+                if (Program.RelaunchElevated(action == "accel" ? " --accel" : " --restore"))
+                {
+                    Application.Exit();
+                    return;
+                }
+                MessageBox.Show("提权被取消或失败，这次不会写 hosts。", "GitHub 工具箱", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            Log("· 没有管理员权限，hosts 改不了，这次点「加速」不会生效。");
+            return;
+        }
 
+        lastActionKind = action;
         busy = true;
         SetBusy(true);
         Log("");
@@ -1295,6 +1327,11 @@ class MainForm : Form
         else Log("· 用时 " + ((int)(DateTime.Now - startedAt).TotalSeconds) + " 秒");
         SetBusy(false);
         RefreshStatus();
+        if (!accelActive && lastActionKind == "accel")
+        {
+            lblGitDetail.Text = "未启用 · 这次没写进 hosts，原因看运行记录";
+            lblGitDetail.ForeColor = Ui.Warn;
+        }
         busy = false;
     }
 
