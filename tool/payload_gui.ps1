@@ -421,91 +421,32 @@ function Invoke-Apply {
     foreach ($x in $c) { $items += @{ ip = $x.ip; host = $domain } }
   }
 
-  Write-Host ('  ③ TLS 复核：{0} 个组合并行握手（最多 3.2 秒）……' -f $items.Count) -ForegroundColor DarkGray
-  $tlsMap = @{}
-  if ($items.Count -gt 0) {
-    try { $tlsMap = Invoke-TlsBatch -Items $items -Wait 2600 }
-    catch {
-      Write-Host '  并行复核不可用，退回串行' -ForegroundColor Yellow
-      foreach ($x in $items) { $tlsMap[($x.ip + '|' + $x.host)] = Test-Tls -IP $x.ip -HostName $x.host }
-    }
-  }
-
+  Write-Host '  ③ 逐个域名握手（串行执行，稳；每个 IP 最多 2 秒）……' -ForegroundColor DarkGray
   foreach ($domain in $targets.Keys) {
-    $pick = $null
-    foreach ($x in @($cand[$domain])) {
-      $k = $x.ip + '|' + $domain
+    $list = @()
+    foreach ($x in @($cand[$domain])) { $list += $x }
+    foreach ($ip in @($pool[$domain])) {
       $ms = -1
-      if ($tlsMap.ContainsKey($k)) { $ms = $tlsMap[$k] }
-      if ($ms -ge 0) { $pick = @{ ip = $x.ip; ms = $ms }; break }
+      if ($tcpMap.ContainsKey($ip)) { $ms = $tcpMap[$ip] }
+      if ($ms -lt 0) { continue }
+      $dup = $false
+      foreach ($x in $list) { if ($x.ip -eq $ip) { $dup = $true } }
+      if (-not $dup) { $list += @{ ip = $ip; ms = $ms } }
+    }
+    $pick = $null
+    $tries = 0
+    foreach ($x in $list) {
+      if ($pick) { break }
+      if ($tries -ge 3) { break }
+      $tries++
+      $ms = Test-Tls -IP $x.ip -HostName $domain -Wait 2000
+      if ($ms -ge 0) { $pick = @{ ip = $x.ip; ms = $ms } }
     }
     if ($pick) {
       $chosen[$domain] = $pick
       Write-Host ('  {0,-34} -> {1,-16} {2} ms' -f $domain, $pick.ip, $pick.ms) -ForegroundColor Gray
     } else {
-      Write-Host ('  {0,-34} -> 连不通或不支持 TLS，跳过' -f $domain) -ForegroundColor Yellow
-    }
-  }
-
-  # v12.8：第一轮没过的域名，换剩下的候选 IP 再补测一轮
-  $miss = @()
-  foreach ($domain in $targets.Keys) { if (-not $chosen.Contains($domain)) { $miss += $domain } }
-  if ($miss.Count -gt 0 -and $miss.Count -lt $targets.Count) {
-    Write-Host ('  补测：{0} 个域名第一轮没过，换候选 IP 再试……' -f $miss.Count) -ForegroundColor DarkGray
-    $items2 = @()
-    foreach ($domain in $miss) {
-      $n = 0
-      foreach ($ip in @($targets[$domain])) {
-        $ms = -1
-        if ($tcpMap.ContainsKey($ip)) { $ms = $tcpMap[$ip] }
-        if ($ms -ge 0) {
-          $already = $false
-          foreach ($x in @($cand[$domain])) { if ($x.ip -eq $ip) { $already = $true } }
-          if (-not $already) { $items2 += @{ ip = $ip; host = $domain } }
-        }
-        $n++
-        if ($n -ge 4) { break }
-      }
-    }
-    if ($items2.Count -gt 0) {
-      $tls2 = @{}
-      try { $tls2 = Invoke-TlsBatch -Items $items2 -Wait 2400 } catch { }
-      foreach ($domain in $miss) {
-        $best = $null
-        foreach ($x in $items2) {
-          if ($x.host -ne $domain) { continue }
-          $k = $x.ip + '|' + $domain
-          $ms = -1
-          if ($tls2.ContainsKey($k)) { $ms = $tls2[$k] }
-          if ($ms -ge 0 -and ($null -eq $best -or $ms -lt $best.ms)) { $best = @{ ip = $x.ip; ms = $ms } }
-        }
-        if ($best) {
-          $chosen[$domain] = $best
-          Write-Host ('  {0,-34} -> {1,-16} {2} ms（补测）' -f $domain, $best.ip, $best.ms) -ForegroundColor Gray
-        }
-      }
-    }
-  }
-
-  if ($chosen.Count -eq 0) {
-    $fb = [ordered]@{}
-    foreach ($domain in $targets.Keys) {
-      $best = $null
-      foreach ($x in @($cand[$domain])) {
-        if ($null -eq $best -or $x.ms -lt $best.ms) { $best = @{ ip = $x.ip; ms = $x.ms } }
-      }
-      if ($best) { $fb[$domain] = $best }
-    }
-    if ($fb.Count -gt 0) {
-      Write-Host ''
-      Write-Host '  没有组合通过 TLS 校验（多为 SNI 被重置，或线路慢到 3.2 秒还没握手完）。' -ForegroundColor Yellow
-      Write-Host ('  退化处理：能 TCP 连上就写，先写 {0} 条。' -f $fb.Count) -ForegroundColor Yellow
-      $chosen = $fb
-    } else {
-      Write-Host ''
-      Write-Host '  一个 IP 都连不上：这条网络对 GitHub 封锁较彻底，hosts 方案无效。' -ForegroundColor Red
-      Write-Host '  可以改用代理：菜单里选「开本地代理」，填你代理软件的端口。' -ForegroundColor Yellow
-      return
+      Write-Host ('  {0,-34} -> 试了 {1} 个 IP 都没握手成功' -f $domain, $tries) -ForegroundColor Yellow
     }
   }
 
@@ -587,14 +528,10 @@ function Invoke-Apply {
       @{ ip = $chosen['api.github.com'].ip; host = 'api.github.com' },
       @{ ip = $chosen['raw.githubusercontent.com'].ip; host = 'raw.githubusercontent.com' }
     )
-    $pm = @{}
-    try { $pm = Invoke-TlsBatch -Items $probes -Wait 3200 } catch { }
     $pass = 0
     foreach ($p in $probes) {
       if (-not $p.ip) { continue }
-      $k = $p.ip + '|' + $p.host
-      $ms = -1
-      if ($pm.ContainsKey($k)) { $ms = $pm[$k] }
+      $ms = Test-Tls -IP $p.ip -HostName $p.host -Wait 2500
       if ($ms -ge 0) { $pass++; Write-Host ('  {0,-30} {1} ms 通' -f $p.host, $ms) -ForegroundColor Green }
       else { Write-Host ('  {0,-30} 没握手成功' -f $p.host) -ForegroundColor Yellow }
     }
