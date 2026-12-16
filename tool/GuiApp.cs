@@ -436,7 +436,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v13.0";
+        Text = "GitHub 工具箱 v13.1";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -705,7 +705,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v13.0", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v13.1", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1918,9 +1918,10 @@ static class NativeAccel
             int n = 0;
             try { n = sk.Receive(buf); } catch { return -1; }
             sw.Stop();
-            if (n < 5) return -1;
-            if (buf[0] != 0x16) return -1;   // 必须是 TLS handshake record
-            return (int)sw.ElapsedMilliseconds;
+            if (n < 4) return -1;
+            if (buf[0] == 0x16) return (int)sw.ElapsedMilliseconds;   // 真 ServerHello
+            if (buf[0] == 0x15) return -2;                            // TLS alert：端口确实在跑 TLS，只是拒了这段 hello
+            return -1;
         }
         catch { return -1; }
         finally { try { if (sk != null) sk.Close(); } catch { } }
@@ -1990,15 +1991,20 @@ static class NativeAccel
             string[] ips = map[i].Value;
             string useIp = null;
             int useMs = -1;
+            string softIp = null;
             for (int j = 0; j < ips.Length; j++)
             {
-                int ms = HelloProbe(ips[j], domain, 1200);
+                int ms = HelloProbe(ips[j], domain, 900);
                 if (ms >= 0) { useIp = ips[j]; useMs = ms; break; }
+                if (ms == -2 && softIp == null) softIp = ips[j];
             }
+            bool soft = false;
+            if (useIp == null && softIp != null) { useIp = softIp; soft = true; }
             if (useIp != null)
             {
                 chosen.Add(new KeyValuePair<string, string>(domain, useIp));
-                log.Add(string.Format("  {0,-40} -> {1,-16} {2} ms", domain, useIp, useMs));
+                if (soft) log.Add(string.Format("  {0,-40} -> {1,-16} 端口在跑 TLS（握手被拒，仍写入）", domain, useIp));
+                else log.Add(string.Format("  {0,-40} -> {1,-16} {2} ms", domain, useIp, useMs));
             }
             else
             {
