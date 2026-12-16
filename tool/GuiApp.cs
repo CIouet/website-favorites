@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
+using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
@@ -435,7 +436,7 @@ class MainForm : Form
 
     public MainForm(string[] args)
     {
-        Text = "GitHub 工具箱 v12.13";
+        Text = "GitHub 工具箱 v13.0";
         ClientSize = new Size(780, 600);
         BackColor = Ui.Bg;
         FormBorderStyle = FormBorderStyle.None;
@@ -704,7 +705,7 @@ class MainForm : Form
                 e.Graphics.DrawString(sub, f2, new SolidBrush(Color.FromArgb(220, 226, 255)), 26, 62);
                 SizeF sz = e.Graphics.MeasureString(sub, f2);
                 using (Font f3 = Ui.Font(8.5f, FontStyle.Regular))
-                    e.Graphics.DrawString("v12.13", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
+                    e.Graphics.DrawString("v13.0", f3, new SolidBrush(Color.FromArgb(196, 204, 250)), 26 + (int)sz.Width + 8, 64);
             }
 
             // 右上角状态胶囊，开窗就能看到有没有加速
@@ -1230,6 +1231,13 @@ class MainForm : Form
         Log("▶ " + label);
         SetRecent(label);
 
+        // v13.0：加速 / 还原 全部在本进程内完成，不再调 PowerShell（那台机器上会崩）
+        if (action == "accel" || action == "restore")
+        {
+            StartNative(action);
+            return;
+        }
+
         try
         {
             string exe = FindPowerShell();
@@ -1361,6 +1369,32 @@ class MainForm : Form
             lblGitDetail.ForeColor = Ui.Warn;
         }
         busy = false;
+    }
+
+    void StartNative(string kind)
+    {
+        lastActionKind = kind;
+        Thread th = new Thread(delegate()
+        {
+            List<string> lines = new List<string>();
+            string err = null;
+            logReadback = 0;
+            int rb = 0;
+            try { rb = NativeAccel.Run(kind, lines); }
+            catch (Exception ex) { Program.WriteCrash("native-" + kind, ex); err = ex.Message; }
+            try
+            {
+                BeginInvoke(new Action(delegate()
+                {
+                    foreach (string l in lines) Log(l);
+                    if (rb > 0) logReadback = rb;
+                    EndAction(err);
+                }));
+            }
+            catch { }
+        });
+        th.IsBackground = true;
+        th.Start();
     }
 
     static string Clean(string line)
@@ -1754,5 +1788,272 @@ class DlForm : Form
     {
         StopDl();
         base.OnFormClosing(e);
+    }
+}
+
+
+// =====================================================================================
+// v13.0 原生加速：借鉴 Watt Toolkit(Steam++) 的两条核心做法
+//  1) 每个域名用一份「人工核实过」的固定 IP 池，不盲信当场 DNS 解析结果；
+//  2) 判定「能不能用」不看 TCP 通不通，而是真发一次 TLS ClientHello，等服务器回 ServerHello。
+//     这个探测自己拼字节、走裸 socket，不经过 Schannel/.NET 的 TLS 栈，
+//     所以那台机器上 SslStream 握手全挂的问题对它完全没影响。
+// =====================================================================================
+static class NativeAccel
+{
+    public static readonly string[] P_Github = new string[] { "20.205.243.166", "140.82.112.3", "140.82.113.4", "140.82.114.3", "4.237.22.38" };
+    public static readonly string[] P_Api = new string[] { "20.205.243.168", "140.82.112.5", "140.82.113.5", "20.27.177.116", "20.200.245.245" };
+    public static readonly string[] P_Assets = new string[] { "185.199.108.215", "185.199.109.215", "185.199.110.215", "185.199.111.215" };
+    public static readonly string[] P_Raw = new string[] { "185.199.108.133", "185.199.109.133", "185.199.110.133", "185.199.111.133" };
+    public static readonly string[] P_Code = new string[] { "20.205.243.165", "140.82.112.9", "140.82.113.9" };
+
+    public const string Tag = "# gh-accel";
+    public const string MarkerA = "# ==== GitHub Accel BEGIN ====";
+    public const string MarkerB = "# ==== GitHub Accel END ====";
+
+    public static List<KeyValuePair<string, string[]>> Map()
+    {
+        List<KeyValuePair<string, string[]>> m = new List<KeyValuePair<string, string[]>>();
+        string[][] rawGroup = new string[][] { P_Assets, P_Raw, P_Code };
+        m.Add(new KeyValuePair<string, string[]>("github.com", P_Github));
+        m.Add(new KeyValuePair<string, string[]>("www.github.com", P_Github));
+        m.Add(new KeyValuePair<string, string[]>("api.github.com", P_Api));
+        m.Add(new KeyValuePair<string, string[]>("github.githubassets.com", P_Assets));
+        m.Add(new KeyValuePair<string, string[]>("raw.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("avatars.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("objects.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("gist.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("gist.github.com", P_Code));
+        m.Add(new KeyValuePair<string, string[]>("camo.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("user-images.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("media.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("private-user-images.githubusercontent.com", P_Raw));
+        m.Add(new KeyValuePair<string, string[]>("codeload.github.com", P_Code));
+        return m;
+    }
+
+    public static string HostsPathOut()
+    {
+        string root = Environment.GetEnvironmentVariable("SystemRoot");
+        if (root == null || root.Length == 0) return null;
+        return Path.Combine(root, @"System32\drivers\etc\hosts");
+    }
+
+    static void BE16(Stream s, int v)
+    {
+        s.WriteByte((byte)((v >> 8) & 0xFF));
+        s.WriteByte((byte)(v & 0xFF));
+    }
+
+    static void BE24(Stream s, int v)
+    {
+        s.WriteByte((byte)((v >> 16) & 0xFF));
+        s.WriteByte((byte)((v >> 8) & 0xFF));
+        s.WriteByte((byte)(v & 0xFF));
+    }
+
+    static byte[] BuildHello(string host)
+    {
+        byte[] nameBytes = Encoding.ASCII.GetBytes(host);
+
+        MemoryStream ext = new MemoryStream();
+        // server_name
+        MemoryStream sni = new MemoryStream();
+        BE16(sni, nameBytes.Length + 3);
+        sni.WriteByte(0);
+        BE16(sni, nameBytes.Length);
+        sni.Write(nameBytes, 0, nameBytes.Length);
+        BE16(ext, 0);
+        BE16(ext, (int)sni.Length);
+        byte[] sniB = sni.ToArray();
+        ext.Write(sniB, 0, sniB.Length);
+        // supported_groups  x25519 + secp256r1
+        BE16(ext, 10); BE16(ext, 6); BE16(ext, 4); BE16(ext, 0x001D); BE16(ext, 0x0017);
+        // signature_algorithms
+        BE16(ext, 13); BE16(ext, 6); BE16(ext, 4); BE16(ext, 0x0403); BE16(ext, 0x0503);
+        // ec_point_formats
+        BE16(ext, 11); BE16(ext, 2); ext.WriteByte(1); ext.WriteByte(0);
+        byte[] extB = ext.ToArray();
+
+        MemoryStream hs = new MemoryStream();
+        hs.WriteByte(0x01);
+        MemoryStream body = new MemoryStream();
+        BE16(body, 0x0303);
+        Random rnd = new Random(Environment.TickCount ^ host.Length);
+        for (int i = 0; i < 32; i++) body.WriteByte((byte)rnd.Next(256));
+        body.WriteByte(0);                 // session id len
+        BE16(body, 12);                    // cipher suites len
+        BE16(body, 0xC02F); BE16(body, 0xC030); BE16(body, 0x009E);
+        BE16(body, 0x009C); BE16(body, 0x0035); BE16(body, 0x002F);
+        body.WriteByte(1); body.WriteByte(0);  // compression
+        BE16(body, extB.Length);
+        body.Write(extB, 0, extB.Length);
+        byte[] bodyB = body.ToArray();
+        BE24(hs, bodyB.Length);
+        hs.Write(bodyB, 0, bodyB.Length);
+        byte[] hsB = hs.ToArray();
+
+        MemoryStream rec = new MemoryStream();
+        rec.WriteByte(0x16); rec.WriteByte(0x03); rec.WriteByte(0x01);
+        BE16(rec, hsB.Length);
+        rec.Write(hsB, 0, hsB.Length);
+        return rec.ToArray();
+    }
+
+    public static int HelloProbe(string ip, string host, int waitMs)
+    {
+        Socket sk = null;
+        try
+        {
+            byte[] hello = BuildHello(host);
+            sk = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+            IAsyncResult ar = sk.BeginConnect(IPAddress.Parse(ip), 443, null, null);
+            if (!ar.AsyncWaitHandle.WaitOne(waitMs, false)) return -1;
+            sk.EndConnect(ar);
+            sk.SendTimeout = waitMs;
+            sk.ReceiveTimeout = waitMs;
+            Stopwatch sw = Stopwatch.StartNew();
+            sk.Send(hello);
+            byte[] buf = new byte[16];
+            int n = 0;
+            try { n = sk.Receive(buf); } catch { return -1; }
+            sw.Stop();
+            if (n < 5) return -1;
+            if (buf[0] != 0x16) return -1;   // 必须是 TLS handshake record
+            return (int)sw.ElapsedMilliseconds;
+        }
+        catch { return -1; }
+        finally { try { if (sk != null) sk.Close(); } catch { } }
+    }
+
+    static void FlushDns()
+    {
+        try
+        {
+            ProcessStartInfo psi = new ProcessStartInfo("ipconfig", "/flushdns");
+            psi.UseShellExecute = false;
+            psi.CreateNoWindow = true;
+            Process p = Process.Start(psi);
+            p.WaitForExit(3000);
+        }
+        catch { }
+    }
+
+    static List<string> ReadAll(string path)
+    {
+        List<string> l = new List<string>();
+        if (!File.Exists(path)) return l;
+        string[] all = File.ReadAllLines(path);
+        for (int i = 0; i < all.Length; i++) l.Add(all[i]);
+        return l;
+    }
+
+    static void WriteAll(string path, List<string> lines)
+    {
+        Encoding enc = new UTF8Encoding(false);
+        File.WriteAllLines(path, lines.ToArray(), enc);
+    }
+
+    public static int Run(string kind, List<string> log)
+    {
+        string hosts = HostsPathOut();
+        log.Add("· hosts：" + hosts);
+        Stopwatch total = Stopwatch.StartNew();
+
+        List<string> old = ReadAll(hosts);
+        List<string> clean = new List<string>();
+        for (int i = 0; i < old.Count; i++)
+        {
+            string ln = old[i];
+            if (ln.IndexOf(Tag) >= 0) continue;
+            if (ln.Trim() == MarkerA || ln.Trim() == MarkerB) continue;
+            clean.Add(ln);
+        }
+
+        if (kind == "restore")
+        {
+            WriteAll(hosts, clean);
+            FlushDns();
+            log.Add("· 已清掉 hosts 里的加速条目，GitHub 回到系统默认解析。");
+            log.Add("· 用时 " + ((int)total.Elapsed.TotalSeconds) + " 秒。");
+            return 0;
+        }
+
+        log.Add("① 按域名逐个发 TLS 握手（自己拼 ClientHello，不经系统 TLS 栈）……");
+        List<KeyValuePair<string, string>> chosen = new List<KeyValuePair<string, string>>();
+        List<string> failed = new List<string>();
+
+        List<KeyValuePair<string, string[]>> map = Map();
+        for (int i = 0; i < map.Count; i++)
+        {
+            string domain = map[i].Key;
+            string[] ips = map[i].Value;
+            string useIp = null;
+            int useMs = -1;
+            for (int j = 0; j < ips.Length; j++)
+            {
+                int ms = HelloProbe(ips[j], domain, 1200);
+                if (ms >= 0) { useIp = ips[j]; useMs = ms; break; }
+            }
+            if (useIp != null)
+            {
+                chosen.Add(new KeyValuePair<string, string>(domain, useIp));
+                log.Add(string.Format("  {0,-40} -> {1,-16} {2} ms", domain, useIp, useMs));
+            }
+            else
+            {
+                failed.Add(domain);
+                log.Add(string.Format("  {0,-40} -> 池里 {1} 个 IP 全部无响应", domain, ips.Length));
+            }
+        }
+
+        if (chosen.Count == 0)
+        {
+            log.Add("");
+            log.Add("  所有域名都没握手成功：这条线路对 GitHub 封锁较彻底，hosts 方案无效，建议改用代理。");
+            log.Add("· 用时 " + ((int)total.Elapsed.TotalSeconds) + " 秒。");
+            return 0;
+        }
+
+        List<string> block = new List<string>();
+        block.Add(MarkerA);
+        block.Add(Tag + " generated " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+        for (int i = 0; i < chosen.Count; i++)
+            block.Add(chosen[i].Value + " " + chosen[i].Key + " " + Tag);
+        block.Add(MarkerB);
+
+        List<string> merged = new List<string>();
+        for (int i = 0; i < clean.Count; i++) merged.Add(clean[i]);
+        if (merged.Count > 0 && merged[merged.Count - 1].Trim().Length != 0) merged.Add("");
+        for (int i = 0; i < block.Count; i++) merged.Add(block[i]);
+
+        try { WriteAll(hosts, merged); }
+        catch (Exception ex)
+        {
+            log.Add("");
+            log.Add("  写 hosts 失败：" + ex.Message);
+            log.Add("  检查：杀毒软件是否锁了 hosts / 文件是否只读。");
+            return 0;
+        }
+        FlushDns();
+
+        int readback = 0;
+        List<string> back = ReadAll(hosts);
+        for (int i = 0; i < back.Count; i++) if (back[i].IndexOf(Tag) >= 0) readback++;
+
+        log.Add("");
+        log.Add("· 回读 hosts：" + readback + " 条带标记的行");
+        log.Add("· 已写入 " + chosen.Count + " 条 GitHub 域名，换 IP 已刷 DNS 缓存。");
+        if (failed.Count > 0)
+        {
+            log.Add("· 没写进去：" + string.Join("、", failed.ToArray()));
+            bool hasAssets = false;
+            for (int i = 0; i < failed.Count; i++)
+                if (failed[i].IndexOf("githubassets") >= 0 || failed[i].IndexOf("avatars") >= 0) hasAssets = true;
+            if (hasAssets) log.Add("· 注意：githubassets 不通时页面会是白的（样式脚本取不到），需要再点一次换 IP。");
+        }
+        log.Add("· 总用时 " + ((int)total.Elapsed.TotalSeconds) + " 秒。");
+        log.Add("· 关掉所有 Chrome 标签页重开（Chrome 自带 DNS 缓存），访问 github.com 试试。");
+        return readback;
     }
 }
