@@ -21,11 +21,11 @@ jobs:
             done
             echo "$2 fail $m"; return 1
           }
-          f split-index.html i.html c0494396780c0ecd62c40b3333301935
+          f split-index.html i.html fb1ceb2d2ea5bb44c9b3bdfd600cbef9
           f split-app.css a.css ce5792de3fb17748051aaa80ef46652e
           f split-app-a.js a.js ed1b7fb24f9ec206a8e2cd05a9d8fa26
           f split-app-b.js b.js 789fd7a313d63f37e34b78c7460e6a52
-          f split-private.html p.html f9091ccb2f0e3a0d53d6e43856a3e90c
+          f split-private.html p.html 7f0ab1c7cff163e0979120b30b9b167b
           cp /tmp/i.html index.html
           cp /tmp/a.css app.css
           cp /tmp/a.js app-a.js
@@ -37,5 +37,5 @@ jobs:
           git config user.email publisher@users.noreply.github.com
           git add index.html app.css app-a.js app-b.js private.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "site: index.html 内联 app.css，首屏少一次阻塞请求"
+          git commit -m "site: 注册 service worker，重复访问走缓存"
           git push
