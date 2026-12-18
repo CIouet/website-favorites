@@ -780,5 +780,11 @@ window.addEventListener('scroll',sync,{passive:true});window.addEventListener('l
   },{passive:true});
   m.addEventListener('touchcancel',function(){if(!on)return;on=false;m.style.transition='';m.style.transform='';},{passive:true});
 })();
-</script></body>
+</script><script>
+/*sw-register-2026-12-19*/
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+</script>
+</body>
 </html>

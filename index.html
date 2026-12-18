@@ -1478,5 +1478,11 @@ html[data-theme="dark"] .time{color:#a7b1c2}
 <!-- supabase-js 2.x 已内置到文件里，不再依赖 CDN（国内网络常被拦） -->
 <script src="./app-a.js?v=1"></script>
 <script src="./app-b.js?v=7"></script>
+<script>
+/*sw-register-2026-12-19*/
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+</script>
 </body>
 </html>
