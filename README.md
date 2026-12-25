@@ -1,2 +1,3 @@
-# website-favorites
-网址收藏夹 · 单文件网页 + Gitee 云端同步
+# Jenny 资源站
+
+只剩 Jenny 资源站一份页面，其余站点已于 2026-12-25 删除。
