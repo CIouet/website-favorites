@@ -1,0 +1,39 @@
+name: zap2
+on:
+  push:
+    branches: [main]
+jobs:
+  wipe:
+    if: contains(github.event.head_commit.message, '[zap2]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: wipe except jenny
+        run: |
+          shopt -s dotglob
+          for f in *; do
+            case "$f" in
+              .git|.github|jenny) continue ;;
+            esac
+            rm -rf "$f"
+          done
+          # 去掉 Jenny 页里指向已删除收藏夹的返回链接
+          python3 - <<'PY'
+import io, re
+p = 'jenny/index.html'
+s = io.open(p, encoding='utf-8').read()
+s2 = s.replace('  <a class="ico" href="../index.html" title="返回收藏夹">←</a>\n', '')
+if s2 == s:
+    s2 = re.sub(r'<a class="ico" href="\.\./index\.html"[^>]*>[^<]*</a>', '', s)
+assert 'href="../index.html"' not in s2, 'jenny back link still there'
+io.open(p, 'w', encoding='utf-8').write(s2)
+print('jenny cleaned')
+PY
+          printf '# Jenny 资源站\n\n只剩 Jenny 资源站一份页面，其余站点已于 2026-12-25 删除。\n' > README.md
+          git config user.name "publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git add -A
+          git commit -m "wipe: 只保留 jenny 资源站" || true
+          git push
